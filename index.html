@@ -1045,13 +1045,13 @@ if (typeof module !== "undefined") module.exports = API; else G.MAEngine = API;
 <script>{
 "use strict";
 const E = window.MAEngine;
-const ACCESS = {"cd48e12449b40cd4eaf9a0d04104e9923070d06f8737e983fcd038325188492f":"Yunita Sugiarto","906b0f914ca1853d58bce2ee2d8a23b4be0e68f330b35f9cb33555e3f4d9fde2":"Pemilik ModalAwal.id (uji)","e45261713d095b284c898ed5d464dc991acc8b175675732dbefaffe7d663ceea":"Gerald","bde9ce9661e907ef34f588810b98542693896fa40de045936912d9475ef2dfb5":"Suhandi","ca4820db80d90fb8ded854177b752a7580b2cfd7baa6e12dce9e589102c9aa0d":"Rindi Yulianti","95a0383d9dd0631689a642d7d2bcc916001abd28e2a5f497a3d5c28843437ed7":"Joan"};               /* sha256(salt+CODE) -> tester name */
+const ACCESS = {"cd48e12449b40cd4eaf9a0d04104e9923070d06f8737e983fcd038325188492f":"Yunita Sugiarto","906b0f914ca1853d58bce2ee2d8a23b4be0e68f330b35f9cb33555e3f4d9fde2":"Pemilik ModalAwal.id (uji)","e45261713d095b284c898ed5d464dc991acc8b175675732dbefaffe7d663ceea":"Gerald","bde9ce9661e907ef34f588810b98542693896fa40de045936912d9475ef2dfb5":"Suhandi","ca4820db80d90fb8ded854177b752a7580b2cfd7baa6e12dce9e589102c9aa0d":"Rindi Yulianti","95a0383d9dd0631689a642d7d2bcc916001abd28e2a5f497a3d5c28843437ed7":"Joan","c57d09145208a07c1af5b898f7059110fbae1a448f7bf3b652eeb4734e1fa749":"Reza"};               /* sha256(salt+CODE) -> tester name */
 const SALT = "ModalAwal.id|pilot|2026|";
 const EXPIRY = new Date("2027-01-31T23:59:59+07:00");
 const EXPIRY_TXT = "31 Januari 2027";
 const OWNER_WA = "";                     /* owner's WhatsApp number, e.g. "6281234567890"; empty = tester picks the chat */
 const VERSION = "Versi Pilot 1.0 – Desember 2026";
-const UPDATED = "13 Desember 2026", UPDATED_S = "13 Des 2026";            /* filled in by build.js: the date this version was published */
+const UPDATED = "14 Desember 2026", UPDATED_S = "14 Des 2026";            /* filled in by build.js: the date this version was published */
 
 /* ---------- tiny sha256 ---------- */
 function sha256(str) {
