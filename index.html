@@ -1827,8 +1827,10 @@ function chooseType(v, done) {
   if (!v) { ST.type = ""; rec(); fin(); return; }
   if (v === prev) { if (done) done(); return; }
   if (!prev || !hasData) { apply(); return; }
-  dialog("Isi ulang contoh?", "Refill the examples?", h("p", null, `Jenis usaha berubah ke "${v}". Ganti semua data dengan contoh untuk jenis ini, atau simpan data Anda sekarang?`, h("i", { class: "en", text: "Replace all data with this type's examples, or keep what you entered?" })),
-    [{ t: "Simpan data saya", e: "Keep my data", fn: () => { ST.type = v; rec(); fin(); } }, { t: "Ganti dengan contoh", e: "Use examples", cls: "pri", fn: apply }]);
+  /* owner 15 Dec 2026: no question any more – the new type's examples replace the data and are saved at once;
+     the plan from before is kept in this browser and can be brought back from Data › "Kembalikan data sebelumnya" */
+  try { localStorage.setItem(KEY + "-prevtype", JSON.stringify({ at: Date.now(), type: prev, state: ST })); } catch (e) {}
+  apply(); commitSave(); toast("Contoh " + optName(v) + " dipakai. Data sebelumnya bisa dikembalikan di menu Data. · Examples loaded – old data can be restored from the Data menu.");
 }
 /* ===== step 1: Beranda ===== */
 function s1() {
@@ -3025,9 +3027,20 @@ function dataMenu() {
       h("button", { class: "btn ghost", onclick: () => { d.remove(); dictDialog(); } }, "📖 Kata tersimpan", h("i", { text: "Remembered words" }))), fileIn,
     h("details", { class: "more", style: "--acc:var(--teal)" }, h("summary", null, "Muat dari teks ", h("i", { class: "muted", text: "· paste data" })), pasteBox,
       h("button", { class: "btn ghost", style: "width:100%;margin-top:8px", onclick: () => { if (pasteBox.value.trim()) importText(pasteBox.value); } }, "Muat dari teks", h("i", { text: "Load pasted data" }))),
+    prevBox(() => d.remove()),
     h("div", { class: "dgrid" },
       h("button", { class: "btn ghost", onclick: () => { d.remove(); clearExamples(); } }, "Kosongkan contoh", h("i", { text: "Clear the examples" })),
       h("button", { class: "btn ghost", style: "color:var(--red);border-color:var(--red)", onclick: () => { d.remove(); resetAll(); } }, "🔄 Mulai ulang", h("i", { text: "Start over – new, empty plan" })))), [{ t: "Tutup", e: "Close" }]);
+}
+/* the plan as it was before the last change of business type (see chooseType) */
+function prevBox(close) {
+  let p = null; try { p = JSON.parse(localStorage.getItem(KEY + "-prevtype") || "null"); } catch (e) {}
+  if (!p || !p.state) return null;
+  const when = new Date(p.at).toLocaleString("id-ID", { day: "numeric", month: "short", hour: "2-digit", minute: "2-digit" });
+  return h("button", { class: "btn ghost", style: "width:100%", onclick: () => { close();
+      dialog("Kembalikan data sebelumnya?", "Restore the earlier data?", h("p", null, `Rencana "${p.state.name || ""}" (${optName(p.type)}, ${when}) menggantikan data sekarang.`, h("i", { class: "en", text: "The earlier plan replaces the current data." })),
+        [{ t: "Batal", e: "Cancel" }, { t: "↶ Kembalikan", e: "Restore", cls: "pri", fn: () => importText(JSON.stringify(p.state)) }]); } },
+    "↶ Kembalikan data sebelum ganti jenis usaha", h("i", { text: `Restore the plan from before the type change (${optName(p.type)}, ${when})` }));
 }
 function importText(t) {
   try { const s = JSON.parse(t); if (!s || s.v !== 1 || !Array.isArray(s.cards)) throw 0; ST = upgrade(s); R = calcAll(ST); hist = []; dictSeed(); commitSave(); document.querySelectorAll(".dlg").forEach(x => x.remove()); step = 0; render(); toast("Data dimuat & disimpan · Data loaded & saved"); }
