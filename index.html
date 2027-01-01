@@ -929,6 +929,11 @@ body.noen :is(#main,#otprint) .mform i{display:inline!important} /* the form is 
 .copyn{display:none}
 @media(min-width:1000px){.shell>nav{position:relative;padding-bottom:64px}.copyn{display:block;position:absolute;left:16px;right:12px;bottom:18px;margin:0;font-size:10.5px;line-height:1.35;color:rgba(255,255,255,.62)}#main>.copyl{display:none}}
 @media print{.copyl{display:none}}
+/* item 245: 📁 Arsip Bulanan */
+.arsip .arsec{font-weight:700;background:#EEF3F5;padding:4px 8px;margin:16px 0 6px;font-size:12.5px;break-after:avoid}.arsip .arsec i{font-size:11px}
+.arsum{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:6px 0 4px}.arsum>div{border:1px solid #9FB0B8;border-radius:6px;padding:6px 8px;display:flex;flex-direction:column}.arsum small{color:#5A6B73;font-size:11px}.arsum b{font-size:15px}
+.archk{display:flex;flex-wrap:wrap;gap:2px 0}.arsip table{break-inside:auto}.arsip tr{break-inside:avoid}
+.arprinted{font-size:13px;align-self:center}
 /* item 241: 📅 Jadwal & Booking */
 .bknav{display:flex;gap:6px;align-items:center;flex-wrap:wrap;margin:0 0 10px}.bknav .inp{width:auto}.bknav .btn{width:auto;min-width:40px;padding:6px 12px}.bkview{margin-left:auto}.bkview button{padding:6px 14px}
 .bkdh{font-weight:700;margin:4px 0 8px;color:#2E5568}
@@ -4855,7 +4860,7 @@ async function previewPDF(full) {
 
 /* ---------- Data menu ---------- */
 function dataMenu() {
-  const json = () => JSON.stringify(Object.assign({}, ST, { sales: SALES.list })); /* backup carries the sales log (item 127) */
+  const json = backupJson;
   const fileIn = h("input", { type: "file", accept: ".json,application/json", style: "display:none", onchange: e => { const f = e.target.files[0]; if (!f) return; f.text().then(importText); } });
   const pasteBox = h("textarea", { placeholder: "…atau tempel data (JSON) di sini · or paste data here", style: "min-height:70px;margin-top:8px" });
   const cs = cloudStatus();
@@ -6450,13 +6455,80 @@ function kasRecv(x) {
     fld("Masuk ke akun", "Account", h("select", { class: "sel", "aria-label": "Masuk ke akun", onchange: e => { o.acc = e.target.value; } }, K.acc.map(a => h("option", { value: a.id, text: a.n || "Akun", selected: a.id === o.acc }))))),
     [{ t: "Batal", e: "Cancel" }, { t: "✓ Simpan", e: "Save", cls: "pri", fn: () => { if (!o.at) { toast("Isi tanggalnya · Date needed"); return false; } x.paid = o.at; x.payAcc = o.acc; commitSave(); render(); toast("✓ " + x.no + " lunas – masuk ke " + ((kasAcc(o.acc) || {}).n || "akun") + " · Saved"); } }]);
 }
+const backupJson = () => JSON.stringify(Object.assign({}, ST, { sales: SALES.list })); /* backup carries the sales log (item 127) */
+/* ---------- 📁 Arsip Bulanan (item 245, owner 1 Jan 2027) ----------
+   One printable bundle per month for filing (tax, bank, owner check): cover + paper checklist, Kasir sales per day and payment, Buku Kas per account
+   (start, in, out, end), faktur issued + still owed, purchases + still unpaid, stock value (at print time), pay per worker, PPh Final 0.5% estimate,
+   signatures. It only summarises what is already in the app. ST.arsip = { ym: printed date } (new optional key). Reminder in Keuangan (and Pemilik)
+   on the 1st–5th for last month until it is printed. */
+const monthEnd = m => ymd(new Date(+m.slice(0, 4), +m.slice(5, 7), 0));
+function arsipData(m) {
+  const a = m + "-01", z = monthEnd(m), inM = d => d && d >= a && d <= z;
+  const S = SALES.live().filter(x => inM(ymdL(new Date(x.at)))), byDay = {}, byPay = {};
+  S.forEach(x => { const d = ymdL(new Date(x.at)), v = saleTot(x); (byDay[d] = byDay[d] || { n: 0, rp: 0, sc: 0 }); byDay[d].n++; byDay[d].rp += v; byDay[d].sc += N(x.sc); byPay[x.pay || "tunai"] = (byPay[x.pay || "tunai"] || 0) + v + N(x.sc); });
+  const sales = S.reduce((t, x) => t + saleTot(x), 0), sc = S.reduce((t, x) => t + N(x.sc), 0);
+  const L = kasLines(), bal = (acc, upto) => L.filter(l => l.acc === acc.id && (!acc.at || l.at >= acc.at) && l.at <= upto).reduce((t, l) => t + (l.dir === "in" ? l.rp : -l.rp), acc.at && acc.at > upto ? 0 : N(acc.open));
+  const dayBefore = (() => { const d = new Date(a + "T00:00:00"); d.setDate(d.getDate() - 1); return ymd(d); })();
+  const kas = KS().acc.map(acc => { const ml = L.filter(l => l.acc === acc.id && inM(l.at) && (!acc.at || l.at >= acc.at)); return { n: acc.n || "Akun", start: acc.at && inM(acc.at) ? N(acc.open) : bal(acc, dayBefore), inn: ml.filter(l => l.dir === "in").reduce((t, l) => t + l.rp, 0), out: ml.filter(l => l.dir === "out").reduce((t, l) => t + l.rp, 0), end: bal(acc, z) }; }).filter(k => k.start || k.inn || k.out || k.end);
+  const fk = FK().filter(x => x.st === "terbit" && inM(x.at)), owed = FK().filter(x => x.st === "terbit" && x.at && x.at <= z && (!x.paid || x.paid > z));
+  const fkOmzet = fk.reduce((t, x) => t + fkSub(x) + fkOng(x), 0);
+  const po = BL().po.filter(x => x.st !== "draft" && inM(x.at)), unpaid = BL().po.filter(x => x.st !== "draft" && x.at && x.at <= z && (!x.paid || x.paid > z) && poTot(x) > 0);
+  const lv = skLevels(), stock = skAll().filter(x => lv.first[x.k]).map(x => ({ n: x.n, m: !!x.m, q: Math.max(0, N(lv.lv[x.k])), unit: x.unit, v: Math.max(0, N(lv.lv[x.k])) * x.cost })).filter(x => x.q > 0);
+  const pay = (ST.staff || []).filter(x => (x.n || "").trim() && x.jenis).map(x => ({ n: x.n.trim(), role: (x.role || "").trim(), p: payNow(x, m) }));
+  const omzet = sales + fkOmzet;
+  return { m, a, z, byDay, byPay, sales, sc, nTx: S.length, kas, fk, owed, fkOmzet, po, unpaid, stock, pay, omzet, pph: Math.round(omzet * 0.005) };
+}
+function arsipDoc(m) {
+  const D = arsipData(m), T = (cols, rows, foot) => h("table", null, h("thead", null, h("tr", null, cols.map(([a, e, c]) => h("th", { class: c || "" }, a, e ? h("i", { text: e }) : null)))),
+    h("tbody", null, rows.length ? rows.map(r => h("tr", null, r.map((v, i) => h("td", { class: cols[i][2] || "", text: v })))) : h("tr", null, h("td", { colspan: String(cols.length), class: "muted", text: "– tidak ada –" }))),
+    foot ? h("tfoot", null, h("tr", null, foot.map((v, i) => h("td", { class: cols[i][2] || "", text: v })))) : null);
+  const sec = (n, a, e) => h("div", { class: "arsec" }, n + ". " + a, h("i", { text: " " + e }));
+  const next15 = (() => { const d = new Date(+m.slice(0, 4), +m.slice(5, 7), 15); return fmtDate(ymd(d)); })(), PN = k => (PAYS.find(p => p[0] === k) || [, k])[1];
+  const paper = ["Nota / struk penjualan", "Faktur yang diterbitkan", "Nota pembelian & PO", "Bukti transfer / mutasi rekening", "Tagihan listrik, air, internet, sewa", "Slip / formulir upah", "Bukti setor pajak"];
+  return h("div", { class: "otform arsip" },
+    h("div", { class: "ofhd" }, kop("", "arsip"), h("div", { class: "r" }, h("small", { text: "Dicetak " + fmtDate(ymd(new Date())) }))),
+    h("h1", { text: "ARSIP BULANAN" }), h("div", { class: "ofsub" }, monthName(m), h("i", { text: " · Monthly archive" })),
+    h("div", { class: "arsum" }, [["Omzet bulan ini", rp(D.omzet)], ["Transaksi kasir", nf(D.nTx)], ["Perkiraan PPh Final 0,5%", rp(D.pph)]].map(([a, b]) => h("div", null, h("small", { text: a }), h("b", { text: b })))),
+    sec(1, "Dokumen kertas yang disimpan", "Paper documents to file with this archive"), h("div", { class: "archk" }, paper.map(p => h("span", { class: "mfcb", text: p }))),
+    sec(2, "Penjualan kasir per hari", "Till sales per day"), T([["Tanggal", "Date"], ["Transaksi", "Sales", "n"], ["Penjualan", "Sales (Rp)", "n"], ["Service charge", "", "n"]],
+      Object.keys(D.byDay).sort().map(d => [fmtDate(d), nf(D.byDay[d].n), rp(D.byDay[d].rp), D.byDay[d].sc ? rp(D.byDay[d].sc) : "–"]), ["Total", nf(D.nTx), rp(D.sales), D.sc ? rp(D.sc) : "–"]),
+    Object.keys(D.byPay).length ? h("p", { class: "ofnote", text: "Per cara bayar: " + Object.keys(D.byPay).map(k => PN(k) + " " + rp(D.byPay[k])).join(" – ") }) : null,
+    sec(3, "Buku kas per akun", "Cash book per account"), T([["Akun", "Account"], ["Saldo awal", "Start", "n"], ["Masuk", "In", "n"], ["Keluar", "Out", "n"], ["Saldo akhir", "End", "n"]],
+      D.kas.map(k => [k.n, rp(k.start), rp(k.inn), rp(k.out), rp(k.end)]), D.kas.length ? ["Total", rp(D.kas.reduce((t, k) => t + k.start, 0)), rp(D.kas.reduce((t, k) => t + k.inn, 0)), rp(D.kas.reduce((t, k) => t + k.out, 0)), rp(D.kas.reduce((t, k) => t + k.end, 0))] : null),
+    sec(4, "Faktur penjualan", "Sales invoices"), T([["No.", "No."], ["Klien", "Client"], ["Total", "", "n"], ["Status", ""]],
+      D.fk.map(x => [x.no || "", (x.client || "").trim(), rp(fkTot(x)), x.paid && x.paid <= D.z ? "Lunas " + fmtDate(x.paid) : "Belum dibayar"])),
+    D.owed.length ? h("p", { class: "ofnote", text: "Piutang per " + fmtDate(D.z) + ": " + D.owed.length + " faktur, " + rp(D.owed.reduce((t, x) => t + fkTot(x), 0)) + " (" + D.owed.map(x => x.no).join(", ") + ")" }) : null,
+    sec(5, "Pembelian ke supplier", "Purchases"), T([["No.", "No."], ["Supplier", ""], ["Total", "", "n"], ["Status", ""]],
+      D.po.map(x => [x.no || "", (x.sup || "").trim(), rp(poTot(x)), x.paid && x.paid <= D.z ? "Dibayar " + fmtDate(x.paid) : x.pay === "tempo" ? "Tempo" + (x.due ? " s.d. " + fmtDate(x.due) : "") : "Belum ditandai dibayar"])),
+    D.unpaid.length ? h("p", { class: "ofnote", text: "Hutang ke supplier per " + fmtDate(D.z) + ": " + rp(D.unpaid.reduce((t, x) => t + poTot(x), 0)) + " (" + D.unpaid.length + " PO)" }) : null,
+    sec(6, "Stok", "Stock – at the time of printing"), T([["Barang", "Item"], ["Jumlah", "Qty", "n"], ["Nilai", "Value", "n"]], D.stock.map(x => [(x.m ? "🧺 " : "📦 ") + x.n, nf(x.q, 2) + " " + x.unit, rp(x.v)]), D.stock.length ? ["Total", "", rp(D.stock.reduce((t, x) => t + x.v, 0))] : null),
+    D.pay.length ? [sec(7, "Upah " + monthName(m), "Pay this month"), T([["Nama", "Name"], ["Jabatan", "Role"], ["Lembur", "Overtime", "n"], ["Komisi", "Commission", "n"], ["Upah bulan ini", "Pay", "n"]],
+      D.pay.map(x => [x.n, x.role, x.p.otRp ? rp(x.p.otRp) : "–", x.p.kom ? rp(x.p.kom) : "–", rp(x.p.pay)]), ["Total", "", rp(D.pay.reduce((t, x) => t + N(x.p.otRp), 0)), rp(D.pay.reduce((t, x) => t + N(x.p.kom), 0)), rp(D.pay.reduce((t, x) => t + N(x.p.pay), 0))])] : null,
+    sec(D.pay.length ? 8 : 7, "Perkiraan pajak", "Tax estimate"), T([["Keterangan", ""], ["Rp", "", "n"]], [["Penjualan kasir (tanpa service charge)", rp(D.sales)], ["Faktur terbit (tanpa PPN)", rp(D.fkOmzet)]], ["Omzet bruto – PPh Final 0,5% = " + rp(D.pph), rp(D.omzet)]),
+    h("p", { class: "ofnote", text: "Perkiraan saja – PPh Final UMKM (PP 55/2022) 0,5% dari omzet bruto bulanan, disetor paling lambat " + next15 + ". Wajib pajak orang pribadi dengan omzet sampai Rp 500 juta setahun tidak dikenai. Aturan tergantung status pajak usaha – cek ke konsultan pajak atau KPP." }),
+    h("div", { class: "ofplace", text: "………………, ………………" }),
+    h("div", { class: "ofsig" }, h("div", null, "Dibuat oleh", h("i", { text: " · Prepared by" }), h("div", { class: "ln" }), h("b", { text: "( ……………………… )" })), h("div", null, "Diperiksa pemilik", h("i", { text: " · Checked by the owner" }), h("div", { class: "ln" }), h("b", { text: ((ST.owner || "").trim() || "( ……………………… )") }))));
+}
+function arsipSection() {
+  const A = ST.arsip || {}, months = [...new Set([curMonth(), prevMonth(curMonth())].concat(SALES.live().map(x => ymdL(new Date(x.at)).slice(0, 7)), kasLines().map(l => l.at.slice(0, 7))))].sort().reverse();
+  const m = months.includes(ST.ui.arsipM) ? ST.ui.arsipM : prevMonth(curMonth());
+  const sel = h("select", { class: "sel", "aria-label": "Bulan arsip", onchange: e => { ST.ui.arsipM = e.target.value; saveSide(); render(); } }, months.map(x => h("option", { value: x, selected: x === m, text: monthName(x) + (A[x] ? " ✓" : "") })));
+  const go = () => printForms([arsipDoc(m)], () => { ST.arsip = Object.assign({}, ST.arsip, { [m]: ymd(new Date()) }); logAdd("kas", "Arsip " + monthName(m) + " dicetak"); commitSave(); render(); });
+  return h("section", { class: "card" }, secH("📁", "Arsip bulanan", "Monthly archive – print and file", "#4A7A52"),
+    h("div", { class: "grid2", style: "align-items:end" }, fld("Bulan", "Month", sel), h("button", { class: "btn pri", type: "button", onclick: go }, "🖨 Cetak arsip", h("i", { text: "Print (or save as PDF)" }))),
+    h("div", { class: "grid2" }, h("button", { class: "btn ghost", type: "button", onclick: () => saveFile("ModalAwal-cadangan-" + slug(ST.name) + "-" + m + ".json", backupJson(), backupJson()) }, "💾 Unduh cadangan data", h("i", { text: "Backup file – keep it with the archive" })),
+      h("div", { class: "muted arprinted", text: Object.keys(A).length ? "Sudah dicetak: " + Object.keys(A).sort().map(x => "✓ " + monthName(x)).join(", ") : "Belum ada arsip yang dicetak." })),
+    h("div", { class: "note" }, "Cetak setiap awal bulan untuk bulan lalu, lalu simpan bersama nota dan bukti transfer. Tekan Cetak lalu pilih printer atau \"Simpan sebagai PDF\". Isinya ringkasan dari aplikasi – bukan pengganti pembukuan akuntan atau formulir pajak resmi.", h("i", { text: "Print at the start of each month for last month and file it with the receipts. A summary only – not a replacement for an accountant or official tax forms." })),
+    h("div", { class: "ofwrap" }, arsipDoc(m)));
+}
+const arsipDue = () => { const d = new Date(), pm = prevMonth(curMonth()); return d.getDate() <= 5 && !(ST.arsip || {})[pm] && (SALES.live().some(x => ymdL(new Date(x.at)).startsWith(pm)) || kasLines().some(l => l.at.startsWith(pm))) ? pm : null; };
 function kasPage() {
-  const K = KS(), now = curMonth(), L = kasLines(), cur = pmGet("kas", ["hari", "fin", "akun"]), FW = fkWait().sort((a, b) => (a.due || "9").localeCompare(b.due || "9")), notSent = FK().filter(x => x.st === "terbit" && !x.sent && !x.paid).length;
+  const K = KS(), now = curMonth(), L = kasLines(), cur = pmGet("kas", ["hari", "fin", "akun", "arsip"]), FW = fkWait().sort((a, b) => (a.due || "9").localeCompare(b.due || "9")), notSent = FK().filter(x => x.st === "terbit" && !x.sent && !x.paid).length;
   const months = [...new Set(L.map(l => l.at.slice(0, 7)).concat([now]))].sort().reverse(), m = months.includes(ST.ui.kasM) ? ST.ui.kasM : now;
   const fa = ST.ui.kasA && kasAcc(ST.ui.kasA) ? ST.ui.kasA : "all", inM = l => l.at.slice(0, 7) === m && (fa === "all" || l.acc === fa);
   const ML = L.filter(inM).sort((a, b) => b.at.localeCompare(a.at)), sum = d => L.filter(l => l.at.slice(0, 7) === m && l.dir === d && !(l.t && l.t.dir === "tf")).reduce((s, l) => s + l.rp, 0);
   const total = K.acc.reduce((s, a) => s + kasBal(a), 0);
-  pgMenu([{ k: "hari", ic: "📒", t: "Kas harian", e: "Daily cash book" }, { k: "fin", ic: "🔔", t: "Faktur masuk", e: "Invoices sent to clients", n: FW.length ? String(FW.length) : "" }, { k: "akun", ic: "🏦", t: "Kas & Bank", e: "Cash & bank accounts" }], cur, k => pmSet("kas", k));
+  pgMenu([{ k: "hari", ic: "📒", t: "Kas harian", e: "Daily cash book" }, { k: "fin", ic: "🔔", t: "Faktur masuk", e: "Invoices sent to clients", n: FW.length ? String(FW.length) : "" }, { k: "akun", ic: "🏦", t: "Kas & Bank", e: "Cash & bank accounts" }, { k: "arsip", ic: "📁", t: "Arsip bulanan", e: "Monthly archive", n: arsipDue() ? "1" : "" }], cur, k => pmSet("kas", k));
   const SRC = { pos: "🧾 Kasir", fak: "🧾 Faktur" }, accN = id => (kasAcc(id) || {}).n || "?";
   const row = l => { const cells = [h("td", { class: "kasd", text: l.at.slice(8, 10) + "/" + l.at.slice(5, 7) }),
       h("td", null, h("b", { text: l.note }), l.src ? h("em", { class: "kassrc", text: SRC[l.src] }) : null, h("small", { text: accN(l.acc) + (l.t && l.t.dir !== "tf" && l.t.note && l.t.cat ? " · " + kasCat(l.t.dir, l.t.cat) : "") })),
@@ -6484,6 +6556,7 @@ function kasPage() {
         h("td", null, h("b", { text: x.no + " – " + ((x.client || "").trim() || "Klien") }), h("small", { class: fkLate(x) ? "kasw" : "", text: ["📤 dikirim marketing " + fmtDate(x.sent), fkLate(x) ? "lewat jatuh tempo " + fmtDate(x.due) : x.due ? "jatuh tempo " + fmtDate(x.due) : ""].filter(Boolean).join(" · ") })),
         h("td", { class: "num" }, h("b", { text: rp(fkTot(x)) }), h("button", { class: "btn pri kasrecv", type: "button", onclick: () => kasRecv(x) }, "✓ Uang diterima")))))) : h("p", { class: "muted", text: "Tidak ada faktur yang menunggu pembayaran." }),
       notSent ? h("p", { class: "muted", text: notSent + " faktur sudah terbit tetapi belum ditandai dikirim ke klien – menunggu marketing." }) : null),
+    cur !== "arsip" ? null : arsipSection(),
     cur !== "akun" ? null : h("section", { class: "card" }, secH("🏦", "Kas & Bank", "Cash & bank accounts", "#4A7A52"),
       h("table", { class: "tbl" }, tblHead("Akun", "Saldo sekarang", true), h("tbody", null, K.acc.map(a => tRow(() => kasAccPop(a), [
         h("td", null, h("b", { text: (KAS_KIND.find(x => x[0] === a.kind) || KAS_KIND[0])[1].split(" ")[0] + " " + (a.n || "Akun") }), h("small", { class: has(a.open) ? "" : "kasw", text: has(a.open) ? "saldo awal " + rp(a.open) + (a.at ? " per " + fmtDate(a.at) : "") : "saldo awal belum diisi – ketuk untuk mengisi" })),
@@ -6844,6 +6917,7 @@ function deptInbox(D, cards, foot) {
     [].concat(foot(t) || []).flat(3).filter(e => e && e.classList && !e.classList.contains("tst") && !(rq && e.textContent === rq.textContent)).forEach(e => out.push({ t, txt: e.textContent.trim(), tip: e.title || "", go: () => setTask(t.k) })); });
   if ((!D || D[0] === "fin") && ST.fak) { const F = fkWait(); if (F.length) out.push({ t: TASKS.find(x => x.k === "kas"), txt: "🧾 " + F.length + " faktur sudah dikirim ke klien – menunggu pembayaran" + (F.some(fkLate) ? " (ada yang lewat jatuh tempo)" : ""), go: () => { pmSet("kas", "fin"); setTask("kas"); } }); }
   out.push(...pjMsgs(D ? D[0] : null));
+  if ((!D || D[0] === "fin") && arsipDue()) { const pm = arsipDue(); out.push({ t: TASKS.find(x => x.k === "kas"), d: ymd(new Date()), txt: "📁 Arsip " + monthName(pm) + " siap dicetak – simpan bersama nota & bukti transfer", go: () => { ST.ui.arsipM = pm; pmSet("kas", "arsip"); setTask("kas"); } }); }
   fuDue().filter(x => D ? x.dk === D[0] : true).forEach(x => out.push({ t: FU_T, d: x.d, txt: x.txt.trim() + (x.n ? " – " + x.n : "") + " (" + fuWhen(x) + ")", go: () => fuOpen(x) }));
   if ((!D || D[0] === "mkt") && bkOn()) { const tm = (() => { const d = new Date(); d.setDate(d.getDate() + 1); return ymd(d); })(), L = bkOf(tm).filter(b => b.st !== "done");
     if (L.length) out.push({ t: TASKS.find(t => t.k === "pelanggan"), d: tm, txt: "📅 " + L.length + " booking besok – konfirmasi ke pelanggan" + (L.some(b => b.st === "tent") ? " (ada yang masih tentatif)" : ""), go: () => { ST.ui.bkD = tm; ST.ui.bkV = "d"; pmSet("pelanggan", "jadwal"); setTask("pelanggan"); } }); }
