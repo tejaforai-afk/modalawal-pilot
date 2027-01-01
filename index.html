@@ -770,7 +770,7 @@ button.add,button.catadd,.add{border-color:var(--addln)!important;background:var
 .btn:focus-visible,.steps > button:focus-visible,.add:focus-visible,.tip:focus-visible,.xb:focus-visible{outline-color:#9FC3D3}
 @media(min-width:1000px){
  .shell{gap:0;padding-top:0;padding-left:0;max-width:none}
- .shell>nav{background:var(--teal);align-self:stretch;padding:18px 0 24px 14px;border-radius:0 0 18px 0;min-height:calc(100vh - 78px)}
+ .shell>nav{background:var(--teal);align-self:stretch;padding:28px 0 24px 14px;border-radius:0;min-height:calc(100vh - 78px);margin-bottom:-12px} /* owner 1 Jan 2027: flush to the bottom, no notch under the header */
  .shell>main{padding:18px 0 0 22px;max-width:1260px}
  body.posm .shell{max-width:none;padding-left:24px;padding-right:24px}body.posm .shell>main{padding-left:0;max-width:none}body.posm .home{margin:0 -2px}
  .shell>nav .prog{background:rgba(255,255,255,.18);border:0;margin:0 14px 14px 0}.shell>nav .prog div{background:#DDEDEA}
@@ -784,6 +784,7 @@ button.add,button.catadd,.add{border-color:var(--addln)!important;background:var
  .shell>nav .steps > button[aria-current=step]::before,.shell>nav .steps > button[aria-current=step]::after{content:"";position:absolute;right:0;width:14px;height:14px;pointer-events:none}
  .shell>nav .steps > button[aria-current=step]::before{top:-14px;border-bottom-right-radius:12px;box-shadow:5px 5px 0 5px var(--cream)}
  .shell>nav .steps > button[aria-current=step]::after{bottom:-14px;border-top-right-radius:12px;box-shadow:5px -5px 0 5px var(--cream)}
+ .shell>nav .steps > button:first-child[aria-current=step]::before{display:none}
 }
 /* Beranda: equal cards, no status except Kasir; one orange line when something needs action */
 .tgrid{grid-auto-rows:1fr}
@@ -864,6 +865,10 @@ button.add:hover:not(:disabled),button.catadd:hover:not(:disabled){background:#D
 .utab{width:100%;border-collapse:collapse;font-size:14px;margin-bottom:8px}.utab th{text-align:left;font-size:12px;color:#5A6B73;padding:4px 6px;border-bottom:1px solid #E3E8EA}.utab td{padding:6px;border-bottom:1px dashed #E3E8EA}.uact{text-align:right;white-space:nowrap}
 .btn.sm{padding:4px 8px;font-size:12.5px;min-height:0}.uacts{display:flex;flex-wrap:wrap;gap:8px}.pinin{letter-spacing:.3em;font-size:18px;max-width:180px}.pinbig{font-size:34px;font-weight:800;letter-spacing:.12em;text-align:center;margin:6px 0 12px;font-family:ui-monospace,monospace}
 .lockb{margin-left:10px}
+.dboxes{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:0 0 18px;padding-bottom:18px;border-bottom:2px solid rgba(46,85,104,.22);align-items:start}@media(max-width:999px){.dboxes{grid-template-columns:1fr}}
+.dboxes .dinbox{margin:0}.dinbox.empty{background:#F4F8F5;border-color:#CFE3D4}.dinok{color:#4A7A52;font-size:13.5px}
+.dlog{background:#fff;border:1px solid #E3E8EA;border-radius:12px;padding:10px 12px;display:grid;gap:2px}.dlog>b,.dboxes .dinbox>b{margin-bottom:6px;padding-bottom:7px;border-bottom:1.5px solid rgba(46,85,104,.25)}.dboxes .dinbox.empty>b{border-bottom-color:#CFE3D4}.dboxes .dinbox:not(.empty)>b{border-bottom-color:#EBCB8B}.lgrow{display:grid;gap:1px;padding:5px 2px;border-top:1px dashed #E3E8EA;font-size:13.5px}.lgrow:first-of-type{border-top:0}.lgrow small{font-size:11.5px}
+.pjro{background:#FFF7E8;border:1px solid #F0D9A8;border-radius:10px;padding:8px 12px;margin:6px 0}
 .dinbox{background:#FFF7E8;border:1px solid #F0D9A8;border-radius:12px;padding:10px 12px;margin:0 0 14px;display:grid;gap:2px}.dinbox>b{margin-bottom:4px}
 .dinrow{all:unset;box-sizing:border-box;cursor:pointer;display:flex;gap:8px;align-items:baseline;padding:6px 4px;border-top:1px dashed #EBD3A0;font-size:14px}.dinrow:first-of-type{border-top:0}.dinrow:hover{background:#FDEFD3}.dinrow:focus-visible{outline:3px solid var(--ring,#5B9BD5)}
 .dintag{flex:none;font-size:11.5px;font-weight:700;background:#fff;border:1px solid #E0C48A;border-radius:6px;padding:1px 6px;white-space:nowrap}
@@ -1709,11 +1714,11 @@ function record(el, o, k, from, to, disp) {
   const key = oid(o) + "|" + k, show = disp || fmtV;
   let e = hist.find(x => !x.saved && x.key === key);
   if (!e) { e = { key, step, where: whereOf(el), field: fieldOf(el), raw0: from, from: show(from), saved: false }; hist.push(e); }
-  e.to = show(to); e.when = Date.now();
+  e.to = show(to); e.when = Date.now(); e.tk = ST.ui.task || null;
   if (JSON.stringify(e.raw0 ?? null) === JSON.stringify(to ?? null)) hist.splice(hist.indexOf(e), 1);
   markEl(el, isDirty(o, k)); persist(); refresh();
 }
-function recordStruct(text, el) { hist.push({ key: "s" + (++oidN), step, where: whereOf(el), field: text, from: "", to: "", saved: false, when: Date.now() }); persist(); refresh(); }
+function recordStruct(text, el) { hist.push({ key: "s" + (++oidN), step, where: whereOf(el), field: text, from: "", to: "", saved: false, when: Date.now(), tk: ST.ui.task || null }); persist(); refresh(); }
 function persist() {
   clearTimeout(saveT); saveT = setTimeout(() => {
     try {
@@ -1813,11 +1818,24 @@ async function cloudReload() {
   } catch (e) { toast("Akun tidak bisa dihubungi sekarang · Couldn't reach your account"); }
 }
 function commitSave() {
+  logSaved();
   try { ST.savedAt = new Date().toISOString(); localStorage.setItem(KEY, JSON.stringify(ST)); localStorage.removeItem(KEY + "-draft"); saveSide(); }
   catch (e) { toast("Gagal menyimpan di browser ini – pakai menu Data › Unduh cadangan. · Could not save in this browser – use Data › Download backup."); return false; }
   hist.forEach(e => e.saved = true); newObjs = new WeakSet(); justSaved = Date.now();
   document.querySelectorAll(".chg").forEach(x => x.classList.remove("chg")); document.querySelectorAll(".rowchg").forEach(x => x.classList.remove("rowchg"));
   refresh(); setTimeout(refresh, 2300); cloudPushState(); cloudSide(); return true;
+}
+/* item 234 (owner 1 Jan 2027): 🕘 Riwayat on each department page so everyone can trace changes. Optional ST.log (newest last, max 400):
+   [{ at (ms), who, tk (card), txt }] – no migration. Filled from the session history on 💾 Simpan, plus project status changes. */
+const logWho = () => { const u = typeof lockUser === "function" && lockUser(); return u ? u.n : (ST.owner || "").trim() || "Pemilik"; };
+function logAdd(tk, txt) { const L = ST.log = ST.log || []; L.push({ at: Date.now(), who: logWho(), tk: tk || null, txt }); if (L.length > 400) L.splice(0, L.length - 400); }
+function logSaved() { unsaved().forEach(e => logAdd(e.tk, ([e.where, e.field].filter(Boolean).join(" – ") + (e.from !== "" || e.to !== "" ? ": " + e.from + " → " + e.to : "")).replace(/ · /g, " – "))); } /* " · " would hide the rest (English-text rule) */
+function logBox(D) {
+  const L = (ST.log || []).filter(x => !D || (x.tk && D[5].includes(x.tk))).slice().reverse(), T = k => TASKS.find(t => t.k === k);
+  const row = x => h("div", { class: "lgrow" }, h("small", { class: "muted", text: fmtTime(new Date(x.at).toISOString()) + " – " + x.who }), h("span", null, T(x.tk) ? h("span", { class: "dintag", text: T(x.tk).ic + " " + T(x.tk).t }) : null, " " + x.txt));
+  return h("div", { class: "dlog", role: "region", "aria-label": "Riwayat" }, h("b", { text: "🕘 Riwayat" + (D ? " " + D[2] : " – semua bagian") }),
+    L.length ? L.slice(0, 5).map(row) : h("span", { class: "dinok", text: "Belum ada perubahan tersimpan · No saved changes yet" }),
+    L.length > 5 ? h("button", { type: "button", class: "lnk", onclick: () => dialog("🕘 Riwayat" + (D ? " " + D[2] : ""), "Saved changes – newest first", h("div", { class: "hlist" }, L.slice(0, 200).map(row)), [{ t: "Tutup", e: "Close" }]) }, "Lihat semua (" + L.length + ") ›") : null);
 }
 function discardChanges() {
   try { const raw = localStorage.getItem(KEY); ST = raw ? upgrade(JSON.parse(raw)) : E.blankState(); localStorage.removeItem(KEY + "-draft"); } catch (e) { ST = E.blankState(); }
@@ -3245,6 +3263,10 @@ const otAmt = (s, x) => { if (!otPays(s)) return 0; const d = otDef(s), n = 1 /*
    this business's omzet or profit). The highest tier reached sets the % of the whole basis. Not part of the plan (HPP / Target & Laba). */
 const komOf = s => s.kom && s.kom.on ? s.kom : null;
 const sisAmt = m => { const v = ST.sis && ST.sis.m ? ST.sis.m[m] : null; return has(v) ? N(v) : 0; };
+/* item 235 (owner 1 Jan 2027, Visma Coworking): a monthly deduction shared by all staff (ST.kpot.m[month], e.g. the café's bill for bundling
+   packages). The tier is still set by the total; the % is paid on the total minus the deduction (net revenue). Empty = old behaviour. */
+const potAmt = m => { const v = ST.kpot && ST.kpot.m ? ST.kpot.m[m] : null; return has(v) ? N(v) : 0; };
+const potProxy = m => ({ get v() { return ST.kpot && ST.kpot.m && has(ST.kpot.m[m]) ? ST.kpot.m[m] : null; }, set v(x) { ST.kpot = ST.kpot || { m: {} }; ST.kpot.m = ST.kpot.m || {}; if (has(x)) ST.kpot.m[m] = x; else delete ST.kpot.m[m]; } });
 function komNow(s, m) {
   const K = komOf(s); if (!K) return null; m = m || curMonth();
   const inM = x => ymdL(new Date(x.at)).slice(0, 7) === m;   // local month, like the Kasir
@@ -3253,7 +3275,8 @@ function komNow(s, m) {
   const sis = K.sis ? sisAmt(m) : 0, basis = own + sis;
   const T = (K.tiers || []).filter(t => has(t.t) && has(t.p)).slice().sort((a, b) => N(a.t) - N(b.t));
   const hit = T.filter(t => basis >= N(t.t)).pop() || null, next = T.find(t => basis < N(t.t)) || null;
-  return { own, sis, basis, tiers: T, hit, next, kom: hit ? basis * N(hit.p) : 0 };
+  const pot = potAmt(m), net = Math.max(0, basis - pot);
+  return { own, sis, basis, pot, net, tiers: T, hit, next, kom: hit ? net * N(hit.p) : 0 };
 }
 const sisProxy = m => ({ get v() { return ST.sis && ST.sis.m && has(ST.sis.m[m]) ? ST.sis.m[m] : null; }, set v(x) { ST.sis = ST.sis || { lbl: "", m: {} }; ST.sis.m = ST.sis.m || {}; if (has(x)) ST.sis.m[m] = x; else delete ST.sis.m[m]; } });
 function svcPart(s) {
@@ -3279,16 +3302,19 @@ function komTab(s) {
     fld("Nama penjualan usaha saudara", "What is sold", txtIn(ST.sis, "lbl", { label: "Nama penjualan usaha saudara", ph: "mis. Paket bundling kafe", max: 40 })),
     fld("Total " + monthName(m), "This month's total", numIn(sisProxy(m), "v", { rp: true, label: "Penjualan usaha saudara " + monthName(m), after: () => touch(ST) }))),
     h("p", { class: "muted", style: "font-size:13px;margin:-4px 0 0", text: "Ketik totalnya di akhir bulan (dari laporan usaha saudara). Angka ini dipakai semua pekerja yang memakai usaha saudara, dan tidak masuk omzet atau laba usaha ini." }));
+  out.push(fld("Potongan / tagihan kafe – " + monthName(m), "Deduction this month", numIn(potProxy(m), "v", { rp: true, label: "Potongan dasar komisi " + monthName(m), ph: "Kosong = tanpa potongan", after: () => { touch(ST); POP && POP.draw(); } })),
+    h("p", { class: "muted", style: "font-size:13px;margin:-4px 0 0", text: "Mis. tagihan kafe untuk paket bundling. Tingkat tetap dari total penjualan; % komisi dikali total dikurangi potongan ini (omzet bersih). Berlaku untuk semua pekerja." }));
   const T = K.tiers = K.tiers || [];
   out.push(h("div", { class: "fl", style: "margin-top:6px" }, "Tingkat komisi ", h("i", { text: "· Tiers – the highest tier reached sets the % of all sales" }), tip("komt")),
     h("div", { class: "ktiers" }, T.map((t, i) => h("div", { class: "minirow" }, h("span", { class: "muted", text: (i + 1) + ". Mulai" }),
-      numIn(t, "t", { rp: true, label: "Target tingkat " + (i + 1), ph: "Rp target" }), pctIn(t, "p", [0.005, 0.01, 0.02, 0.03, 0.05, 0.1], { fmt: v => pc(v, 1), empty: "– % –", row: s, rerender: false }),
+      numIn(t, "t", { rp: true, label: "Target tingkat " + (i + 1), ph: "Rp target" }), pctIn(t, "p", [0.005, 0.01, 0.02, 0.03, 0.05, 0.1], { fmt: v => pc(v, 2), empty: "– % –", row: s, rerender: false }),
       T.length > 1 ? xBtn(T, t, "tingkat " + (i + 1)) : null))),
-    T.length < 5 ? h("button", { class: "add", type: "button", onclick: () => { const last = T[T.length - 1]; T.push({ t: null, p: last && has(last.p) ? Math.round((N(last.p) + 0.01) * 1000) / 1000 : 0.02 }); redraw(); } }, "＋ Tambah tingkat") : null,
+    T.length < 8 ? h("button", { class: "add", type: "button", onclick: () => { const last = T[T.length - 1]; T.push({ t: null, p: last && has(last.p) ? Math.round((N(last.p) + 0.01) * 1000) / 1000 : 0.02 }); redraw(); } }, "＋ Tambah tingkat") : null,
     bind(h("div", { class: "paybox" }), el => { const q = komNow(s, m); el.textContent = ""; if (!q) return;
       const L = [K.own !== "none" ? ["Penjualan " + (K.own === "prods" ? "produk terpilih" : "usaha ini") + " – " + monthName(m), rp(q.own)] : null, K.sis ? [(ST.sis.lbl || "Usaha saudara") + " – " + monthName(m), rp(q.sis)] : null,
-        ["Total dasar komisi", rp(q.basis)], q.hit ? ["Tingkat tercapai: mulai " + rp(q.hit.t) + " → " + pc(q.hit.p, 1), ""] : ["Belum mencapai tingkat 1" + (q.next ? " – kurang " + rp(N(q.next.t) - q.basis) : ""), ""],
-        q.hit && q.next ? ["Tingkat berikutnya (" + pc(q.next.p, 1) + "): kurang " + rp(N(q.next.t) - q.basis), ""] : null].filter(Boolean);
+        [q.pot ? "Total penjualan – penentu tingkat" : "Total dasar komisi", rp(q.basis)], q.pot ? ["Potongan / tagihan kafe – " + monthName(m), "− " + rp(q.pot)] : null, q.pot ? ["Dasar % komisi (bersih)", rp(q.net)] : null,
+        q.hit ? ["Tingkat tercapai: mulai " + rp(q.hit.t) + " → " + pc(q.hit.p, 2) + (q.pot ? " × " + rp(q.net) : ""), ""] : ["Belum mencapai tingkat 1" + (q.next ? " – kurang " + rp(N(q.next.t) - q.basis) : ""), ""],
+        q.hit && q.next ? ["Tingkat berikutnya (" + pc(q.next.p, 2) + "): kurang " + rp(N(q.next.t) - q.basis), ""] : null].filter(Boolean);
       el.append(...L.map(([a, b]) => h("div", null, h("span", { text: a }), h("span", { text: b }))), h("div", { class: "big" }, h("span", { text: "Komisi bulan ini" }), h("span", { text: rp(q.kom) }))); }),
     note("Komisi dihitung dari penjualan nyata bulan ini di 🧾 Kasir (ditambah usaha saudara bila dipilih) dan masuk ke upah bulan ini. Tidak masuk rencana HPP, harga, atau 📈 Target & Laba.", "Commission uses this month's real sales and is added to this month's pay; it is not part of the plan."));
   return out;
@@ -3338,7 +3364,7 @@ function payBox(s) {
       : s.jenis === "D" ? [["Hari buka " + monthName(curMonth()) + (has(s.days) ? " (jadwal " + (staffWd(s).map(x => DAYN[x]).join(", ") || "tidak ada hari") + ")" : ""), nf(p.sched, 1) + " hari"], ["Tidak masuk", "− " + p.cut + " hari"], ["Hari masuk × upah harian", nf(p.worked, 1) + " hari"]]
       : [["Borongan: upah = pcs × tarif. Absen hanya dicatat.", ""]];
     if (s.jenis !== "P" && (p.otH || p.otRp)) lines.push(["Lembur: " + nf(p.otH, 1) + " jam" + (otPays(s) ? "" : " (tanpa uang lembur)"), otPays(s) ? "+ " + rp(p.otRp) : rp(0)]);
-    if (p.komQ) lines.push(["Komisi" + (p.komQ.hit ? ": " + pc(p.komQ.hit.p, 1) + " × " + rp(p.komQ.basis) : " (target belum tercapai)"), "+ " + rp(p.kom)]);
+    if (p.komQ) lines.push(["Komisi" + (p.komQ.hit ? ": " + pc(p.komQ.hit.p, 2) + " × " + rp(p.komQ.net) : " (target belum tercapai)"), "+ " + rp(p.kom)]);
     if (p.svcQ) lines.push(["Service charge: " + nf(p.svcQ.d, 1) + " dari " + nf(p.svcQ.M.all, 1) + " hari × " + rp(p.svcQ.M.pool), "+ " + rp(p.svc)]);
     el.append(...lines.map(([a, b]) => h("div", null, h("span", { text: a }), h("span", { text: b }))), h("div", { class: "big" }, h("span", { text: "Upah bulan ini" }), h("span", { text: rp(p.pay) }))); });
 }
@@ -3408,7 +3434,7 @@ function upahForm(s, m) {
   else L.push(tr("Upah borongan (pcs × tarif per pcs)", "", rp(p.pay - p.kom - p.svc)));
   if (s.jenis !== "P" && p.otH) L.push(tr(pays ? "Uang lembur" : "Lembur (tanpa uang lembur)", nf(p.otH, 2) + " jam", pays ? "+ " + rp(p.otRp) : rp(0)));
   if (p.svcQ) L.push(tr("Bagian service charge", nf(p.svcQ.d, 1) + " dari " + nf(p.svcQ.M.all, 1) + " hari × " + rp(p.svcQ.M.pool), "+ " + rp(p.svc)));
-  if (p.komQ) L.push(tr("Komisi penjualan", p.komQ.hit ? pc(p.komQ.hit.p, 1) + " × " + rp(p.komQ.basis) : "target belum tercapai (" + rp(p.komQ.basis) + ")", "+ " + rp(p.kom)));
+  if (p.komQ) L.push(tr("Komisi penjualan", p.komQ.hit ? pc(p.komQ.hit.p, 2) + " × " + rp(p.komQ.net) : "target belum tercapai (" + rp(p.komQ.basis) + ")", "+ " + rp(p.kom)));
   const absTxt = x => (ABS.find(a => a[0] === x.k) || [, "Absen"])[1] + (x.k === "S" ? (x.doc ? ", dengan surat dokter" : ", tanpa surat dokter") : "");
   const absPay = x => s.jenis === "M" ? (absPaid(s, x) ? "dibayar" : "dipotong") : s.jenis === "D" ? "tidak dibayar" : "–";
   let n = 1; const sec = (t, e) => h("h2", { class: "ofsec" }, (n++) + ". " + t, h("i", { text: " · " + e }));
@@ -4816,7 +4842,7 @@ const QS_YN = {
   /* item 217 (owner 31 Dec 2026): internal requests only for businesses with separate teams */
   team: { c: ["👥 Tim terpisah", "Separate teams"], q: ["Apakah ada orang / bagian berbeda untuk pemasaran, gudang atau pengiriman?", "Do different people or departments handle sales, warehouse or delivery?"],
     why: ["Jika Ya, bagian pemasaran bisa minta tarif kirim ke bagian pengiriman dan melihat jawabannya (⏳ Menunggu → 📨 Dijawab → ✅ Selesai) di 🔔 Kotak masuk. Dikerjakan sendiri? Pilih Tidak – semuanya langsung tanpa permintaan.", "If Yes, sales can ask the delivery team for a price and see the answer (Waiting → Answered → Done) in the inbox. Working alone? Choose No – everything is direct."],
-    yes: ["Ya, ada tim terpisah", "Beranda per bagian (Marketing, Keuangan, Gudang…) + 🔔 Kotak masuk", "Yes – a homepage per department + inbox"], no: ["Tidak, dikerjakan sendiri", "Semua kartu di satu halaman, tanpa permintaan", "No – all cards on one page, no requests"] },
+    yes: ["Ya, ada tim terpisah", "Permintaan antar bagian + 👥 login staf per bagian", "Yes – requests between teams + staff sign-in per department"], no: ["Tidak, dikerjakan sendiri", "Tanpa permintaan antar bagian dan login staf", "No – no requests between teams, no staff sign-in"] },
   ppn: { c: ["🧾 PPN", "VAT"], q: ["Apakah usaha Anda sudah PKP (wajib memungut PPN)?", "Is your business VAT-registered (PKP)?"],
     why: ["Jika sudah PKP, PPN (umumnya 11%) ditambahkan di atas harga jual. Belum PKP? Pilih Tidak.", "If registered, VAT (usually 11%) is added on top of your price. Not registered? Choose No."],
     yes: ["Ya, sudah PKP", "Harga +PPN ditampilkan di langkah 8", "Yes – prices incl. VAT shown in step 8"], no: ["Tidak / belum", "Bisa diubah nanti di ⚙ Pengaturan Harga", "No / not yet – can be changed in Price settings"] }
@@ -4828,7 +4854,7 @@ const qsIc = q => QS_YN[q].c[0].split(" ")[0];
 /* item 227: one plain line per checklist tile – what the thing is, not where it shows up */
 const QS_EX = { mach: "mis. kompor, oven, mesin jahit, blender", staff: "gaji bulanan, upah harian atau borongan", pack: "mis. box, plastik, label, jar",
   semi: "bahan buatan sendiri untuk produk lain – mis. sambal dasar, rangka", resel: "pedagang yang membeli dari Anda lalu menjual lagi", market: "mis. Shopee, Tokopedia, GoFood, GrabFood",
-  order: "ukuran / desain beda tiap pesanan – mis. lemari, seragam", logi: "kirim ke klien – kendaraan sendiri, sewa atau kurir", team: "orang berbeda untuk pemasaran, gudang, keuangan – beranda per bagian", ppn: "usaha sudah PKP – wajib memungut PPN" };
+  order: "ukuran / desain beda tiap pesanan – mis. lemari, seragam", logi: "kirim ke klien – kendaraan sendiri, sewa atau kurir", team: "orang berbeda untuk pemasaran, gudang, keuangan – permintaan & login staf", ppn: "usaha sudah PKP – wajib memungut PPN" };
 const ynTxt = v => v === true ? "Ya" : v === false ? "Tidak" : "–";
 const qe = (t, cls) => h("span", { class: "qe " + (cls || ""), text: t, "aria-hidden": "true" });
 const qtag = (t, cls) => h("span", { class: "qtag " + (cls || ""), text: t, "aria-hidden": "true" });
@@ -5195,6 +5221,8 @@ function cardIssues(k) {
 const PJ_ST = [["draft", "Penawaran", "Quotation"], ["deal", "Deal", "Deal"], ["prod", "Produksi", "Production"], ["done", "Selesai", "Done"], ["batal", "Batal", "Cancelled"]];
 const PJ_U = ["unit", "set", "pcs", "m'", "m²", "lot"];
 let pjOpen = null, pjT;
+/* item 234: on a device locked to one department, Marketing edits items / prices / quotation and PPIC edits the production & material plan; both change the status */
+const pjCan = dk => { const u = typeof lockUser === "function" && lockUser(); return !u || u.d === dk; };
 const pjSave = () => { clearTimeout(pjT); pjT = setTimeout(commitSave, 600); };
 /* step 2 (item 195): custom unit cost = BOM (material × qty × (1 + waste %)) + BOL (labour, grouped by division) + overhead → suggested price with markup, like the product cards.
    BOL line: sid = staff id (monthly / daily → hours × hourly wage, borongan → pcs × piece rate), "h" = typed hourly rate, "jo" = job-out (borongan luar, pcs × typed price) */
@@ -5240,7 +5268,9 @@ function bolBody(l, redraw, upd, tip, tipE) {
     return h("div", { class: "bolr" },
       fld("Pekerjaan", "Job", txtIn(r, "job", { label: "Pekerjaan", ph: "mis. Potong panel", noDict: true, after })),
       fld("Dikerjakan oleh", "Done by", selIn(r, "sid", ST.staff.filter(x => ((x.n || "") + (x.role || "")).trim()).map(x => [x.id, staffLbl(x)]).concat([["h", "Upah per jam (ketik)"], ["jo", "Pihak luar (borongan)"]]), { empty: "– pilih –", after: redraw })),
-      fld(pjLabU(r) === "pcs" ? "Jumlah (pcs)" : "Jam", pjLabU(r) === "pcs" ? "Pieces" : "Hours", numIn(r, "q", { suf: pjLabU(r), dec: 2, after })),
+      /* owner 1 Jan 2027: time typed in minutes (factories count minutes per job); still saved in hours in r.q – no migration */
+      pjLabU(r) === "pcs" ? fld("Jumlah (pcs)", "Pieces", numIn(r, "q", { suf: "pcs", dec: 2, after }))
+        : fld("Menit", "Minutes", numIn({ get q() { return has(r.q) ? +(r.q * 60).toFixed(4) : r.q; }, set q(v) { r.q = has(v) ? v / 60 : v; } }, "q", { suf: "menit", dec: 2, after, row: r, mk: [r, "q"], gv: null })),
       r.sid === "h" || r.sid === "jo" ? fld(r.sid === "jo" ? "Harga borongan / pcs" : "Upah / jam", r.sid === "jo" ? "Job-out price per piece" : "Hourly wage", numIn(r, "r", { rp: true, after }))
         : h("div", { class: "c" }, h("span", { class: "fl", text: "Tarif" }), h("span", { class: "muted bqr", text: w ? (w.jenis === "P" ? rp(w.rate) + "/pcs" : rp(hourly(w)) + "/jam") : "–" })),
       h("div", { class: "c bqs" }, h("span", { class: "fl", text: "Biaya" }), cost), del(l.bol, r)); };
@@ -5488,23 +5518,25 @@ function projPage() {
         : h("div", { class: "pempty" }, h("p", null, "Belum ada proyek. Buat satu proyek untuk tiap pesanan klien, lalu isi daftar barangnya.", h("i", { text: "No projects yet. Make one project per client order, then fill in its list of items." }))),
       h("p", { class: "muted pjnote" }, "Unit yang sering dibuat cukup jadi produk biasa di 🧮 Daftar Produk (bahan baku + 👷 tenaga kerja), lalu ambil lewat \"＋ Dari daftar produk\".", h("i", { text: "Units you make often are normal products; add them with From the product list." })));
   }
+  const cM = pjCan("mkt"), cP = pjCan("ppic"), ro = (el, ok) => { if (!ok) el.inert = true; return el; };
   return h("div", { class: "proj" },
     h("button", { class: "lnk pjback", type: "button", onclick: () => { pjOpen = null; render(); } }, "‹ Semua proyek"),
+    cM && cP ? null : h("p", { class: "pjro muted", text: cM ? "🔒 Rencana Produksi & Bahan diisi oleh PPIC – di sini hanya dilihat." : "🔒 Daftar barang & penawaran diisi oleh Marketing – di sini hanya dilihat. Status proyek tetap bisa diubah." }),
     h("div", { class: "pjform" },
-      fld("Nama proyek", "Project name", txtIn(p, "n", { label: "Nama proyek", ph: "mis. Kitchen set Rumah Ibu Sari", noRec: true, after: pjSave, noDict: true })),
-      fld("Klien", "Client", txtIn(p, "client", { label: "Klien", ph: "Nama klien / perusahaan", noRec: true, after: pjSave, noDict: true })),
-      fld("Status", "Status", selIn(p, "st", PJ_ST.map(x => [x[0], x[1]]), { noRec: true, after: pjSave })),
-      fld("Telepon klien", "Client phone", txtIn(p, "tel", { label: "Telepon klien", ph: "mis. 0812…", noRec: true, after: pjSave, noDict: true })),
-      fld("Alamat klien", "Client address", txtIn(p, "addr", { label: "Alamat klien", noRec: true, after: pjSave, noDict: true }))),
+      ro(fld("Nama proyek", "Project name", txtIn(p, "n", { label: "Nama proyek", ph: "mis. Kitchen set Rumah Ibu Sari", noRec: true, after: pjSave, noDict: true })), cM),
+      ro(fld("Klien", "Client", txtIn(p, "client", { label: "Klien", ph: "Nama klien / perusahaan", noRec: true, after: pjSave, noDict: true })), cM),
+      fld("Status", "Status", selIn(p, "st", PJ_ST.map(x => [x[0], x[1]]), { noRec: true, after: () => { logAdd("proyek", ((p.n || "").trim() || "Proyek") + " – Status → " + pjStName(p.st)); pjSave(); } })),
+      ro(fld("Telepon klien", "Client phone", txtIn(p, "tel", { label: "Telepon klien", ph: "mis. 0812…", noRec: true, after: pjSave, noDict: true })), cM),
+      ro(fld("Alamat klien", "Client address", txtIn(p, "addr", { label: "Alamat klien", noRec: true, after: pjSave, noDict: true })), cM)),
     h("h2", { class: "pjh2" }, "Daftar barang", h("i", { text: " · List of items, priced per unit" })),
     pjLocked(p) ? h("div", { class: "pjlock" }, h("span", { text: "🔒 Disetujui klien " + fmtDate(p.okAt) + " – daftar barang dan harga dikunci." }), h("button", { class: "lnk", type: "button", onclick: () => pjUnlock(p) }, "Buka kunci")) : null,
-    h("div", { class: "boq" + (pjLocked(p) ? " locked" : ""), inert: pjLocked(p) }, (p.boq || []).map((l, i) => pjLine(p, l, i))),
+    h("div", { class: "boq" + (pjLocked(p) ? " locked" : ""), inert: pjLocked(p) || !cM }, (p.boq || []).map((l, i) => pjLine(p, l, i))),
     (p.boq || []).length ? null : h("p", { class: "muted pjempty", text: "Belum ada barang. Ambil dari 🧮 Daftar Produk, atau buat unit custom (ukuran / desain khusus klien)." }),
-    pjLocked(p) ? null : h("div", { class: "pjadd" }, h("button", { class: "btn ghost", type: "button", onclick: () => pjAddProd(p) }, "＋ Dari daftar produk", h("i", { text: "From the product list" })),
+    pjLocked(p) || !cM ? null : h("div", { class: "pjadd" }, h("button", { class: "btn ghost", type: "button", onclick: () => pjAddProd(p) }, "＋ Dari daftar produk", h("i", { text: "From the product list" })),
 
       h("button", { class: "btn ghost", type: "button", onclick: () => pjAddCustom(p) }, "＋ Unit custom", h("i", { text: "Custom unit" }))),
     h("div", { class: "pjtot" }, h("span", { text: "Total penawaran" + (pjOng(p) ? " (barang)" : "") + (ST.settings.ppn ? " (sebelum PPN)" : "") }), h("b", { text: rp(pjTot(p)) })),
-    h("section", { class: "card pjdocs" }, secH("📄", "Penawaran & Kontrak", "Quotation & contract", "#2E5B6F"),
+    !cM ? null : h("section", { class: "card pjdocs" }, secH("📄", "Penawaran & Kontrak", "Quotation & contract", "#2E5B6F"),
       h("div", { class: "grid2" }, fld("Penawaran berlaku s.d. – opsional", "Valid until", dateIn(p, "valid", "Penawaran berlaku sampai")), fld("Perkiraan selesai – opsional", "Estimated completion", txtIn(p, "eta", { label: "Perkiraan selesai", ph: "mis. 4 minggu setelah DP", noRec: true, after: pjSave, noDict: true }))),
       fld("Uang muka (DP) – opsional", "Down payment", pctIn(p, "dp", [0.3, 0.5, 0.7], { empty: "tanpa DP – bayar penuh saat serah terima", label: "Uang muka" })),
       h("div", { class: "grid2", inert: pjLocked(p) }, fld("🚚 Ongkos kirim – opsional", "Delivery charge", numIn(p, "ongkir", { rp: true, label: "Ongkos kirim", noRec: true, after: () => { p.ongTxt = ""; pjSave(); } })),
@@ -5520,8 +5552,8 @@ function projPage() {
         " (＋ Dari daftar produk atau ＋ Unit custom). Setelah ada barang, 🖨 Cetak penawaran dan ✓ Klien setuju bisa ditekan."), h("i", { class: "en", text: "Add at least one item first – then you can print the quotation and mark it approved." })) : null,
       h("small", { class: "muted", text: pjLocked(p) ? "Kontrak memakai harga yang dikunci. Tagihan (DP, termin, pelunasan) menyusul di langkah berikutnya." : "Cetak penawaran untuk klien. Setelah klien setuju, tekan ✓ Klien setuju – harga dikunci dan kontrak bisa dicetak." })),
     h("p", { class: "muted pjnote" }, "Unit custom: isi 🧺 Bahan & tenaga kerja untuk harga saran (HPP + markup). Harga kosong = harga saran.", h("i", { text: "Custom units: fill in materials & labour for a suggested price. Empty price = suggested price." })),
-    prSection(p),
-    h("button", { class: "btn ghost pjdel", type: "button", onclick: () => pjDel(p) }, "🗑 Hapus proyek", h("i", { text: "Delete project" })));
+    ro(h("div", null, prSection(p)), cP),
+    cM && cP ? h("button", { class: "btn ghost pjdel", type: "button", onclick: () => pjDel(p) }, "🗑 Hapus proyek", h("i", { text: "Delete project" })) : null);
 }
 /* 🚚 Pengiriman & Tarif (renamed item 217; owner 31 Dec 2026, item 203): vehicles (fuel use, wear per km, capacity) + routes (distance, tolls, allowance, loading) → cost per trip → suggested tariff.
    Data ST.logi = { veh: [{ id, n, kml, bbm, rkm, kg, cbm }], rt: [{ id, from, to, vid, km, pp ("y" empty return = distance × 2), tol, uj, bm, lain, mk, p }] } – optional, empty = no logistics. */
@@ -6398,41 +6430,48 @@ function homePage() {
       [{ t: "Belum perlu", e: "Not really", fn: () => { (ST.ui.want = ST.ui.want || {})[t.k] = false; saveSide(); } },
        { t: "Ya, saya butuh", e: "Yes, I need it", cls: "pri", fn: () => { (ST.ui.want = ST.ui.want || {})[t.k] = true; saveSide(); toast("Terima kasih! Kami catat. · Thanks, noted."); } }]) },
     h("em", { class: "tbadge soon", text: "Segera hadir" }), h("span", { class: "tic", text: t.ic, "aria-hidden": "true" }), h("b", { text: t.t }), h("i", { text: t.e }), h("span", { class: "td", text: t.d }), h("i", { text: t.de }));
-  if (deptOn()) return deptHome(cards, card, foot);
-  return h("div", { class: "home" },
-    h("div", { class: "hhead" }, h("div", null, h("h1", { text: ((ST.owner || "").trim() ? "Halo, " + ST.owner.trim() + "! " : "") + "Apa yang ingin Anda kerjakan?" }), h("i", { text: "What would you like to work on?" })),
-      h("div", { class: "hbiz" }, h("b", { text: ST.name }), h("span", { class: "muted", text: " · " + optName(ST.type) }))),
-    qsNudge(),
-    rqHome(),
-    h("div", { class: "tgrid" }, cards.map(card), SOON.map(soon)),
-    h("div", { class: "hlinks" }, h("button", { type: "button", class: "btn ghost", onclick: () => { (ST.ui.tstep = ST.ui.tstep || {}).target = 9; setTask("target"); } }, "📄 Laporan lengkap", h("i", { text: "Full report" })),
-      h("button", { type: "button", class: "btn ghost", onclick: () => setTask("profil") }, "✎ Profil usaha", h("i", { text: "Business profile" })),
-      h("button", { type: "button", class: "btn ghost soonl", onclick: fingerInfo }, "🖐 Mesin absen", h("em", { class: "tbadge soon", text: "Segera hadir" }), h("i", { text: "Fingerprint machine" }))));
+  return deptHome(cards, card, foot);
 }
 /* item 229 (owner 1 Jan 2027): "Tim terpisah" = Ya → the homepage has a department sidebar. 📊 Pemilik (start, master page) sees every department;
    each department shows only its cards and a 🔔 inbox made of the reminders its cards already raise (orange lines, requests between teams, faktur waiting payment).
    A view, not a login – everyone still shares one account (role logins later). A department with no visible card is hidden. ST.ui.dept = open department. */
-const deptOn = () => ST.qs.team === true;
-const DEPTS = [["mkt", "📣", "Marketing", "Sales & marketing", "Harga, penawaran, kasir dan faktur ke klien.", ["harga", "proyek", "pos", "faktur", "target"]],
-  ["ppic", "🏭", "PPIC", "Production planning", "Produk & resep, rencana produksi, mesin dan hasil produksi.", ["hpp", "proyek", "mesin", "energi", "stok"]],
+/* item 234 (owner 1 Jan 2027): every business gets this homepage (solo owners too – each job area on its own page instead of 17 cards on one);
+   "Tim terpisah" now only switches on requests between teams and 👥 Pengguna / 🔒 device lock. One home per card (Proyek in Marketing + PPIC, each editing its own part). */
+const DEPTS = [["mkt", "📣", "Marketing", "Sales & marketing", "Harga, penawaran proyek dan kasir.", ["harga", "proyek", "pos"]],
+  ["ppic", "🏭", "PPIC", "Production planning", "Produk & resep, rencana produksi dan mesin.", ["hpp", "proyek", "mesin"]],
   ["gdg", "📦", "Gudang & Pembelian", "Warehouse & purchasing", "Bahan, stok dan pesanan ke supplier.", ["bahan", "stok", "beli"]],
   ["logi", "🚚", "Logistik", "Logistics", "Pengiriman, kendaraan dan tarif.", ["logistik"]],
-  ["fin", "💰", "Keuangan", "Finance", "Kas, tagihan dan biaya bulanan.", ["kas", "faktur", "biaya"]],
+  ["fin", "💰", "Keuangan", "Finance", "Kas, faktur dan tagihan ke klien.", ["kas", "faktur"]],
   ["sdm", "👥", "SDM", "People", "Pekerja, upah, lembur, absen dan kontrak.", ["pekerja"]]];
-/* follow-up (owner): 📊 Pemilik is the planning page – no separate Perencanaan department */
-const OWN_K = ["modal", "biaya", "energi", "target"];
+/* 📊 Pemilik = planning cards, filled once or twice a year (owner's order) */
+const OWN_K = ["biaya", "energi", "modal", "target"];
+function pjMsgs(dk) {
+  const out = []; if (qsOff("order")) return out;
+  const T = k => TASKS.find(x => x.k === k), nm = p => (p.n || "").trim() || "Proyek tanpa nama", open = p => () => { pjOpen = p.id; setTask("proyek"); };
+  (ST.projects || []).forEach(p => {
+    if (p.st === "deal" && (!dk || dk === "ppic")) out.push({ t: T("proyek"), txt: "📋 " + nm(p) + " deal – siapkan rencana produksi", go: open(p) });
+    if (p.st === "prod" && (!dk || dk === "gdg")) out.push({ t: T("stok"), txt: "🏭 " + nm(p) + " mulai produksi – siapkan bahan (bon bahan)", go: () => setTask("stok") });
+    if (p.st !== "done") return; const cl = (p.client || "").trim().toLowerCase();
+    if (ST.qs.logi === true && (!dk || dk === "logi") && !(LG().sj || []).some(x => x.pj === p.id)) out.push({ t: T("logistik"), txt: "🚚 " + nm(p) + " selesai – atur pengiriman", go: () => setTask("logistik") });
+    /* shortcut: a faktur has no project link yet – "made" = any faktur for the same client */
+    if ((!dk || dk === "fin") && !FK().some(f => cl && (f.client || "").trim().toLowerCase() === cl)) out.push({ t: T("faktur"), txt: "🧾 " + nm(p) + " selesai – buat faktur", go: () => setTask("faktur") });
+  });
+  return out.filter(x => x.t);
+}
 /* inbox lines: the card's orange / amber reminders (not plain status text), plus faktur waiting payment for Keuangan */
 function deptInbox(D, cards, foot) {
   const ks = D ? D[5] : cards.map(t => t.k), out = [];
-  cards.filter(t => ks.includes(t.k)).forEach(t => { const rq = D && D[0] !== "mkt" && t.k !== "logistik" && rqFoot(t.k); /* a delivery price waiting / answered is for Marketing only */
+  cards.filter(t => ks.includes(t.k)).forEach(t => { const rq = D && D[0] === "ppic" && t.k === "proyek" && rqFoot(t.k); /* a delivery price waiting / answered is for whoever writes the quote or faktur – not PPIC */
     [].concat(foot(t) || []).flat(3).filter(e => e && e.classList && !e.classList.contains("tst") && !(rq && e.textContent === rq.textContent)).forEach(e => out.push({ t, txt: e.textContent.trim(), tip: e.title || "", go: () => setTask(t.k) })); });
   if ((!D || D[0] === "fin") && ST.fak) { const F = fkWait(); if (F.length) out.push({ t: TASKS.find(x => x.k === "kas"), txt: "🧾 " + F.length + " faktur sudah dikirim ke klien – menunggu pembayaran" + (F.some(fkLate) ? " (ada yang lewat jatuh tempo)" : ""), go: () => { pmSet("kas", "fin"); setTask("kas"); } }); }
+  out.push(...pjMsgs(D ? D[0] : null));
   const seen = new Set(); return out.filter(x => { const k = x.t.k + x.txt; if (seen.has(k)) return false; seen.add(k); return true; });
 }
 function deptHome(cards, card, foot) {
   const LU = lockUser(), vis = LU ? DEPTS.filter(x => x[0] === LU.d) : DEPTS.filter(D => cards.some(t => D[5].includes(t.k))), cur = LU ? LU.d : vis.some(D => D[0] === ST.ui.dept) ? ST.ui.dept : "own", D = vis.find(x => x[0] === cur) || null;
-  const box = (L, all) => L.length ? h("div", { class: "dinbox", role: "region", "aria-label": "Kotak masuk" }, h("b", { text: D ? "🔔 Kotak masuk " + D[2] : "🔔 Perlu tindak lanjut – per bagian" }),
-    L.map(x => h("button", { type: "button", class: "dinrow", title: x.tip || null, onclick: x.go }, all ? h("span", { class: "dintag", text: x.dep }) : h("span", { class: "dintag", text: x.t.ic + " " + x.t.t }), h("span", { text: x.txt })))) : null;
+  const box = (L, all) => h("div", { class: "dboxes" }, h("div", { class: "dinbox" + (L.length ? "" : " empty"), role: "region", "aria-label": "Kotak masuk" }, h("b", { text: D ? "🔔 Kotak masuk " + D[2] : "🔔 Perlu tindak lanjut – per bagian" }),
+    L.length ? L.map(x => h("button", { type: "button", class: "dinrow", title: x.tip || null, onclick: x.go }, all ? h("span", { class: "dintag", text: x.dep }) : h("span", { class: "dintag", text: x.t.ic + " " + x.t.t }), h("span", { text: x.txt })))
+      : h("span", { class: "dinok", text: "✓ Tidak ada pesan · Nothing waiting" })), logBox(D));
   pgMenu((LU ? [] : [{ k: "own", ic: "📊", t: "Pemilik", e: "Owner – planning", n: String(deptInbox(null, cards, foot).length || "") }]).concat(vis.map(x => ({ k: x[0], ic: x[1], t: x[2], e: x[3], n: String(deptInbox(x, cards, foot).length || "") }))),
     cur, k => { ST.ui.dept = k; saveSide(); });
   if (!D) { /* 📊 Pemilik – the master page */
@@ -6443,7 +6482,7 @@ function deptHome(cards, card, foot) {
       qsNudge(), rqHome(),
       box(all, true),
       h("div", { class: "tgrid" }, OWN_K.map(k => cards.find(t => t.k === k)).filter(Boolean).map(card)),
-      usersCard(),
+      ST.qs.team === true ? usersCard() : null,
       h("div", { class: "hlinks" }, h("button", { type: "button", class: "btn ghost", onclick: () => { (ST.ui.tstep = ST.ui.tstep || {}).target = 9; setTask("target"); } }, "📄 Laporan lengkap", h("i", { text: "Full report" })),
         h("button", { type: "button", class: "btn ghost", onclick: () => setTask("profil") }, "✎ Profil usaha", h("i", { text: "Business profile" }))));
   }
@@ -6451,7 +6490,8 @@ function deptHome(cards, card, foot) {
     h("div", { class: "hhead" }, h("div", null, h("h1", { text: D[1] + " " + D[2] }), h("i", { text: D[3] + " – " + D[4] })), h("div", { class: "hbiz" }, h("b", { text: ST.name }),
       LU ? h("button", { type: "button", class: "btn ghost lockb", onclick: lockMenu }, "🔒 " + LU.n, h("i", { text: "Ganti / buka kunci · Switch or unlock" })) : null)),
     box(deptInbox(D, cards, foot)),
-    h("div", { class: "tgrid" }, cards.filter(t => D[5].includes(t.k)).sort((p, q) => D[5].indexOf(p.k) - D[5].indexOf(q.k)).map(card)));
+    h("div", { class: "tgrid" }, cards.filter(t => D[5].includes(t.k)).sort((p, q) => D[5].indexOf(p.k) - D[5].indexOf(q.k)).map(card)),
+    D[0] === "sdm" ? h("div", { class: "hlinks" }, h("button", { type: "button", class: "btn ghost soonl", onclick: fingerInfo }, "🖐 Mesin absen", h("em", { class: "tbadge soon", text: "Segera hadir" }), h("i", { text: "Fingerprint machine" }))) : null);
 }
 /* item 230 (owner 1 Jan 2027): 👥 Pengguna on 📊 Pemilik + 🔒 device lock. Stays on the owner's one account (☁ data is per Claude account – staff can't
    have their own yet). The owner adds each staff member with a department; the app makes a 6-digit PIN, shown ONCE (owner: "Reset PIN, shown once"
@@ -6740,7 +6780,7 @@ function render() {
   binds = []; PAGE_TOC = null; syncMach(); R = calcAll(ST); document.body.classList.remove("sheet"); /* picking a product in the phone sheet opens it in the page */
   const uc = $("#unsavedChip"); uc.onclick = showHistory;
   bind(uc, el => { const n = unsaved().length; el.hidden = !n; el.textContent = ""; el.append(`● ${n}`, h("span", { class: "hlong", text: " belum disimpan" })); el.title = "Unsaved changes – tap to see them"; });
-  const TK = curTask(), dh = !TK && (deptOn() || !!lockUser()); $("#dataBtn").hidden = !!lockUser() || $("#shell").hidden; document.body.classList.toggle("posm", !TK && !dh); document.body.classList.toggle("pgm", dh || (!!TK && !!(TK.pos || TK.page))); document.body.classList.toggle("dhm", dh); homeBtn(); /* item 218: page cards keep the side menu */
+  const TK = curTask(), dh = !TK; $("#dataBtn").hidden = !!lockUser() || $("#shell").hidden; document.body.classList.toggle("posm", !TK && !dh); document.body.classList.toggle("pgm", dh || (!!TK && !!(TK.pos || TK.page))); document.body.classList.toggle("dhm", dh); homeBtn(); /* item 218: page cards keep the side menu */
   if (!TK || TK.pos || TK.page) { $("#sum").hidden = true; document.documentElement.style.setProperty("--sumh", "0px"); sideSrc = null; const m = $("#main"); m.textContent = ""; m.append(TK ? (TK.page === "logi" ? logiPage() : TK.page === "stok" ? stokPage() : TK.page === "beli" ? beliPage() : TK.page === "fak" ? fakPage() : TK.page === "kas" ? kasPage() : TK.page ? projPage() : posPage()) : homePage()); fitFrame(); italicEn(m); coachFab(); return; }
   if (!TK.steps.includes(step)) { step = TK.steps[0]; ST.ui.step = step; }
   const m = $("#main"); m.textContent = ""; m.append(frame(h("div", { class: "page" }, VIEWS[step]())));
