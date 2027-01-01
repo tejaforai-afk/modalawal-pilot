@@ -898,6 +898,25 @@ body.dhm .shell>main{overflow:auto}
 .otform .n{text-align:right}.otform .c{text-align:center}
 .otform tfoot td{font-weight:700;background:#F6F8F9}
 .ofnote{font-size:11.5px;color:#5A6B73;margin:4px 0 22px}
+/* item 238: 📇 Data Pelanggan – printable sign-up form (Indonesian, English in small italics) and page bits */
+.mform .mfsec{font-weight:700;background:#EEF3F5;padding:4px 8px;margin:14px 0 8px;font-size:12.5px}
+.mform i{font-size:10.5px}
+body.noen :is(#main,#otprint) .mform i{display:inline!important} /* the form is always bilingual (owner) */
+.mfln{display:flex;gap:8px;align-items:flex-end;margin:10px 0}.mfln>span{white-space:nowrap}.mfbar{flex:1;border-bottom:1px solid #5A6B73;height:14px}
+.mfcb{display:inline-flex;align-items:center;gap:5px;margin:4px 16px 4px 0}.mfcb:before{content:"";width:12px;height:12px;border:1.3px solid #1F2A30;flex:none}
+.mffine{font-size:11px;color:#5A6B73;margin:16px 0 8px}
+.mform .ofsig{display:grid;grid-template-columns:1fr 1fr;gap:30px}
+.mfstaff{border:1.3px dashed #9FB0B8;padding:6px 10px;margin-top:16px;font-size:12px}
+.memchips{flex-wrap:wrap}.memchips button{flex:0 0 auto}
+.memtypes{display:flex;flex-wrap:wrap;gap:8px;align-items:center}.memtype{display:flex;align-items:center;gap:4px}.memtype .inp{width:170px}
+.memwa{padding:4px 10px;font-size:13px;text-decoration:none;white-space:nowrap}
+.memtbl td small{display:block}
+/* item 239: ✉ Blast promo */
+.memmsg{width:100%;min-height:150px;resize:vertical;font:inherit;line-height:1.45}
+.memcount{display:flex;flex-direction:column;justify-content:flex-end;padding-bottom:6px}.memcount b{font-size:20px}
+.memposter{display:flex;gap:14px;align-items:center;margin:4px 0 12px;padding:10px;border:1.5px dashed #cfdbe1;border-radius:12px}.memposter img{max-width:140px;max-height:180px;border-radius:8px;box-shadow:0 1px 4px rgba(0,0,0,.15)}.memposter>div{display:flex;flex-direction:column;gap:6px}.memposter .btn{width:auto;align-self:flex-start}
+.memsend{display:flex;flex-direction:column;gap:8px;margin-top:8px}.memgrp{display:flex;gap:8px;align-items:center;flex-wrap:wrap}.memgrp>b{min-width:120px}.memgrp a{text-decoration:none}
+.memhist{margin-top:12px;font-size:13px}.memhist>div{display:grid;grid-template-columns:110px 1fr auto;gap:8px;padding:5px 0;border-bottom:1px solid #e3eaee}
 .ofplace{text-align:right;margin-bottom:8px}
 .ofsig{display:grid;grid-template-columns:1fr 1fr;gap:36px;text-align:center}
 .ofsig .ln{height:64px;border-bottom:1px solid #1F2A30;margin:6px 16px 4px}
@@ -1395,7 +1414,7 @@ function compute(st) {
       const AH = all ? sumTH : (AF ? P[AF - 1].tgt * P[AF - 1].eh : 0);
       const AC = AD === "P" ? 1 : (has(s.ppl) ? Math.max(1, s.ppl) : 1);
       const AI = AD === "P" ? (has(s.pcs) ? s.pcs : 1) : 0;
-      const cost = AD === "P" ? ("pcsM" in s ? s.rate * N(s.pcsM) : s.rate * AI * AG) : AD === "B" ? s.rate * (has(s.days) ? s.days : HK) * AC : s.rate * AC;
+      const cost = AD === "P" ? ("pcsM" in s ? s.rate * N(s.pcsM) : s.rate * AI * AG) : AD === "B" ? s.rate * (has(s.days) ? s.days : HK) * AC : (s.rate + (has(s.tk) ? s.tk : 0)) * AC; /* item 236: + monthly attendance allowance (web app only) */
       row.cost = cost; staffTotal += cost; if (AD === "F") salaryFixed += cost;
       for (let k = 0; k < K; k++) {
         if (!(all || AF === k + 1)) continue;
@@ -2949,7 +2968,8 @@ function billsPage() {
 function staffForm(s, PAY, SUF, prodOpts) {
   return [h("div", { class: "grid2" }, fld("Nama", "Name", txtIn(s, "n", { label: "Nama", ph: "mis. Budi" })), fld("Jabatan", "Role", h("div", null, txtIn(s, "role", { label: "Jabatan", ph: "mis. Koki" }), exBadge(s)))),
     h("div", { class: "grid2" }, fld("Jenis upah", "Pay type", selIn(s, "jenis", PAY, { empty: "– pilih –", rerender: false, after: () => { if (s.jenis === "P" && !("pcsM" in s)) s.pcsM = null; POP && POP.draw(); } }), "", "pay"),
-      fld("Tarif", "Rate", numIn(s, "rate", { rp: true, suf: SUF[s.jenis] || "", label: "Tarif" }))),
+      fld(s.jenis === "M" ? "Gaji pokok" : "Tarif", s.jenis === "M" ? "Basic salary" : "Rate", numIn(s, "rate", { rp: true, suf: SUF[s.jenis] || "", label: "Tarif" }))),
+    s.jenis === "M" ? fld("Tunjangan kehadiran", "Attendance allowance", numIn(s, "tk", { rp: true, suf: "/bulan", label: "Tunjangan kehadiran", ph: "Kosong = tidak ada" })) : null,
     s.jenis === "P" ? fld("Pcs dibuat per bulan", "Pieces per month", numIn(s, "pcsM", { suf: "pcs", dec: 2, label: "Pcs dibuat per bulan" }), "", "pcs") : null,
     s.jenis === "D" ? fld("Masuk hari apa saja?", "Which days does this person work?", h("div", null, dayChips(staffWd(s), d => { const cur = staffWd(s), nw = WDORDER.filter(x => cur.includes(x) !== (x === d)), ow = openWd();
         if (nw.length === ow.length && nw.every(x => ow.includes(x))) { delete s.wd; delete s.days; } else { s.wd = nw; s.days = perMonth(nw.length); } touch(s); changed(); POP && POP.draw(); }, "Hari masuk"),
@@ -3192,7 +3212,7 @@ function chkIn(o, k, id, en, rr) {
 function pkwtDoc(s) {
   const e = x => String(x == null ? "" : x).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]);
   const ___ = "………………………………", tgl = d => d ? new Date(d + "T00:00:00").toLocaleDateString("id-ID", { day: "numeric", month: "long", year: "numeric" }) : ___;
-  const upah = has(s.rate) ? rp(s.rate) + { M: " per bulan", D: " per hari kerja", P: " per pcs (borongan)" }[s.jenis || "M"] : "Rp " + ___ + " per bulan";
+  const upah = has(s.rate) ? rp(s.rate) + { M: " per bulan", D: " per hari kerja", P: " per pcs (borongan)" }[s.jenis || "M"] + (tkOf(s) ? " ditambah tunjangan kehadiran " + rp(tkOf(s)) + " per bulan" : "") : "Rp " + ___ + " per bulan";
   const P = (n, t, ...li) => `<h3>Pasal ${n} – ${t}</h3>` + li.map(x => `<p>${x}</p>`).join("");
   return `<html><head><meta charset="utf-8"><title>Contoh PKWT</title><style>body{font-family:Calibri,Arial,sans-serif;font-size:11pt;line-height:1.4}h1{font-size:15pt;text-align:center;margin:0}h3{font-size:11pt;margin:14pt 0 4pt}.c{text-align:center}.note{border:1px solid #b45309;background:#fff7ed;padding:8pt;font-size:9.5pt}td{vertical-align:top;padding:2pt 6pt}</style></head><body>
 <p class="note"><b>CONTOH – bukan nasihat hukum.</b> Contoh ini dibuat otomatis oleh ModalAwal.id sebagai titik awal. Sesuaikan dengan keadaan Anda dan periksa ke Dinas Tenaga Kerja setempat atau konsultan hukum sebelum ditandatangani. Aturan dapat berubah – cek ketentuan terbaru di kemnaker.go.id (antara lain UU 13/2003 jo. UU 6/2023 dan PP 35/2021).</p>
@@ -3254,6 +3274,10 @@ const jamOf = s => (s && s.jam) || ST.settings.jam || JAM0;
 const tmin = t => { const [a, b] = String(t || "").split(":").map(Number); return isNaN(a) ? 0 : a * 60 + (b || 0); };
 const jamDay = j => Math.max(0, Math.round(((tmin(j.b) - tmin(j.a)) / 60 - N(j.rest)) * 100) / 100);
 /* hourly wage: monthly = salary ÷ 173 (government rule, 40 h a week); daily = day rate ÷ working hours a day */
+/* item 236 (owner 1 Jan 2027): monthly attendance allowance s.tk – part of the planned monthly pay; not in the hourly overtime base
+   (gaji ÷ 173); an unpaid absent day cuts (gaji + tunjangan) ÷ 26. Empty = old behaviour. */
+const tkOf = s => s.jenis === "M" && has(s.tk) ? N(s.tk) : 0;
+const gajiTxt = s => tkOf(s) ? " (pokok " + rp(s.rate) + " + tunjangan kehadiran " + rp(tkOf(s)) + ")" : "";
 const hourly = s => s.jenis === "M" ? N(s.rate) / 173 : s.jenis === "D" && jamDay(jamOf(s)) ? N(s.rate) / jamDay(jamOf(s)) : 0;
 /* suggested rates when none typed: first hour × 1.5, later hours × 2 */
 const otDef = s => ({ r1: Math.round(hourly(s) * 1.5), r2: Math.round(hourly(s) * 2) });
@@ -3351,7 +3375,7 @@ function payBase(s, m) {
   m = m || curMonth(); const i = ST.staff.indexOf(s), plan = (R.staff[i] && R.staff[i].cost) || 0, inM = x => (x.d || "").slice(0, 7) === m;
   const absM = (s.abs || []).filter(inM), otM = s.jenis === "P" ? [] : (s.ot || []).filter(inM);
   const otH = otM.reduce((a, x) => a + N(x.h), 0), otRp = otM.reduce((a, x) => a + otAmt(s, x), 0), base = { plan, absM, absN: absM.length, otH, otRp };
-  if (s.jenis === "M") { const cut = absM.filter(x => !absPaid(s, x)).length, cutRp = N(s.rate) / 26 * cut; return Object.assign(base, { cut, cutRp, pay: Math.max(0, plan - cutRp) + otRp }); }
+  if (s.jenis === "M") { const cut = absM.filter(x => !absPaid(s, x)).length, cutRp = (N(s.rate) + tkOf(s)) / 26 * cut; return Object.assign(base, { cut, cutRp, pay: Math.max(0, plan - cutRp) + otRp }); }
   if (s.jenis === "D") { const mo = monthOpen(m), wd = openWd().length || 1, planDays = has(s.days) ? N(s.days) : N(ST.settings.hk);
     const sched = Array.isArray(s.wd) ? monthOpen(m, s.wd).open : has(s.days) ? Math.round(mo.open * Math.min(1, wkOf(s.days) / wd) * 10) / 10 : mo.open, worked = Math.max(0, sched - absM.length), perDay = planDays ? plan / planDays : N(s.rate);
     const pay = perDay * worked; return Object.assign(base, { mo, sched, worked, cut: absM.length, cutRp: Math.max(0, plan - pay), pay: pay + otRp }); }
@@ -3360,7 +3384,7 @@ function payBase(s, m) {
 function payBox(s) {
   if (!s.jenis) return null;
   return bind(h("div", { class: "paybox" }), el => { const p = payNow(s); el.textContent = "";
-    const lines = s.jenis === "M" ? [["Gaji per bulan", rp(p.plan)], ["Potongan absen: " + p.cut + " hari × " + rp(N(s.rate) / 26) + " (gaji ÷ 26)", p.cut ? "− " + rp(p.cutRp) : rp(0)]]
+    const lines = s.jenis === "M" ? [["Gaji per bulan" + gajiTxt(s), rp(p.plan)], ["Potongan absen: " + p.cut + " hari × " + rp((N(s.rate) + tkOf(s)) / 26) + " (gaji ÷ 26)", p.cut ? "− " + rp(p.cutRp) : rp(0)]]
       : s.jenis === "D" ? [["Hari buka " + monthName(curMonth()) + (has(s.days) ? " (jadwal " + (staffWd(s).map(x => DAYN[x]).join(", ") || "tidak ada hari") + ")" : ""), nf(p.sched, 1) + " hari"], ["Tidak masuk", "− " + p.cut + " hari"], ["Hari masuk × upah harian", nf(p.worked, 1) + " hari"]]
       : [["Borongan: upah = pcs × tarif. Absen hanya dicatat.", ""]];
     if (s.jenis !== "P" && (p.otH || p.otRp)) lines.push(["Lembur: " + nf(p.otH, 1) + " jam" + (otPays(s) ? "" : " (tanpa uang lembur)"), otPays(s) ? "+ " + rp(p.otRp) : rp(0)]);
@@ -3429,7 +3453,7 @@ function otForm(s, m) {
 function upahForm(s, m) {
   const p = payNow(s, m), pays = otPays(s), otR = s.jenis === "P" ? [] : otRowsM(s, m), absR = p.absM.slice().sort((a, b) => a.d < b.d ? -1 : 1);
   const L = [], tr = (a, b, c, cls) => h("tr", { class: cls || "" }, fTd(a), fTd(b, "n"), fTd(c, "n" + (/^−/.test(c) ? " minus" : "")));
-  if (s.jenis === "M") L.push(tr("Gaji per bulan", "", rp(p.plan)), tr("Potongan absen (tidak dibayar)", p.cut + " hari × " + rp(N(s.rate) / 26), p.cut ? "− " + rp(p.cutRp) : rp(0)));
+  if (s.jenis === "M") L.push(tr("Gaji per bulan" + gajiTxt(s), "", rp(p.plan)), tr("Potongan absen (tidak dibayar)", p.cut + " hari × " + rp((N(s.rate) + tkOf(s)) / 26), p.cut ? "− " + rp(p.cutRp) : rp(0)));
   else if (s.jenis === "D") L.push(tr("Hari kerja terjadwal", nf(p.sched, 1) + " hari", ""), tr("Tidak masuk", "− " + p.cut + " hari", ""), tr("Hari masuk × upah harian", nf(p.worked, 1) + " hari", rp(p.pay - p.otRp - p.kom - p.svc)));
   else L.push(tr("Upah borongan (pcs × tarif per pcs)", "", rp(p.pay - p.kom - p.svc)));
   if (s.jenis !== "P" && p.otH) L.push(tr(pays ? "Uang lembur" : "Lembur (tanpa uang lembur)", nf(p.otH, 2) + " jam", pays ? "+ " + rp(p.otRp) : rp(0)));
@@ -4395,7 +4419,7 @@ async function loadXlsx() {
   try { if (!window.ExcelJS) await two("https://cdnjs.cloudflare.com/ajax/libs/exceljs/4.4.0/exceljs.min.js", "https://cdn.jsdelivr.net/npm/exceljs@4.4.0/dist/exceljs.min.js"); return true; }
   catch (e) { toast("Excel tidak bisa dibuat – coba lagi saat online · Couldn't load the Excel tool"); return false; }
 }
-const XF = { rp: "#,##0", rp2: "#,##0.00", num: "#,##0.##", pct: "0.0%", int: "#,##0" };
+const XF = { rp: "#,##0", rp2: "#,##0.00", num: "#,##0.##", pct: "0.0%", pct2: "0.00%", int: "#,##0" };
 function xlSheet(wb, name, title, extra) {
   const ws = wb.addWorksheet(name.replace(/[\\\/?*\[\]:]/g, " ").slice(0, 31)); ws._w = {}; ws._frozen = false;
   ws.addRow([(ST.name.trim() || "Usaha Anda") + " – " + title]).font = { bold: true, size: 14, color: { argb: "FF1F2A30" } };
@@ -4418,10 +4442,36 @@ function xlBlock(ws, heading, cols, rows) {
   ws.addRow([]);
 }
 const xT = (...v) => ({ tot: true, v });
+/* item 237 (owner 1 Jan 2027, like the Visma "Pengajuan Gaji" sheet): one pay request sheet for the month – commission basis, pay per
+   worker (basic, attendance allowance, absence cut, overtime, commission %, service charge, take-home), the tier table and signature lines. */
+function xlPengajuan(wb, m, P) {
+  const ws = xlSheet(wb, "Pengajuan Gaji " + monthName(m), "Pengajuan Gaji Staf – Periode " + monthName(m)), K = P.map(([, p]) => p.komQ).filter(Boolean);
+  const q0 = K.find(q => q.hit) || K[0], any = k => P.some(([, p]) => N(p[k]));
+  if (q0) xlBlock(ws, "Dasar Komisi", [["Keterangan", "txt"], ["Rp", "rp"]], [["Total penjualan (penentu tingkat)", q0.basis]].concat(q0.pot ? [["Potongan / tagihan kafe", -q0.pot]] : []).concat([xT("Indikator perhitungan komisi", q0.net)]));
+  const cut = any("cutRp"), ot = P.some(([s, p]) => s.jenis !== "P" && p.otH), svc = any("svc"), tk = P.some(([s]) => tkOf(s));
+  const cols = [["Nama", "txt"], ["Jabatan", "txt"], ["Gaji Pokok / Upah (Rp)", "rp"]].concat(tk ? [["T. Kehadiran (Rp)", "rp"]] : [], cut ? [["Potongan Absen (Rp)", "rp"]] : [], ot ? [["Lembur (Jam)", "num"], ["Komisi Lembur (Rp)", "rp"]] : [],
+    K.length ? [["Komisi Penjualan (Rp)", "rp"], ["Komisi %", "pct2"]] : [], svc ? [["Service Charge (Rp)", "rp"]] : [], [["Total (Rp)", "rp"]]);
+  const row = ([s, p]) => { const M = s.jenis === "M", base = M ? N(s.rate) * (has(s.ppl) ? Math.max(1, N(s.ppl)) : 1) : p.pay - p.otRp - p.kom - p.svc;
+    return [(s.n || "").trim() || "Tanpa nama", (s.role || "").trim(), base].concat(tk ? [tkOf(s) || null] : [], cut ? [M && p.cutRp ? -p.cutRp : null] : [], ot ? [s.jenis === "P" ? null : p.otH || null, s.jenis === "P" ? null : p.otRp || null] : [],
+      K.length ? [p.komQ ? p.kom : null, p.komQ && p.komQ.hit ? N(p.komQ.hit.p) : null] : [], svc ? [p.svc || null] : [], [p.pay]); };
+  const T = P.reduce((a, [, p]) => a + N(p.pay), 0), tot = xT("TOTAL TAKE HOME PAY", ...cols.slice(1).map((c, i) => i === cols.length - 2 ? T : ""));
+  xlBlock(ws, "Gaji Staf", cols, P.map(row).concat([tot]));
+  const W = P.filter(([, p]) => p.komQ && p.komQ.tiers.length), G = [];
+  W.forEach(([s, p]) => { const key = JSON.stringify(p.komQ.tiers.map(t => [N(t.t), N(t.p)])), g = G.find(x => x.key === key), r = (s.role || s.n || "").trim();
+    if (g) { if (r && !g.roles.includes(r)) g.roles.push(r); } else G.push({ key, roles: [r], tiers: p.komQ.tiers }); });
+  if (G.length) { const TS = [...new Set(G.flatMap(g => g.tiers.map(t => N(t.t))))].sort((a, b) => a - b);
+    xlBlock(ws, "Tabel Perhitungan Bonus Penjualan", [["Penjualan mulai (Rp)", "rp"]].concat(G.map(g => [g.roles.join(" / ") || "Komisi", "pct2"])),
+      TS.map(t => [t].concat(G.map(g => { const x = g.tiers.find(y => N(y.t) === t); return x ? N(x.p) : null; })))); }
+  const last = new Date(+m.slice(0, 4), +m.slice(5, 7), 0).toLocaleDateString("id-ID", { day: "numeric", month: "long", year: "numeric" });
+  [["……………, " + last], [(ST.name || "").trim()], [], [], ["( ……………………… )", "", "( ……………………… )"], ["Diajukan oleh", "", "Disetujui oleh"]].forEach(r => ws.addRow(r));
+}
 const xlNum = v => has(v) ? N(v) : null;
 const xMachOf = o => o.mach && ST.machines.find(x => x.fromU === o.id);
 const machGroup = m => { const id = m.fromU; return id && (ST.modal.D || []).some(o => o.id === id) ? "Pendukung" : "Utama"; };
 const XL_CARDS = {
+  pelanggan: wb => { const L = MEM().list.filter(x => (x.n || "").trim()).sort((a, b) => a.n.localeCompare(b.n));
+    xlBlock(xlSheet(wb, "Data Pelanggan", "Data Pelanggan"), null, [["Nama", "txt"], ["Perusahaan", "txt"], ["WhatsApp", "txt"], ["Email", "txt"], ["Status", "txt"], ["Jenis Member", "txt"], ["Mulai", "txt"], ["Berakhir", "txt"], ["Tahu Dari", "txt"], ["Catatan", "txt"]],
+      L.map(x => [x.n.trim(), x.co || "", x.wa || "", x.em || "", x.st === "lama" ? "Perpanjang" : "Baru", x.ty || "", x.from ? rowDate(x.from) : "", x.to ? rowDate(x.to) : "", x.src || "", x.note || ""])); },
   biaya: wb => { const B = ST.bills, ws = xlSheet(wb, "Biaya Bulanan", "Biaya Bulanan");
     xlBlock(ws, "Tagihan & Biaya Tetap per Bulan", [["Biaya", "txt"], ["Keterangan", "txt"], ["Per Bulan (Rp)", "rp"]], [
       ["Listrik PLN (total tagihan)", "", xlNum(B.listrik)], ["  dikurangi: dipakai mesin", "otomatis dari List Mesin", -Math.abs(N(R.elecMach))],
@@ -4437,14 +4487,15 @@ const XL_CARDS = {
     xlBlock(ws, null, [["Keterangan", "txt"], ["Nilai", "txt"]], [["Hari buka usaha", openWd().map(x => DAYN[x]).join(", ")], ["Penyusutan mesin / bulan (Rp)", nf(Math.round(R.machDepMonth || 0))]]); },
   pekerja: (wb, m) => { const PAYN = { M: "Gaji bulanan", D: "Upah harian", P: "Borongan per pcs" }, L = ST.staff.filter(s => s.n || s.role || has(s.rate));
     const ws = xlSheet(wb, "Pekerja", "Pekerja"), prodN = s => s.jenis === "M" ? "" : !s.prod || s.prod === "all" ? "Semua produk" : (ST.cards.find(c => c.id === s.prod) || {}).n || "";
-    xlBlock(ws, "Data Pekerja & Upah Rencana", [["Nama", "txt"], ["Jabatan", "txt"], ["No. ID", "txt"], ["Jenis Upah", "txt"], ["Tarif (Rp)", "rp"], ["Hari / Pcs per Bulan", "num"], ["Untuk Produk", "txt"], ["Rencana / Bulan (Rp)", "rp"], ["Kontrak", "txt"], ["BPJS", "txt"]],
-      L.map(s => [(s.n || "").trim() || "Tanpa nama", (s.role || "").trim(), s.sid || "", PAYN[s.jenis] || "", xlNum(s.rate), s.jenis === "D" ? N(has(s.days) ? s.days : ST.settings.hk) : s.jenis === "P" ? xlNum(s.pcsM) : null, prodN(s), (R.staff[ST.staff.indexOf(s)] || {}).cost,
-        s.pkwt ? "PKWT" + (s.pkwtEnd ? " s.d. " + rowDate(s.pkwtEnd) : "") : "", [s.bpjsTk ? "BPJS TK" : "", s.bpjsKs ? "BPJS Kes" : ""].filter(Boolean).join(", ")]).concat([xT("TOTAL", "", "", "", null, null, "", R.staffTotal, "", "")]));
+    xlBlock(ws, "Data Pekerja & Upah Rencana", [["Nama", "txt"], ["Jabatan", "txt"], ["No. ID", "txt"], ["Jenis Upah", "txt"], ["Tarif / Gaji Pokok (Rp)", "rp"], ["Tunjangan Kehadiran (Rp)", "rp"], ["Hari / Pcs per Bulan", "num"], ["Untuk Produk", "txt"], ["Rencana / Bulan (Rp)", "rp"], ["Kontrak", "txt"], ["BPJS", "txt"]],
+      L.map(s => [(s.n || "").trim() || "Tanpa nama", (s.role || "").trim(), s.sid || "", PAYN[s.jenis] || "", xlNum(s.rate), tkOf(s) || null, s.jenis === "D" ? N(has(s.days) ? s.days : ST.settings.hk) : s.jenis === "P" ? xlNum(s.pcsM) : null, prodN(s), (R.staff[ST.staff.indexOf(s)] || {}).cost,
+        s.pkwt ? "PKWT" + (s.pkwtEnd ? " s.d. " + rowDate(s.pkwtEnd) : "") : "", [s.bpjsTk ? "BPJS TK" : "", s.bpjsKs ? "BPJS Kes" : ""].filter(Boolean).join(", ")]).concat([xT("TOTAL", "", "", "", null, null, null, "", R.staffTotal, "", "")]));
     const P = L.map(s => [s, payNow(s, m)]), done = (ST.ui.printed || {})[m] || [], sum = k => P.reduce((a, [, p]) => a + N(p[k]), 0);
     const w2 = xlSheet(wb, "Upah " + monthName(m), "Upah " + monthName(m));
     xlBlock(w2, "Upah Bulan " + monthName(m), [["Nama", "txt"], ["Jenis Upah", "txt"], ["Rencana (Rp)", "rp"], ["Absen (Hari)", "int"], ["Potongan Absen (Rp)", "rp"], ["Lembur (Jam)", "num"], ["Uang Lembur (Rp)", "rp"], ["Komisi (Rp)", "rp"], ["Service Charge (Rp)", "rp"], ["Upah Bulan Ini (Rp)", "rp"], ["Formulir Upah", "txt"]],
       P.map(([s, p]) => [(s.n || "").trim() || "Tanpa nama", PAYN[s.jenis] || "", p.plan, p.absN, p.cutRp || 0, s.jenis === "P" ? null : p.otH, s.jenis === "P" ? null : p.otRp, p.komQ ? p.kom : null, p.svcQ ? p.svc : null, p.pay, done.includes(s.id) ? "Dicetak" : "Belum"])
         .concat([xT("TOTAL", "", sum("plan"), sum("absN"), sum("cutRp"), sum("otH"), sum("otRp"), sum("kom"), sum("svc"), sum("pay"), "")]));
+    xlPengajuan(wb, m, P);
     const inM = x => (x.d || "").slice(0, 7) === m, byD = (a, b) => a.d < b.d ? -1 : 1;
     const AB = L.flatMap(s => (s.abs || []).filter(inM).map(x => [x, s])).sort((a, b) => byD(a[0], b[0]));
     xlBlock(xlSheet(wb, "Absen " + monthName(m), "Absen " + monthName(m)), null, [["Tanggal", "txt"], ["Hari", "txt"], ["Nama", "txt"], ["Jenis", "txt"], ["Surat Dokter", "txt"], ["Upah", "txt"], ["Catatan", "txt"]],
@@ -4636,7 +4687,7 @@ function buildPDF(full) {
   const plPdf = () => plRows().map(([a, v, q]) => [a, v < 0 ? "(" + rp(-v) + ")" : rp(v), has(q) ? pc(q, 1) : "-"]);
   const PAYN = { M: "Gaji bulanan", D: "Upah harian", P: "Borongan per pcs" };
   const staffRows = () => ST.staff.filter(s => s.n || s.role || has(s.rate)).map(s => { const i = ST.staff.indexOf(s), pr = s.prod && s.prod !== "all" ? (ST.cards.find(c => c.id === s.prod) || {}).n : "Semua";
-    return [staffLabel(s) || "Tenaga kerja", PAYN[s.jenis] || "-", rp(s.rate), s.jenis === "D" ? nf(has(s.days) ? s.days : N(S.hk), 1) + " hari" : s.jenis === "P" ? nf(N(s.pcsM), 2) + " pcs" : "-", s.jenis === "M" ? "-" : (pr || "-"), rp(R.staff[i].cost)].concat(full ? [[s.pkwt ? "PKWT" + (s.pkwtEnd ? " s.d. " + fmtDate(s.pkwtEnd) : "") : "", s.bpjsTk ? "BPJS TK" : "", s.bpjsKs ? "BPJS Kes" : ""].filter(Boolean).join(", ") || "-"] : []); });
+    return [staffLabel(s) || "Tenaga kerja", PAYN[s.jenis] || "-", rp(s.rate) + (tkOf(s) ? " + " + rp(tkOf(s)) : ""), s.jenis === "D" ? nf(has(s.days) ? s.days : N(S.hk), 1) + " hari" : s.jenis === "P" ? nf(N(s.pcsM), 2) + " pcs" : "-", s.jenis === "M" ? "-" : (pr || "-"), rp(R.staff[i].cost)].concat(full ? [[s.pkwt ? "PKWT" + (s.pkwtEnd ? " s.d. " + fmtDate(s.pkwtEnd) : "") : "", s.bpjsTk ? "BPJS TK" : "", s.bpjsKs ? "BPJS Kes" : ""].filter(Boolean).join(", ") || "-"] : []); });
   const billRows = () => [["Tagihan listrik (total) / Electricity", rp(N(ST.bills.listrik))], ["  - dipakai mesin / used by machines", "- " + rp(R.elecMach)], ["Tagihan air (total) / Water", rp(N(ST.bills.air))], ["  - dipakai mesin / used by machines", "- " + rp(R.waterMach)],
     ["WiFi / internet", rp(N(ST.bills.wifi))], [E.EXTRA[E.tplType(ST.type)][0] + " / Rent", rp(N(ST.bills.sewa))], ["Pemasaran / Marketing", rp(N(ST.bills.mkt))]].concat(ST.otherFixed.filter(f => has(f.amt)).map(f => [f.n || "Biaya tetap lain", rp(f.amt)]));
   const wagePdf = () => { const D = wageData(curMonth()); if (!D.rows.length) return;
@@ -5136,6 +5187,8 @@ const TASKS = [
   /* 📦 Stok (owner 31 Dec 2026, item 213): own page, every business type */
   { k: "stok", ic: "📦", t: "Stok", e: "Inventory", d: "Stok bahan & produk: barang masuk, hasil produksi, berkurang otomatis saat terjual", de: "Materials & products: goods in, production, goes down automatically when sold", page: "stok", qs: [] },
   { k: "pos", ic: "🧾", t: "Kasir & Penjualan", e: "Sales log", d: "Catat penjualan harian & bandingkan dengan target", de: "Record daily sales and compare with your targets", pos: true, qs: [] },
+  /* 📇 Data Pelanggan (owner 1 Jan 2027, item 238): customer / member contacts typed by staff, printable sign-up form, end-of-membership reminders */
+  { k: "pelanggan", ic: "📇", t: "Data Pelanggan", e: "Customers & members", d: "Kontak pelanggan & member: nama, perusahaan, WA, email, masa member", de: "Customer & member contacts, membership dates", page: "mem", qs: [] },
   { k: "kas", ic: "📒", t: "Buku Kas", e: "Cash book", d: "Uang masuk & keluar, saldo kas & bank – penjualan masuk otomatis", de: "Money in & out, cash & bank balances – sales flow in by themselves", page: "kas", qs: [] }];
 /* the word for "recipe" follows the business type: resep, paket / bundling, komposisi / formula … */
 const recWord = () => lbl()[2].replace(/ Produk$/i, "").replace(/^Produk /i, "").toLowerCase();
@@ -6390,6 +6443,122 @@ function kasPage() {
         h("label", { class: "c" }, h("span", { class: "fl", text: t }), sel(kasMap(k), K.acc.map(a => [a.id, a.n || "Akun"]), v => { K.map[k] = v; commitSave(); render(); }, t))))),
     h("p", { class: "muted pjnote" }, "Berikutnya: tanda ✓ Sudah dibayar di 🛒 Pembelian, 👥 Upah dan sewa kendaraan masuk sendiri ke sini, lalu 📊 Laba Rugi bulanan.", h("i", { text: "Next: paid marks on purchases, wages and vehicle rental flow in here, then monthly profit & loss." })));
 }
+/* ---------- 📇 Data Pelanggan (item 238) ----------
+   ST.mem = { types: [names], list: [{ id, n, co, wa, em, st "baru"|"lama", ty, from, to, src, note, stop (not renewing), at }] }.
+   Reminder in Marketing's 🔔 box from 7 days before "to" until renewed (↻ Perpanjang moves the dates) or marked "Tidak perpanjang". Harian = no reminder. */
+const MEM_SRC = ["Instagram", "Teman", "Google", "Lewat depan", "Lainnya"];
+const MEM = () => { const M = ST.mem = ST.mem || {}; if (!Array.isArray(M.types)) M.types = ["Harian", "Bulanan", "Private office", "Ruang meeting"]; M.list = M.list || []; return M; };
+const memDay = x => /harian/i.test(x.ty || "");
+const memLeft = x => Math.round((new Date(x.to + "T00:00:00") - new Date(ymd(new Date()) + "T00:00:00")) / 864e5);
+const memDue = () => MEM().list.filter(x => x.to && !x.stop && !memDay(x) && memLeft(x) <= 7 && (x.n || "").trim());
+const memWa = x => (x.wa || "").replace(/\D/g, "").replace(/^0/, "62");
+/* the end date follows the type: Harian = same day, Bulanan = 1 month, Tahunan = 12 months; other types are typed by hand */
+function memAuto(x) { if (!x.from) return; const mo = /bulanan/i.test(x.ty || "") ? 1 : /tahunan/i.test(x.ty || "") ? 12 : memDay(x) ? 0 : null; if (mo == null) return;
+  const d = new Date(x.from + "T00:00:00"); if (mo) { d.setMonth(d.getMonth() + mo); d.setDate(d.getDate() - 1); } x.to = ymd(d); }
+function memPop(x, isNew) {
+  const M = MEM(), chips = (list, k, after) => h("div", { class: "seg memchips" }, list.map(v => h("button", { type: "button", class: x[k] === v ? "on" : "", "aria-pressed": String(x[k] === v), onclick: () => { x[k] = x[k] === v ? "" : v; if (after) after(); changed(); POP && POP.draw(); } }, v)));
+  const fromP = { get from() { return x.from; }, set from(v) { x.from = v; memAuto(x); } };
+  editPop({ title: isNew ? "Pelanggan baru" : "Pelanggan: " + ((x.n || "").trim() || "tanpa nama"), en: isNew ? "New customer" : "Customer", obj: x, list: M.list, isNew,
+    del: isNew ? null : () => M.list.splice(M.list.indexOf(x), 1),
+    check: () => { if (!(x.n || "").trim()) { toast("Isi namanya dulu · Fill in the name"); return false; } if (isNew) logAdd("pelanggan", "Pelanggan baru – " + x.n.trim()); return true; },
+    body: () => { const fi = dateIn(fromP, "from", "Mulai"); fi.addEventListener("change", () => POP && POP.draw());
+      return [h("div", { class: "grid2" }, fld("Nama lengkap", "Full name", txtIn(x, "n", { label: "Nama pelanggan", ph: "mis. Andi Wijaya" })), fld("Perusahaan / instansi", "Company", txtIn(x, "co", { label: "Perusahaan", ph: "opsional" }))),
+        h("div", { class: "grid2" }, fld("WhatsApp", "WhatsApp", txtIn(x, "wa", { label: "WhatsApp", ph: "0812-3456-7890", noDict: true })), fld("Email", "Email", txtIn(x, "em", { label: "Email", ph: "nama@email.com", noDict: true }))),
+        fld("Status", "Status", h("div", { class: "seg" }, [["baru", "Baru"], ["lama", "Perpanjang"]].map(([v, t]) => h("button", { type: "button", class: (x.st || "baru") === v ? "on" : "", "aria-pressed": String((x.st || "baru") === v), onclick: () => { x.st = v; changed(); POP && POP.draw(); } }, t)))),
+        fld("Jenis member", "Membership type (daftar diubah di halaman Data Pelanggan)", chips(M.types, "ty", () => memAuto(x))),
+        h("div", { class: "grid2" }, fld("Mulai", "Start", fi), fld("Berakhir", "End" + (memDay(x) || /bulanan|tahunan/i.test(x.ty || "") ? " – otomatis, bisa diubah" : ""), dateIn(x, "to", "Berakhir"))),
+        fld("Tahu dari mana?", "How did they hear about us?", chips(MEM_SRC, "src")),
+        fld("Catatan", "Note", txtIn(x, "note", { label: "Catatan pelanggan", ph: "opsional", max: 160 })),
+        !isNew && x.to && !memDay(x) ? h("div", { class: "grid2" }, h("button", { class: "btn ghost", type: "button", onclick: () => { const len = x.from ? Math.round((new Date(x.to + "T00:00:00") - new Date(x.from + "T00:00:00")) / 864e5) : 29, d = new Date(x.to + "T00:00:00"); d.setDate(d.getDate() + 1); x.from = ymd(d); x.st = "lama"; x.stop = false; memAuto(x);
+            if (x.to < x.from) { const e = new Date(d); e.setDate(e.getDate() + Math.max(0, len)); x.to = ymd(e); } /* other types keep the same length as the last period */ logAdd("pelanggan", x.n.trim() + " – perpanjang s.d. " + fmtDate(x.to)); changed(); POP && POP.draw(); } }, "↻ Perpanjang", h("i", { text: "Renew – next period" })),
+          h("button", { class: "btn ghost", type: "button", onclick: () => { x.stop = !x.stop; changed(); POP && POP.draw(); } }, x.stop ? "✓ Tidak perpanjang (batal)" : "Tidak perpanjang", h("i", { text: "Not renewing – no reminder" }))) : null]; } });
+}
+const memNew = () => { const M = MEM(), x = { id: E.uid("mb"), n: "", co: "", wa: "", em: "", st: "baru", ty: "", from: ymd(new Date()), to: null, src: "", note: "", stop: false, at: ymd(new Date()) }; M.list.push(x); memPop(x, true); };
+/* ✉ Blast promo (item 239, owner 1 Jan 2027): a web page cannot send email itself – the app fills Gmail (or any mail app) with subject,
+   message and the chosen members in BCC, 40 per group; the poster is previewed here and attached by hand. Draft in ST.ui.blast (side data);
+   the poster stays only in this session (not saved – images are large). Each blast is kept in ST.mem.blasts (last 50) and in 🕘 Riwayat. */
+let memPoster = null;
+const memEmailOk = e => /^[^\s@,;]+@[^\s@,;]+\.[^\s@,;]+$/.test((e || "").trim());
+function memBlastTo(B) { const L = MEM().list.filter(x => (x.n || "").trim());
+  return B.to === "active" ? L.filter(x => x.to && memLeft(x) >= 0) : B.to === "ended" ? L.filter(x => x.to && memLeft(x) < 0) : B.to && B.to.startsWith("ty:") ? L.filter(x => x.ty === B.to.slice(3)) : L; }
+function memBlast() {
+  const M = MEM(), B = ST.ui.blast = ST.ui.blast || { subj: "", msg: "", to: "all" }, save = () => saveSide();
+  const pick = memBlastTo(B), rcpt = [...new Set(pick.filter(x => memEmailOk(x.em)).map(x => x.em.trim().toLowerCase()))], noMail = pick.length - pick.filter(x => memEmailOk(x.em)).length;
+  const G = []; for (let i = 0; i < rcpt.length; i += 40) G.push(rcpt.slice(i, i + 40));
+  const logIt = () => { const subj = (B.subj || "").trim() || "(tanpa subjek)", bl = M.blasts = M.blasts || [], last = bl[bl.length - 1];
+    if (last && last.subj === subj && last.n === rcpt.length && Date.now() - last.at < 36e5) return; /* one log line per blast, not per group */
+    bl.push({ at: Date.now(), subj, n: rcpt.length }); if (bl.length > 50) bl.splice(0, bl.length - 50); logAdd("pelanggan", "Blast email – " + subj + " – " + rcpt.length + " penerima"); commitSave(); };
+  const enc = encodeURIComponent, body = () => (B.msg || "").trim();
+  const gmail = g => "https://mail.google.com/mail/?view=cm&fs=1&bcc=" + enc(g.join(",")) + "&su=" + enc((B.subj || "").trim()) + "&body=" + enc(body());
+  const mailto = g => "mailto:?bcc=" + enc(g.join(",")) + "&subject=" + enc((B.subj || "").trim()) + "&body=" + enc(body());
+  const ta = h("textarea", { class: "inp memmsg", rows: 7, maxlength: 4000, "aria-label": "Isi email", placeholder: "Halo,\n\nKami ada promo bulan ini …\n\nSalam,\n" + ((ST.name || "").trim() || "Nama usaha"), oninput: e => { B.msg = e.target.value; save(); } }); ta.value = B.msg || "";
+  const subj = h("input", { class: "inp", "aria-label": "Subjek email", maxlength: 120, placeholder: "mis. Promo Februari – diskon 20% member bulanan", value: B.subj || "", oninput: e => { B.subj = e.target.value; save(); } });
+  const toOpts = [["all", "Semua kontak"], ["active", "Member aktif"], ["ended", "Member sudah berakhir"]].concat(M.types.map(t => ["ty:" + t, "Jenis: " + t]));
+  const toSel = h("select", { class: "sel", "aria-label": "Penerima", onchange: e => { B.to = e.target.value; save(); render(); } }, toOpts.map(([v, t]) => h("option", { value: v, text: t, selected: (B.to || "all") === v })));
+  const file = h("input", { type: "file", accept: "image/*", style: "display:none", "aria-label": "Pilih poster", onchange: e => { const fl = e.target.files[0]; e.target.value = ""; if (!fl) return; const r = new FileReader(); r.onload = () => { memPoster = { n: fl.name, src: r.result }; render(); }; r.readAsDataURL(fl); } });
+  const ready = rcpt.length && (B.subj || "").trim();
+  const bl = (M.blasts || []).slice(-5).reverse();
+  return h("section", { class: "card" }, secH("✉", "Blast promo", "Email a promotion to your members", "#B26A00"),
+    h("div", { class: "grid2" }, fld("Kirim ke", "Send to", toSel), h("div", { class: "memcount" }, h("b", { text: rcpt.length + " email" }), h("small", { text: pick.length + " kontak dipilih" + (noMail ? " – " + noMail + " tanpa email yang benar" : "") }))),
+    h("div", { class: "memposter" }, file, memPoster ? h("img", { src: memPoster.src, alt: "Poster" }) : h("span", { class: "muted", text: "Belum ada poster" }),
+      h("div", null, h("button", { class: "btn ghost", type: "button", onclick: () => file.click() }, memPoster ? "Ganti poster" : "🖼 Pilih poster", h("i", { text: "Choose poster" })),
+        memPoster ? h("small", { class: "muted", text: memPoster.n + " – lampirkan file ini di email (📎), aplikasi tidak bisa melampirkannya otomatis." }) : h("small", { class: "muted", text: "Opsional. Poster hanya untuk pratinjau dan pengingat – lampirkan sendiri di email." }))),
+    fld("Subjek", "Subject", subj), fld("Isi email", "Message", ta),
+    h("div", { class: "memsend" }, !ready ? h("p", { class: "muted", text: !rcpt.length ? "Tidak ada penerima dengan email – isi email di Daftar pelanggan." : "Isi subjek dulu." })
+      : G.map((g, i) => h("div", { class: "memgrp" }, h("b", { text: G.length > 1 ? "Grup " + (i + 1) + " (" + g.length + " email)" : g.length + " email" }),
+        h("a", { class: "btn pri", href: gmail(g), target: "_blank", rel: "noopener", onclick: logIt }, "✉ Buka di Gmail", h("i", { text: "Open in Gmail" })),
+        h("a", { class: "btn ghost", href: mailto(g), onclick: logIt }, "Aplikasi email lain", h("i", { text: "Other mail app" })))),
+      rcpt.length ? h("button", { class: "btn ghost", type: "button", onclick: () => copyText(rcpt.join(", ")) }, "📋 Salin semua email", h("i", { text: "Copy all addresses" })) : null),
+    h("p", { class: "muted tnote", text: "Penerima masuk ke BCC – member tidak melihat email satu sama lain. Gmail terbuka dengan subjek, isi dan penerima terisi: lampirkan poster (📎) lalu tekan Kirim. Lebih dari 40 email dibagi per grup. Gmail gratis dibatasi ± 500 penerima per hari." }),
+    bl.length ? h("div", { class: "memhist" }, h("b", { text: "Blast terakhir" }), bl.map(x => h("div", null, h("span", { text: new Date(x.at).toLocaleDateString("id-ID", { day: "numeric", month: "short", year: "numeric" }) }), h("span", { text: x.subj }), h("span", { text: x.n + " penerima" })))) : null);
+}
+/* printable A4 sign-up form: Indonesian first, English in small italics */
+function memForm() {
+  const M = MEM(), e = t => h("i", { text: " " + t }), ln = (...p) => h("div", { class: "mfln" }, p), lab = (a, b) => h("span", null, a, e(b)), bar = () => h("b", { class: "mfbar" });
+  const cb = (a, b) => h("span", { class: "mfcb" }, a, b ? e(b) : null), EN = { Harian: "Daily", Bulanan: "Monthly", "Ruang meeting": "Meeting room", Tahunan: "Yearly" };
+  return h("div", { class: "otform mform" }, h("div", { class: "ofhd" }, kop("", "mem"), h("div", { class: "r" }, h("small", { text: "No. member: ………………" }))),
+    h("h1", { text: "FORMULIR PENDAFTARAN MEMBER" }), h("div", { class: "ofsub" }, h("i", { text: "Membership form" })),
+    h("div", { class: "mfsec" }, "DATA DIRI", e("Personal details")),
+    ln(lab("Nama lengkap", "Full name"), bar()), ln(lab("Perusahaan / instansi", "Company / organisation"), bar()), ln(lab("No. WhatsApp", "WhatsApp no."), bar(), lab("Email", ""), bar()),
+    h("div", { class: "mfsec" }, "KEANGGOTAAN", e("Membership")), h("div", null, cb("Baru", "New"), cb("Perpanjang", "Renewal")),
+    h("div", null, M.types.map(t => cb(t, EN[t] || "")), cb("Lainnya", "Other"), " ………………"), ln(lab("Mulai tanggal", "Start date"), bar(), lab("s.d.", "until"), bar()),
+    h("div", { class: "mfsec" }, "TAHU DARI MANA?", e("How did you hear about us?")), h("div", null, cb("Instagram"), cb("Teman", "Friend"), cb("Google"), cb("Lewat depan", "Walked past"), cb("Lainnya", "Other")),
+    h("p", { class: "mffine" }, "Data Anda dipakai oleh " + ((ST.name || "").trim() || "kami") + " untuk layanan member dan info terbaru, tidak dibagikan ke pihak lain.", e("Your data is used for member services and updates, and is not shared with others.")),
+    h("div", { class: "ofplace", text: "………………, ………………" }),
+    h("div", { class: "ofsig" }, h("div", null, "Tanda tangan member", e("Member signature"), h("div", { class: "ln" }), h("b", { text: "( ……………………… )" })), h("div", null, "Petugas", e("Staff"), h("div", { class: "ln" }), h("b", { text: "( ……………………… )" }))),
+    h("div", { class: "mfstaff" }, h("b", { text: "Diisi petugas" }), e("For staff"), ": No. member ………………   Sudah diketik di aplikasi ☐"));
+}
+function memPage() {
+  const M = MEM(), q = (ST.ui.memQ || "").toLowerCase(), due = memDue(), cur = pmGet("pelanggan", ["list", "blast", "form"]);
+  pgMenu([{ k: "list", ic: "📇", t: "Daftar pelanggan", e: "Customer list", n: due.length ? String(due.length) : "" }, { k: "blast", ic: "✉", t: "Blast promo", e: "Email promotion" }, { k: "form", ic: "🖨", t: "Formulir & jenis member", e: "Sign-up form & types" }], cur, k => pmSet("pelanggan", k));
+  const L = M.list.filter(x => (x.n || "").trim() && (!q || [x.n, x.co, x.wa, x.em].some(v => (v || "").toLowerCase().includes(q)))).sort((a, b) => (a.n || "").localeCompare(b.n || ""));
+  const search = h("input", { class: "inp", type: "search", placeholder: "🔎 Cari nama / perusahaan / HP / email", "aria-label": "Cari pelanggan", value: ST.ui.memQ || "", oninput: e => { ST.ui.memQ = e.target.value; clearTimeout(memPage.t); memPage.t = setTimeout(() => { render(); const i = document.querySelector("input[aria-label='Cari pelanggan']"); if (i) { i.focus(); i.setSelectionRange(i.value.length, i.value.length); } }, 250); } });
+  const endTxt = x => !x.to ? "–" : memDay(x) ? "Harian " + fmtDate(x.to) : fmtDate(x.to);
+  const row = x => { const d = x.to && !memDay(x) && !x.stop ? memLeft(x) : null, wa = memWa(x);
+    return tRow(() => memPop(x), [h("td", null, h("b", { text: x.n.trim() }), h("small", { text: [x.co, x.ty, x.stop ? "tidak perpanjang" : ""].filter(Boolean).join(" – ") })),
+      h("td", null, h("span", { text: endTxt(x) }), d != null && d <= 7 ? h("small", { class: "kasw", text: d < 0 ? "berakhir " + (-d) + " hari lalu" : d === 0 ? "berakhir hari ini" : d + " hari lagi" }) : null),
+      h("td", { class: "num" }, wa.length >= 9 ? h("a", { class: "btn ghost memwa", href: "https://wa.me/" + wa + "?text=" + encodeURIComponent("Halo " + x.n.trim() + ", "), target: "_blank", rel: "noopener", onclick: e => e.stopPropagation() }, "💬 WA") : null),
+      trashTd(x.n.trim(), true, () => { M.list.splice(M.list.indexOf(x), 1); delDone(); })]); };
+  const types = h("div", { class: "memtypes" }, M.types.map((t, i) => h("span", { class: "memtype" }, h("input", { class: "inp", value: t, "aria-label": "Jenis member " + (i + 1), maxlength: 30, onchange: e => { const v = e.target.value.trim(); if (v) { M.list.forEach(x => { if (x.ty === t) x.ty = v; }); M.types[i] = v; } changed(); commitSave(); render(); } }),
+    M.types.length > 1 ? h("button", { class: "rdel", type: "button", "aria-label": "Hapus jenis " + t, text: "×", onclick: () => { M.types.splice(i, 1); changed(); commitSave(); render(); } }) : null)),
+    M.types.length < 10 ? h("button", { class: "add", type: "button", onclick: () => { M.types.push("Jenis baru"); changed(); commitSave(); render(); } }, "＋ Tambah jenis") : null);
+  return h("div", { class: "proj" },
+    h("div", { class: "pjhead" }, h("div", null, h("h1", { text: "📇 Data Pelanggan" }), h("i", { text: "Customers & members" }))),
+    h("div", { class: "prtiles" },
+      h("div", { class: "stile" }, h("span", { class: "ic", text: "📇" }), h("div", null, h("b", { text: String(M.list.filter(x => (x.n || "").trim()).length) }), h("small", { text: "Kontak tersimpan" }))),
+      h("div", { class: "stile" }, h("span", { class: "ic", text: "🟢" }), h("div", null, h("b", { text: String(M.list.filter(x => x.to && !memDay(x) && memLeft(x) >= 0).length) }), h("small", { text: "Member aktif" }))),
+      h("div", { class: "stile" }, h("span", { class: "ic", text: "🔔" }), h("div", null, h("b", { class: due.length ? "kasw" : "", text: String(due.length) }), h("small", { text: "Berakhir ≤ 7 hari / lewat" })))),
+    h("div", { class: "pjdocb skacts" }, h("button", { class: "btn pri", type: "button", onclick: memNew }, "＋ Pelanggan baru", h("i", { text: "New customer" })),
+      h("button", { class: "btn ghost", type: "button", onclick: () => printForms([memForm()]) }, "🖨 Cetak formulir kosong", h("i", { text: "Print blank form" })),
+      h("button", { class: "btn ghost", type: "button", onclick: () => xlDownload("pelanggan") }, "📥 Excel semua kontak", h("i", { text: "All contacts" }))),
+    cur !== "list" ? null : h("section", { class: "card" }, secH("📇", "Daftar pelanggan", "Customer list", "#2E5B6F"), search,
+      L.length ? h("table", { class: "tbl memtbl" }, h("thead", null, h("tr", null, h("th", { text: "Nama" }), h("th", { text: "Berakhir" }), h("th"), h("th", { class: "tdel" }))), h("tbody", null, L.map(row)))
+        : h("p", { class: "muted", text: q ? "Tidak ada yang cocok." : "Belum ada pelanggan. Tekan ＋ Pelanggan baru, atau cetak formulir kosong untuk diisi klien lalu ketik di sini." }),
+      h("p", { class: "muted tnote", text: "Pengingat muncul di 🔔 Kotak masuk Marketing mulai 7 hari sebelum member berakhir, sampai diperpanjang atau ditandai tidak perpanjang. Member harian tanpa pengingat." })),
+    cur !== "blast" ? null : memBlast(),
+    cur !== "form" ? null : h("section", { class: "card" }, secH("🏷️", "Jenis member", "Membership types – ubah sesuai usaha Anda", "#4A7A52"), types),
+    cur !== "form" ? null : h("div", { class: "ofwrap" }, memForm()));
+}
 /* item 208 (owner 31 Dec 2026): one-time nudge when a start question was added after setup and is still unanswered */
 const qsNudge = () => (() => { const ks = ST.qs.done ? Object.keys(QS_YN).filter(k => ST.qs[k] == null && !(ST.ui.qsSeen || []).includes(k)) : [];
       return ks.length ? h("div", { class: "qsnew" }, h("span", null, h("b", { text: "🆕 Pertanyaan baru: " }), ks.map(k => QS_YN[k].c[0]).join(", "), h("small", { text: " – jawab supaya kartu yang cocok muncul (atau tersembunyi)." })),
@@ -6409,6 +6578,7 @@ function homePage() {
     if (k === "pekerja") { const n = ST.staff.filter(x => (x.n || x.role || "").trim() || has(x.rate)).length; return n ? n + " pekerja · upah " + rp(R.staffTotal) + "/bln" : "Belum diisi"; }
     if (k === "biaya") { const v = R.opsOther; return v > 0 ? "Biaya tetap: " + rp(v) + "/bln" : "Belum diisi"; }
     if (k === "proyek") { const n = (ST.projects || []).filter(p => p.st !== "batal" && p.st !== "done").length; return n ? n + " proyek berjalan" : "Belum ada proyek"; }
+    if (k === "pelanggan") { const L = MEM().list.filter(x => (x.n || "").trim()), d = memDue().length; return L.length ? L.length + " kontak" + (d ? " – " + d + " perlu dihubungi" : "") : "Belum ada kontak"; }
     if (k === "target") return R.omzet ? "Laba bersih: " + rp(R.net) + "/bln" : "Isi Daftar Harga dulu";
     const td = SALES.live().filter(s => sameDay(new Date(s.at), now)); return td.length ? "Hari ini: " + rp(td.reduce((a, s) => a + saleTot(s), 0)) : "Belum ada penjualan hari ini"; };
   /* no status line except Kasir (owner): only an orange line when something needs action */
@@ -6419,7 +6589,7 @@ function homePage() {
     const L = cardIssues(t.k), pl = t.k === "harga" ? plNote() : null, rm = t.k === "pekerja" && slipNote() ? h("span", { class: "tremind", title: slipNote(), text: "🖨 Cetak formulir upah " + BULAN[+slipDue().m.slice(5, 7) - 1] })
     : pl ? h("span", { class: "tremind", title: pl.map(([w, c]) => (w === "R" ? "Reseller: " : "Pelanggan: ") + c.map(plChTxt).join(", ")).join(" · "), text: "🖨 Harga berubah – cetak daftar harga baru" }) : null;
     if (L.length) return [h("span", { class: "twarn", title: L.join("\n"), text: "⚠ " + (L.length === 1 ? L[0] : L.length + " hal perlu dicek") }), rm]; if (rm) return rm;
-    return t.k === "pos" || t.k === "proyek" || (machK(t.k) && ST.qs.mach === false) ? h("span", { class: "tst", text: stat(t.k) }) : null; };
+    return t.k === "pos" || t.k === "proyek" || t.k === "pelanggan" || (machK(t.k) && ST.qs.mach === false) ? h("span", { class: "tst", text: stat(t.k) }) : null; };
   const foot = t => { const a = foot0(t), r = rqFoot(t.k); return r ? [r].concat(a || []) : a; };
   const card = (t, i) => h("button", { type: "button", class: "tcard" + (t === next ? " next" : "") + (done[t.k] ? " done" : "") + (machK(t.k) && ST.qs.mach === false ? " off" : ""), onclick: () => setTask(t.k) },
     t === next ? h("span", { class: "tgo", text: "Lanjutkan ›" }) : done[t.k] ? h("span", { class: "tnum", text: "✓", "aria-label": "selesai" }) : null,
@@ -6437,7 +6607,7 @@ function homePage() {
    A view, not a login – everyone still shares one account (role logins later). A department with no visible card is hidden. ST.ui.dept = open department. */
 /* item 234 (owner 1 Jan 2027): every business gets this homepage (solo owners too – each job area on its own page instead of 17 cards on one);
    "Tim terpisah" now only switches on requests between teams and 👥 Pengguna / 🔒 device lock. One home per card (Proyek in Marketing + PPIC, each editing its own part). */
-const DEPTS = [["mkt", "📣", "Marketing", "Sales & marketing", "Harga, penawaran proyek dan kasir.", ["harga", "proyek", "pos"]],
+const DEPTS = [["mkt", "📣", "Marketing", "Sales & marketing", "Harga, penawaran proyek, kasir dan data pelanggan.", ["harga", "proyek", "pos", "pelanggan"]],
   ["ppic", "🏭", "PPIC", "Production planning", "Produk & resep, rencana produksi dan mesin.", ["hpp", "proyek", "mesin"]],
   ["gdg", "📦", "Gudang & Pembelian", "Warehouse & purchasing", "Bahan, stok dan pesanan ke supplier.", ["bahan", "stok", "beli"]],
   ["logi", "🚚", "Logistik", "Logistics", "Pengiriman, kendaraan dan tarif.", ["logistik"]],
@@ -6465,6 +6635,7 @@ function deptInbox(D, cards, foot) {
     [].concat(foot(t) || []).flat(3).filter(e => e && e.classList && !e.classList.contains("tst") && !(rq && e.textContent === rq.textContent)).forEach(e => out.push({ t, txt: e.textContent.trim(), tip: e.title || "", go: () => setTask(t.k) })); });
   if ((!D || D[0] === "fin") && ST.fak) { const F = fkWait(); if (F.length) out.push({ t: TASKS.find(x => x.k === "kas"), txt: "🧾 " + F.length + " faktur sudah dikirim ke klien – menunggu pembayaran" + (F.some(fkLate) ? " (ada yang lewat jatuh tempo)" : ""), go: () => { pmSet("kas", "fin"); setTask("kas"); } }); }
   out.push(...pjMsgs(D ? D[0] : null));
+  if (!D || D[0] === "mkt") memDue().forEach(x => { const d = memLeft(x); out.push({ t: TASKS.find(t => t.k === "pelanggan"), txt: (x.n || "").trim() + (x.co ? " (" + x.co.trim() + ")" : "") + " – member " + (x.ty || "") + (d < 0 ? " berakhir " + (-d) + " hari lalu" : d === 0 ? " berakhir hari ini" : " berakhir " + fmtDate(x.to) + " – tawarkan perpanjang"), go: () => { setTask("pelanggan"); setTimeout(() => memPop(x), 0); } }); });
   const seen = new Set(); return out.filter(x => { const k = x.t.k + x.txt; if (seen.has(k)) return false; seen.add(k); return true; });
 }
 function deptHome(cards, card, foot) {
@@ -6781,7 +6952,7 @@ function render() {
   const uc = $("#unsavedChip"); uc.onclick = showHistory;
   bind(uc, el => { const n = unsaved().length; el.hidden = !n; el.textContent = ""; el.append(`● ${n}`, h("span", { class: "hlong", text: " belum disimpan" })); el.title = "Unsaved changes – tap to see them"; });
   const TK = curTask(), dh = !TK; $("#dataBtn").hidden = !!lockUser() || $("#shell").hidden; document.body.classList.toggle("posm", !TK && !dh); document.body.classList.toggle("pgm", dh || (!!TK && !!(TK.pos || TK.page))); document.body.classList.toggle("dhm", dh); homeBtn(); /* item 218: page cards keep the side menu */
-  if (!TK || TK.pos || TK.page) { $("#sum").hidden = true; document.documentElement.style.setProperty("--sumh", "0px"); sideSrc = null; const m = $("#main"); m.textContent = ""; m.append(TK ? (TK.page === "logi" ? logiPage() : TK.page === "stok" ? stokPage() : TK.page === "beli" ? beliPage() : TK.page === "fak" ? fakPage() : TK.page === "kas" ? kasPage() : TK.page ? projPage() : posPage()) : homePage()); fitFrame(); italicEn(m); coachFab(); return; }
+  if (!TK || TK.pos || TK.page) { $("#sum").hidden = true; document.documentElement.style.setProperty("--sumh", "0px"); sideSrc = null; const m = $("#main"); m.textContent = ""; m.append(TK ? (TK.page === "logi" ? logiPage() : TK.page === "stok" ? stokPage() : TK.page === "beli" ? beliPage() : TK.page === "fak" ? fakPage() : TK.page === "kas" ? kasPage() : TK.page === "mem" ? memPage() : TK.page ? projPage() : posPage()) : homePage()); fitFrame(); italicEn(m); coachFab(); return; }
   if (!TK.steps.includes(step)) { step = TK.steps[0]; ST.ui.step = step; }
   const m = $("#main"); m.textContent = ""; m.append(frame(h("div", { class: "page" }, VIEWS[step]())));
   { const t = $(".tabs"), c = t && t.querySelector("[aria-selected=true]"); if (c) t.scrollLeft = c.offsetLeft - t.offsetLeft - 24; } /* open tab visible, e.g. the last one after Kembali */
