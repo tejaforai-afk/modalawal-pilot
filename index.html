@@ -764,6 +764,11 @@ body.posm .shell>nav,body.posm #coachFab,body.posm #unsavedChip{display:none!imp
 .card{box-shadow:none;border:1px solid var(--line);border-radius:6px}
 .hero{background:transparent;border-top:0;padding:4px 2px 6px}
 .hero .tag{background:var(--orgs);color:var(--teal);border:1px solid var(--line)}
+.page.fr .hero{padding-left:0;padding-right:0;row-gap:0} /* item 251: lines up with the white box below */
+.page.fr .hero>*{order:3}.page.fr .hero h1{order:1}.page.fr .hero .htog{margin-left:auto}.page.fr .hero .hdesc{order:5}
+.page.fr .hero .tag{order:4;flex-basis:100%;background:none!important;border:0!important;color:#6B7C84!important;font-weight:600;font-size:12.5px;padding:0;margin:0!important;border-radius:0}
+@media(max-width:699px){.page.fr .hero .tag{order:2}}
+.secdup{display:none!important}
 .hero h1+i,.hero .hello{color:var(--mut)}
 button.add,button.catadd,.add{border-color:var(--addln)!important;background:var(--addbg)!important;color:var(--addc)!important}
 .btn.ghost{color:var(--teal);border-color:var(--line)}
@@ -864,6 +869,11 @@ button.add:hover:not(:disabled),button.catadd:hover:not(:disabled){background:#D
 .ucard{background:#fff;border-radius:14px;padding:14px 16px;margin:14px 0;box-shadow:0 1px 3px rgba(0,0,0,.08)}.uhd{display:flex;flex-wrap:wrap;gap:4px 10px;align-items:baseline;margin-bottom:8px}.uhd b{font-size:16px}
 .utab{width:100%;border-collapse:collapse;font-size:14px;margin-bottom:8px}.utab th{text-align:left;font-size:12px;color:#5A6B73;padding:4px 6px;border-bottom:1px solid #E3E8EA}.utab td{padding:6px;border-bottom:1px dashed #E3E8EA}.uact{text-align:right;white-space:nowrap}
 .btn.sm{padding:4px 8px;font-size:12.5px;min-height:0}.uacts{display:flex;flex-wrap:wrap;gap:8px}.pinin{letter-spacing:.3em;font-size:18px;max-width:180px}.pinbig{font-size:34px;font-weight:800;letter-spacing:.12em;text-align:center;margin:6px 0 12px;font-family:ui-monospace,monospace}
+.extbl{width:100%;border-collapse:collapse;font-size:13.5px}.extbl th{font-size:11.5px;color:#5A6B73;text-align:left;padding:5px 6px;border-bottom:1px solid #E3E8EA}.extbl td{padding:6px;border-bottom:1px dashed #E3E8EA}.extbl .n{text-align:right}.extbl td.muted{font-size:12px}.extbl .neg{color:#B42318}
+.excost td .inp{width:100%}.excost .n{text-align:right;width:180px}.excost tr.tot td{font-weight:700;border-top:1px solid #C9D3D7}.exfr{display:grid;grid-template-columns:1fr 90px;gap:6px}.expick{display:flex;flex-wrap:wrap;gap:6px 16px;align-items:center;margin:8px 0}.expick .fl{flex-basis:100%}
+.exform .exto{margin:4px 0;font-size:13px}.exform .exft{margin-top:12px;font-size:12.5px}.exform .exft p{margin:2px 0}.exsign{display:flex;justify-content:flex-end;margin-top:28px}.exsign div{display:flex;flex-direction:column;align-items:center;gap:48px;font-size:13px}
+@media(min-width:700px){.qlist{grid-template-columns:1fr 1fr}}
+.udeps{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:6px 12px;margin:4px 0 8px}.udeps .check{display:flex;align-items:center;gap:8px;font-size:14px}.ulbl{margin:10px 0 2px;font-weight:600;font-size:14px}.udepb{background:none;border:0;padding:0;font:inherit;color:inherit;text-align:left;cursor:pointer}.udepb:hover{text-decoration:underline}.udepb .chev{color:#5A6B73}
 .lockb{margin-left:10px}
 .dboxes{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:0 0 18px;padding-bottom:18px;border-bottom:2px solid rgba(46,85,104,.22);align-items:stretch}@media(max-width:699px){.dboxes{grid-template-columns:1fr}}
 /* item 244: fixed-height boxes – about 3 lines, scroll inside, sticky date subheadings, one line per entry */
@@ -933,6 +943,7 @@ body.noen :is(#main,#otprint) .mform i{display:inline!important} /* the form is 
 .arsip .arsec{font-weight:700;background:#EEF3F5;padding:4px 8px;margin:16px 0 6px;font-size:12.5px;break-after:avoid}.arsip .arsec i{font-size:11px}
 .arsum{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:6px 0 4px}.arsum>div{border:1px solid #9FB0B8;border-radius:6px;padding:6px 8px;display:flex;flex-direction:column}.arsum small{color:#5A6B73;font-size:11px}.arsum b{font-size:15px}
 .archk{display:flex;flex-wrap:wrap;gap:2px 0}.arsip table{break-inside:auto}.arsip tr{break-inside:avoid}
+.lrtbl td small{display:block;color:#7A8A92;font-size:10.5px;font-weight:400}.lrtbl tr.lrsum td{font-weight:700;background:#F6F9FA}.lrtbl tr.lrnet td{font-weight:800;background:#EEF5F7;border-top:2px solid #2E5B6F}
 .arprinted{font-size:13px;align-self:center}
 /* item 241: 📅 Jadwal & Booking */
 .bknav{display:flex;gap:6px;align-items:center;flex-wrap:wrap;margin:0 0 10px}.bknav .inp{width:auto}.bknav .btn{width:auto;min-width:40px;padding:6px 12px}.bkview{margin-left:auto}.bkview button{padding:6px 14px}
@@ -1232,7 +1243,7 @@ const RECIPES = {
 "Reseller / Dropship":[["Paket kaos isi 3",1,"paket (package)",[["Kaos dari supplier",3],["Polymailer",1],["Stiker logo",1],["Kartu terima kasih",1]]],["Hijab + pouch",1,"paket (package)",[["Hijab dari supplier",1],["Pouch hijab",1],["Polymailer",1],["Kartu terima kasih",1]]]],
 "Logistik & Ekspedisi":[["Kirim dalam kota (pick-up)",1,"trip",[["Stretch film",20],["Tali tambang",10],["Buku surat jalan",1]]],["Kirim luar kota (pick-up)",1,"trip",[["Stretch film",40],["Tali tambang",20],["Kardus pelindung",5],["Buku surat jalan",1]]]],
 "Lainnya":[["Produk contoh A",10,"pcs",[["Kain / kayu / tepung",1000],["Komponen pelengkap",10],["Kemasan",10]]],["Produk contoh B",5,"pcs",[["Kain / kayu / tepung",600],["Label / stiker",5],["Kemasan",5]]]]};
-const ENERGI = [["L","Listrik","Electricity"],["A","Air","Water"],["G","Gas LPG","LPG"],["P","Gas Negara (PGN)","Piped natural gas"],["B","BBM (Solar / Bensin)","Fuel"],["N","Tanpa energi","None"]];
+const ENERGI = [["L","Listrik","Electricity"],["A","Air","Water"],["G","Gas LPG","LPG"],["P","Gas Negara (PGN)","Piped natural gas"],["B","BBM Solar","Diesel"],["T","BBM Bensin","Petrol"],["N","Tanpa energi","None"]];
 const ECODE = ["L","G","B","A","N"];
 const MESIN = {
 "Kuliner (Makanan & Minuman)":[["Kompor gas 2 tungku (2-burner gas stove)",1,0.3,1500000,5,8,0.02],["Rice cooker besar (Large rice cooker)",0,600,800000,3,4,0]],
@@ -1332,7 +1343,7 @@ function emptyCard() { return { id: uid("c"), n: "", yq: null, yu: null, komp: f
 function blankState() {
   return {
     v: 1, name: "", type: "", typeOther: "",
-    settings: { oh: null, rd: 500, fee: 0.1, ppn: false, ppnRate: 0.11, hk: 26, el: 1445, gas: 19000, pgn: null, bbm: 6800, air: 7000 },
+    settings: { oh: null, rd: 500, fee: 0.1, ppn: false, ppnRate: 0.11, hk: 26, el: 1445, gas: 19000, pgn: null, bbm: 6800, bns: 10000, air: 7000 },
     modal: { R: [], U: [], D: [], X: [], months: { gaji: 3, listrik: 3, air: 3, wifi: 3, sewa: 3, mkt: 3, lain: 3 }, umur: 4, buf: 0.10,
              funds: [{ src: SUMBER[0], amt: null }, { src: "", amt: null }, { src: "", amt: null }, { src: "", amt: null }] },
     machines: [], staff: [], bills: { listrik: null, air: null, wifi: null, sewa: null, mkt: null },
@@ -1391,7 +1402,7 @@ function compute(st) {
     let eh = null;
     /* non-electric machines are entered per DAY (useD); per hour = per day ÷ hours running per day. Electricity stays in watt (use). */
     const u = m.en === "L" ? m.use : has(m.useD) ? (N(m.hrs) > 0 ? m.useD / m.hrs : 0) : ("useD" in m ? 0 : m.use);
-    if (m.en) eh = m.en === "L" ? N(u) / 1000 * N(S.el) : m.en === "G" ? N(u) * N(S.gas) : m.en === "B" ? N(u) * N(S.bbm) : m.en === "A" ? N(u) / 1000 * N(S.air) : m.en === "P" ? N(u) * N(S.pgn) : 0;
+    if (m.en) eh = m.en === "L" ? N(u) / 1000 * N(S.el) : m.en === "G" ? N(u) * N(S.gas) : m.en === "B" ? N(u) * N(S.bbm) : m.en === "T" ? N(u) * N(S.bns) : m.en === "A" ? N(u) / 1000 * N(S.air) : m.en === "P" ? N(u) * N(S.pgn) : 0;
     const wear = (!N(m.price) || !N(m.life) || !N(m.hrs)) ? 0 : m.price / (m.life * 12 * HKW * m.hrs);
     const dep = (!N(m.price) || !N(m.life)) ? 0 : m.price / (m.life * 12);
     R.mach[m.id] = { eh, wear, cost: N(eh) + wear, dep, en: m.en, rej: N(m.rej) };
@@ -1667,6 +1678,7 @@ function load() {
 }
 function upgrade(s) {
   const b = E.blankState(); for (const k in b) if (!(k in s)) s[k] = b[k]; s.settings = Object.assign(b.settings, s.settings); s.ui = s.ui || {};
+  if (s.qs && s.qs.agen == null && N(s.settings.ag) > 0) s.qs.agen = true; /* item 249: agents already in use → answered Ya */
   /* migration 1 (9 Dec 2026): untouched grouped raw-material examples -> empty one-item rows with an example hint; equipment rows get a unit */
   if (!(s.mig >= 1)) {
     if (s.type) {
@@ -2063,6 +2075,9 @@ function italicEn(root) { renum(root);
     const i = document.createElement("i"); i.className = "eni"; i.textContent = "· " + en; n.nodeValue = t.slice(0, k + 1); n.after(i); }
   titleCase(root);
 }
+/* item 251: hide a box heading that only repeats the page title */
+function secDup() { const t = $(".hero h1"); if (!t) return; const n = x => (x || "").replace(/[^\p{L}\p{N} &]/gu, "").replace(/\s+/g, " ").trim().toLowerCase(), v = n(t.textContent);
+  document.querySelectorAll("#main .sec").forEach(x => { const h2 = x.querySelector("h2"); x.classList.toggle("secdup", !!(h2 && h2.firstChild && n(h2.firstChild.textContent) === v)); }); }
 function refresh() { binds = binds.filter(([el]) => el.isConnected); for (const [el, fn] of binds) { try { fn(el); } catch (e) { } } italicEn($("#main")); peek(); scheduleFit(); }
 /* shrink-to-fit: every box shows its whole text (like Excel's "shrink to fit"); smallest 11px, then a tooltip */
 const _cv = document.createElement("canvas").getContext("2d");
@@ -2153,7 +2168,7 @@ const HELP = {
  komt: ["Contoh: tingkat 1 mulai Rp 50,000,000 → 2%, tingkat 2 mulai Rp 80,000,000 → 3%. Penjualan bulan ini Rp 85,000,000 → tingkat 2 tercapai → komisi 3% × Rp 85,000,000 = Rp 2,550,000. Di bawah Rp 50,000,000 tidak ada komisi.\nTingkat tertinggi yang tercapai menentukan persen untuk seluruh penjualan.", "Example: from Rp 50 jt 2%, from Rp 80 jt 3%. Sales Rp 85 jt → 3% × Rp 85 jt. Below Rp 50 jt no commission. The highest tier reached sets the % for all sales."],
  sis: ["Usaha saudara = usaha lain milik Anda dengan pengelolaan sendiri (mis. kafe di samping coworking space). Bila pekerja di sini ikut menjual produk usaha saudara (mis. paket bundling kafe), ketik total penjualannya per bulan. Angka ini hanya untuk menghitung komisi – tidak masuk omzet, HPP atau laba usaha ini, karena biayanya ditanggung usaha saudara.", "A sister business = another business of yours with its own management. Type the monthly total of its products sold through staff here; it only counts for commission, not for this business's revenue or profit."],
  tgt: ["Perkiraan jumlah yang terjual dalam satu bulan. Mulai dari angka yang realistis, lalu bandingkan dengan penjualan nyata setiap akhir bulan. Bila sebagian dijual lewat reseller atau marketplace, isi persennya di bawah – omzet dan laba memakai harga tiap saluran.", "How many you expect to sell in a month. Start realistic and compare with real sales each month. If part is sold to resellers or on apps, enter the share below."],
- oh: ["Overhead adalah bagian harga untuk menutup BIAYA TETAP bulanan yang tidak bisa dihitung per unit: gaji bulanan, listrik & air umum, WiFi, sewa, pemasaran, biaya tetap lain.\nDihitung sebagai % dari (bahan + mesin + upah langsung) per unit. Contoh: biaya Rp 20,000 dengan overhead 25% → tambahan Rp 5,000 per unit.\nBesarnya overhead Anda tentukan sendiri. Overhead hanya dipakai untuk harga saran – harga jual yang Anda ketik tidak berubah karena overhead.\nLaba bersih dan Titik Impas di 📈 Target & Laba selalu dihitung dari harga jual dan biaya tetap yang sebenarnya.", "Overhead is the part of the price that covers fixed monthly costs that can't be counted per unit (monthly salaries, general utilities, WiFi, rent, marketing…). It is a % of (material + machine + direct wages) per unit. You decide the %. It only sets the suggested price – your typed prices do not change with it. Net profit and the break-even in Target & Profit always use your real prices and fixed costs."],
+ oh: ["Overhead adalah bagian harga untuk menutup BIAYA TETAP bulanan yang tidak bisa dihitung per unit: gaji bulanan, listrik & air umum, WiFi, sewa, pemasaran, biaya tetap lain.\nDihitung sebagai % dari (bahan + mesin + upah langsung) per unit. Contoh: biaya Rp 20,000 dengan overhead 25% → tambahan Rp 5,000 per unit.\nBesarnya overhead Anda tentukan sendiri. Overhead hanya dipakai untuk harga saran – harga jual yang Anda ketik tidak berubah karena overhead.\nLaba bersih dan Titik Impas di 📈 Rencana Penjualan selalu dihitung dari harga jual dan biaya tetap yang sebenarnya.", "Overhead is the part of the price that covers fixed monthly costs that can't be counted per unit (monthly salaries, general utilities, WiFi, rent, marketing…). It is a % of (material + machine + direct wages) per unit. You decide the %. It only sets the suggested price – your typed prices do not change with it. Net profit and the break-even in Target & Profit always use your real prices and fixed costs."],
  rd: ["Harga jual dibulatkan ke ATAS supaya mudah dibayar dan tidak mengurangi untung. Contoh: Rp 30,063 → Rp 30,500 (ke Rp 500) atau Rp 31,000 (ke Rp 1,000).", "Selling prices are rounded UP to the nearest Rp 500 or Rp 1.000."],
  fee: ["Potongan aplikasi (Shopee, Tokopedia, TikTok Shop, GoFood, GrabFood…) untuk komisi, admin & layanan. Harga marketplace = harga eceran ÷ (1 − fee), supaya setelah dipotong Anda tetap menerima harga eceran. Cek angka terbaru di aplikasi Anda.", "What the app deducts. Marketplace price = retail ÷ (1 − fee), so you still receive the retail price. Check your app for the current rate."],
  ppn: ["Pilih Ya hanya jika usaha Anda sudah PKP (wajib memungut PPN). Kebanyakan usaha kecil belum PKP → Tidak. Jika Ya, pilih 11% atau ketik tarif Anda sendiri – harga ditambah PPN sebesar itu. Cek ketentuan terbaru di pajak.go.id.", "Choose Yes only if your business is VAT-registered (PKP). If Yes, choose 11% or type your own rate. Check pajak.go.id."],
@@ -2397,9 +2412,6 @@ const prodName = (c, k) => c.n || `Produk ${k + 1} (kosong)`;
 /* summary name: examples stay in the input boxes only; empty shows grey "Produk n · belum diisi" */
 const sumName = (c, k) => c.n ? h("b", { text: c.n }) : h("b", { class: "mex", text: `Produk ${k + 1} · belum diisi` });
 
-/* item 227: a card's own start answers, only when the user opens them */
-function optBtn() { const TK = curTask(), ks = TK && (TK.qs || []).filter(q => QS_YN[q]); if (!ks || !ks.length) return null;
-  return h("button", { class: "btn ghost optb", type: "button", title: ks.map(q => QS_YN[q].c[0] + ": " + ynTxt(ST.qs[q])).join(" · "), onclick: () => quickStart(0, () => render(), ks) }, "⚙ Pilihan", h("i", { text: " · Options" })); }
 /* item 228 (owner 1 Jan 2027): one letterhead (kop) for every printed document – logo, name, address, phone, email from ✎ Profil usaha / onboarding.
    ST.email, ST.logo (small PNG/JPEG data URL, ≤ 240 px) – optional, empty = old header, no migration. */
 const emailOk = () => !(ST.email || "").trim() || /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(ST.email.trim());
@@ -2465,10 +2477,11 @@ function logoField(after) {
 function hero(n, id, en, d1, d2) {
   /* phones: the description is folded behind "Penjelasan ▾" so the first screen shows the inputs sooner */
   /* owner 1 Jan 2027: a card with one step but several parts (menu 1, 2, 3…) numbers the badge by the open part, so it matches the side menu */
-  const TK0 = curTask(), byPart = !!(TK0 && TK0.steps && TK0.steps.length === 1 && PAGE_TOC && PAGE_TOC.items.length > 1), tg = h("span", { class: "tag", text: byPart ? `LANGKAH ${PAGE_TOC.cur} · STEP ${PAGE_TOC.cur}` : `LANGKAH ${n} · STEP ${n}` });
+  const TK0 = curTask(), byPart = !!(TK0 && TK0.steps && TK0.steps.length === 1 && PAGE_TOC && PAGE_TOC.items.length > 1), NT = byPart ? PAGE_TOC.items.length : TK0 && TK0.steps ? TK0.steps.length : 0, of = (a, b) => NT > 1 ? " " + a + " " + NT : "", k0 = byPart ? PAGE_TOC.cur : n;
+  const tg = h("span", { class: "tag", text: `Langkah ${k0}${of("dari")} · Step ${k0}${of("of")}` }); /* item 251: under the title, with the total */
   if (byPart) renumDone.add(tg.firstChild); /* already the number the user sees – renum must not map it to another step */
-  const sec = h("section", { class: "hero" + (ST.ui.heroOpen ? " open" : "") }, tg, h("h1", { text: id }), h("i", { text: en }));
-  { const TK = curTask(); if (TK && XL_CARDS[TK.k]) sec.append(xlBtn(TK.k)); const ob = optBtn(); if (ob) sec.append(ob); } /* 📥 Excel summary of this card (owner 30 Dec 2026) */
+  const sec = h("section", { class: "hero" + (ST.ui.heroOpen ? " open" : "") }, h("h1", { text: id }), h("i", { text: en }), tg);
+  { const TK = curTask(); if (TK && XL_CARDS[TK.k]) sec.append(xlBtn(TK.k)); } /* 📥 Excel summary of this card (owner 30 Dec 2026) */
   if (d1 || d2) { const desc = h("div", { class: "hdesc" }, d1 ? h("p", { text: d1 }) : null, d2 ? h("i", { class: "en", text: d2 }) : null);
     const tog = h("button", { class: "htog", type: "button", "aria-expanded": String(!!ST.ui.heroOpen), onclick: () => { ST.ui.heroOpen = !ST.ui.heroOpen; sec.classList.toggle("open", ST.ui.heroOpen); tog.setAttribute("aria-expanded", String(ST.ui.heroOpen)); tog.firstChild.textContent = ST.ui.heroOpen ? "Tutup penjelasan ▴" : "Penjelasan halaman ini ▾"; save(); } }, ST.ui.heroOpen ? "Tutup penjelasan ▴" : "Penjelasan halaman ini ▾", h("i", { text: " · about this page" }));
     sec.append(tog, desc); }
@@ -2832,22 +2845,24 @@ function wattHelp(m) {
 /* energy prices: moved from step 2 to page 4 – only machines use them (owner, 13 Dec 2026) */
 const EPRICE = [["el", "Listrik (per kWh)", ["PLN 1,300 VA ke atas: Rp 1,444.70 per kWh (Des 2026). Cek tagihan Anda.", "Electricity – PLN 1,300 VA and above: Rp 1,444.70 per kWh (Dec 2026). Check your bill."]],
     ["air", "Air PDAM (per m³)", ["Perkiraan kasar; cek tagihan PDAM Anda (1 m³ = 1,000 liter).", "Water – rough estimate; check your PDAM bill (1 m³ = 1,000 litres)."]],
-    ["gas", "Gas LPG (per kg)", ["Tabung 12 kg Rp 228,000 → Rp 19,000 per kg (Jawa, 2026).", "LPG – 12 kg tube Rp 228,000 → Rp 19,000 per kg (Java, 2026)."]],
+    ["gas", "Gas LPG (per kg)", ["Contoh: tabung 12 kg Rp 228,000 → Rp 19,000 per kg; tabung 3 kg bersubsidi ± Rp 20,000 → ± Rp 6,700 per kg (Jawa, 2026). Isi sesuai tabung yang Anda pakai: harga tabung ÷ kg.", "LPG – example: 12 kg tube Rp 228,000 → Rp 19,000 per kg; subsidised 3 kg tube ± Rp 20,000 → ± Rp 6,700 per kg (Java, 2026). Use your own tube: tube price ÷ kg."]],
     ["pgn", "Gas Negara / PGN (per m³)", ["Hanya jika tempat Anda tersambung pipa gas PGN. Kosongkan jika tidak.", "Piped natural gas – only if your place is connected to a PGN gas pipeline. Leave empty if not."]],
-    ["bbm", "BBM – Solar / Bensin (per liter)", ["Isi BBM yang dipakai mesin Anda: Solar subsidi Rp 6,800 atau Pertalite Rp 10,000 per liter (Des 2026).", "Fuel – fill in the fuel your machines use: subsidised Solar Rp 6,800 or Pertalite Rp 10,000 per litre (Dec 2026)."]]];
+    ["bbm", "BBM Solar (per liter)", ["Untuk mesin diesel. Solar subsidi Rp 6,800 per liter (Des 2026); Dexlite / non-subsidi lebih mahal – cek mypertamina.id.", "Diesel – subsidised Solar Rp 6,800 per litre (Dec 2026); Dexlite / non-subsidised costs more."]],
+    ["bns", "BBM Bensin (per liter)", ["Untuk mesin bensin (genset, pompa, mesin potong rumput, motor). Pertalite Rp 10,000 per liter (Des 2026); Pertamax lebih mahal – cek mypertamina.id.", "Petrol – Pertalite Rp 10,000 per litre (Dec 2026); Pertamax costs more."]]];
 /* how to find the use per energy type – shown in the panel for the open machine (owner, 13 Dec 2026) */
 const HRS_TIP = ["Jam nyala / hari = berapa jam mesin benar-benar menyala dalam sehari (bukan jam buka usaha).", "Hours running / day = how long the machine really runs per day (not your opening hours)."];
 const EGUIDE = { L: ["Listrik – daya (watt)", "Lihat stiker atau pelat di belakang / bawah mesin: angka dengan tulisan W atau Watt (mis. 350 W). Hanya tertulis A (ampere) dan V (volt)? Watt ≈ A × V. Tidak ada stiker? Pakai perkiraan di bawah kotak daya, atau cari \"daya listrik watt\" + nama mesin.", "Electricity – check the sticker or plate on the back / bottom of the machine for a number with W or Watt. Only A and V? Watt ≈ A × V. No sticker? Use the estimate below the power box or search online."],
   G: ["Gas LPG – kg per hari", "Satu tabung habis dalam berapa hari? Isi tabung ÷ jumlah hari = kg per hari. Contoh: tabung 12 kg habis dalam 6 hari → 2 kg per hari. Pakai kalkulator di bawah kotak.", "LPG – how many days does one tube last? Tube contents ÷ days = kg per day. Example: a 12 kg tube lasting 6 days → 2 kg per day. Use the calculator below the box."],
   P: ["Gas Negara (PGN) – m³ per hari", "Catat angka meter gas hari ini dan besok pada jam yang sama: selisihnya = m³ per hari. Atau: pemakaian m³ di tagihan PGN ÷ hari kerja sebulan.", "Piped gas – read the gas meter today and tomorrow at the same time; the difference = m³ per day. Or: m³ on the PGN bill ÷ working days per month."],
-  B: ["BBM – liter per hari", "Berapa liter yang Anda isi, dan habis dalam berapa hari? Liter ÷ hari = liter per hari. Contoh: isi 5 liter habis dalam 2 hari → 2.5 liter per hari. Pakai kalkulator di bawah kotak.", "Fuel – litres filled ÷ days until empty = litres per day. Example: 5 litres lasting 2 days → 2.5 litres per day. Use the calculator below the box."],
+  B: ["BBM Solar – liter per hari", "Berapa liter yang Anda isi, dan habis dalam berapa hari? Liter ÷ hari = liter per hari. Contoh: isi 5 liter habis dalam 2 hari → 2.5 liter per hari. Pakai kalkulator di bawah kotak.", "Fuel – litres filled ÷ days until empty = litres per day. Example: 5 litres lasting 2 days → 2.5 litres per day. Use the calculator below the box."],
+  T: ["BBM Bensin – liter per hari", "Berapa liter bensin yang Anda isi, dan habis dalam berapa hari? Liter ÷ hari = liter per hari. Contoh: isi 5 liter habis dalam 2 hari → 2.5 liter per hari. Pakai kalkulator di bawah kotak.", "Petrol – litres filled ÷ days until empty = litres per day. Use the calculator below the box."],
   A: ["Air PDAM – liter per hari", "Untuk mesin yang memakai air (mis. mesin cuci, pencuci botol): liter per sekali pakai (lihat buku manual / stiker) × berapa kali dipakai per hari.", "Water – litres per use (see the manual or sticker) × uses per day."],
   N: ["Tanpa energi", "Alat manual (tanpa listrik / gas / BBM / air): cukup isi umur dan persen gagal. Biayanya hanya penyusutan.", "Manual tool (no energy): just fill in life and reject %. Its cost is only wear."] };
 function machGuide(m) { const g = EGUIDE[m.en || "N"] || EGUIDE.N;
   return h("div", { class: "info" }, h("h3", null, "Cara mengisi: " + g[0], h("i", { text: "How to fill this in" })), h("p", { style: "margin:6px 0" }, g[1], h("i", { class: "en", text: g[2] })), h("p", { style: "margin:6px 0" }, HRS_TIP[0], h("i", { class: "en", text: HRS_TIP[1] }))); }
 /* LPG / fuel: "a 12 kg tube lasts 6 days" → fills kg per day (owner, 13 Dec 2026) */
 function useCalc(m) {
-  if (m.en !== "G" && m.en !== "B") return null;
+  if (m.en !== "G" && m.en !== "B" && m.en !== "T") return null;
   const lpg = m.en === "G", t = { a: lpg ? "12" : "", d: "" }, num = x => { const v = parseFloat(String(x || "").replace(",", ".")); return v > 0 ? v : null; };
   const res = h("b", { class: "mcres" }), ok = h("button", { class: "wbtn pri", type: "button", disabled: true }, "Pakai angka ini");
   const upd = () => { const a = num(t.a), d = num(t.d), v = a && d ? Math.round(a / d * 100) / 100 : null;
@@ -2861,7 +2876,7 @@ function useCalc(m) {
 }
 /* step 4 is two cards (owner 16 Dec 2026): ⚡ Biaya Energi = energy prices only; ⚙ List Mesin = each machine's name and energy use.
    Price, quantity, "sudah dimiliki" and machine life stay with the investment in 💰 Modal Awal; the engine still adds depreciation to the cost per hour used in recipes */
-const ENU = { el: "kWh", air: "m³", gas: "kg", pgn: "m³", bbm: "liter" }, EPK = { L: "el", A: "air", G: "gas", P: "pgn", B: "bbm" };
+const ENU = { el: "kWh", air: "m³", gas: "kg", pgn: "m³", bbm: "liter", bns: "liter" }, EPK = { L: "el", A: "air", G: "gas", P: "pgn", B: "bbm", T: "bns" };
 const mNameOf = (m, i) => ((m.n || "").trim() || "Mesin " + (i + 1)).replace(/\s*\([^)]*\)\s*$/, "");
 const machEnergyMonth = () => { const HKW = N(ST.settings.hk) || 26; return ST.machines.reduce((a, m) => a + N((R.mach[m.id] || {}).eh) * N(m.hrs) * HKW, 0); };
 const priceMissing = () => Object.keys(EPK).filter(c => ST.machines.some(m => m.en === c) && !has(ST.settings[EPK[c]]));
@@ -2908,7 +2923,7 @@ function energyPage() {
 }
 /* ⚙ List Mesin: machines are added here (name + energy use); each one gets a row in 💰 Modal Awal for price, quantity and life */
 function machPage() {
-  const SUFD = { A: "liter/hari", G: "kg/hari", P: "m³/hari", B: "liter/hari" }, EN = c => (E.ENERGI.find(x => x[0] === c) || [, "–"])[1];
+  const SUFD = { A: "liter/hari", G: "kg/hari", P: "m³/hari", B: "liter/hari", T: "liter/hari" }, EN = c => (E.ENERGI.find(x => x[0] === c) || [, "–"])[1];
   const itOf = m => (ST.modal.U || []).concat(ST.modal.D || []).find(o => o.id === m.fromU);
   const useTxt = m => !m.en ? "energi belum dipilih" : m.en === "N" ? "tanpa energi" : EN(m.en) + (m.en === "L" ? (has(m.use) ? " · " + nf(m.use) + " watt" : " · daya belum diisi") : has(m.useD) ? " · " + nf(m.useD, 2) + " " + SUFD[m.en] : " · pemakaian belum diisi") + (has(m.hrs) ? " · " + nf(m.hrs, 1) + " jam/hari" : "");
   const useMiss = m => m.en && m.en !== "N" && (m.en === "L" ? !has(m.use) : !has(m.useD));
@@ -3267,13 +3282,13 @@ function pkwtDoc(s) {
   const ___ = "………………………………", tgl = d => d ? new Date(d + "T00:00:00").toLocaleDateString("id-ID", { day: "numeric", month: "long", year: "numeric" }) : ___;
   const upah = has(s.rate) ? rp(s.rate) + { M: " per bulan", D: " per hari kerja", P: " per pcs (borongan)" }[s.jenis || "M"] + (tkOf(s) ? " ditambah tunjangan kehadiran " + rp(tkOf(s)) + " per bulan" : "") : "Rp " + ___ + " per bulan";
   const P = (n, t, ...li) => `<h3>Pasal ${n} – ${t}</h3>` + li.map(x => `<p>${x}</p>`).join("");
-  return `<html><head><meta charset="utf-8"><title>Contoh PKWT</title><style>body{font-family:Calibri,Arial,sans-serif;font-size:11pt;line-height:1.4}h1{font-size:15pt;text-align:center;margin:0}h3{font-size:11pt;margin:14pt 0 4pt}.c{text-align:center}.note{border:1px solid #b45309;background:#fff7ed;padding:8pt;font-size:9.5pt}td{vertical-align:top;padding:2pt 6pt}</style></head><body>
-<p class="note"><b>CONTOH – bukan nasihat hukum.</b> Contoh ini dibuat otomatis oleh ModalAwal.id sebagai titik awal. Sesuaikan dengan keadaan Anda dan periksa ke Dinas Tenaga Kerja setempat atau konsultan hukum sebelum ditandatangani. Aturan dapat berubah – cek ketentuan terbaru di kemnaker.go.id (antara lain UU 13/2003 jo. UU 6/2023 dan PP 35/2021).</p>
+  return `<html><head><meta charset="utf-8"><title>Contoh PKWT</title><style>body{font-family:Calibri,Arial,sans-serif;font-size:11pt;line-height:1.4}h1{font-size:15pt;text-align:center;margin:0}h3{font-size:11pt;margin:14pt 0 4pt}.c{text-align:center}.spec{text-align:right;font-size:10pt;font-weight:bold;letter-spacing:2pt;color:#b91c1c;margin:0 0 6pt}td{vertical-align:top;padding:2pt 6pt}</style></head><body>
+<p class="spec">CONTOH / SPECIMEN</p>
 <h1>PERJANJIAN KERJA WAKTU TERTENTU (PKWT)</h1><p class="c">Nomor: ${___}</p>
-<p>Pada hari ini, ${___}, tanggal ${___}, yang bertanda tangan di bawah ini:</p>
-<table><tr><td>1.</td><td>Nama</td><td>: ${___}</td></tr><tr><td></td><td>Jabatan</td><td>: Pemilik / Pimpinan</td></tr><tr><td></td><td>Nama usaha</td><td>: ${e(ST.name) || ___}</td></tr><tr><td></td><td>Alamat usaha</td><td>: ${e((ST.addr || "").trim()) || ___}</td></tr></table>
+<p>Pada hari ini, ${___}, tanggal ${___}, bertempat di ${___}, yang bertanda tangan di bawah ini:</p>
+<table><tr><td>1.</td><td>Nama</td><td>: ${___}</td></tr><tr><td></td><td>Jabatan</td><td>: Pemilik / Pimpinan</td></tr><tr><td></td><td>Nama usaha</td><td>: ${e(ST.name) || ___}</td></tr><tr><td></td><td>Jenis usaha</td><td>: ${e(optName(ST.type || "")) || ___}</td></tr><tr><td></td><td>Alamat usaha</td><td>: ${e((ST.addr || "").trim()) || ___}</td></tr></table>
 <p>selanjutnya disebut <b>PIHAK PERTAMA (Pemberi Kerja)</b>;</p>
-<table><tr><td>2.</td><td>Nama</td><td>: ${e(s.n) || ___}</td></tr><tr><td></td><td>NIK (KTP)</td><td>: ${___}</td></tr><tr><td></td><td>Tempat/tgl lahir</td><td>: ${___}</td></tr><tr><td></td><td>Alamat</td><td>: ${___}</td></tr><tr><td></td><td>No. HP</td><td>: ${e(s.tel) || ___}</td></tr></table>
+<table><tr><td>2.</td><td>Nama</td><td>: ${e(s.n) || ___}</td></tr><tr><td></td><td>NIK (KTP)</td><td>: ${___}</td></tr><tr><td></td><td>Jenis kelamin</td><td>: Laki-laki / Perempuan *)</td></tr><tr><td></td><td>Tempat/tgl lahir</td><td>: ${___}</td></tr><tr><td></td><td>Umur</td><td>: ${___} tahun</td></tr><tr><td></td><td>Alamat</td><td>: ${___}</td></tr><tr><td></td><td>No. HP</td><td>: ${e(s.tel) || ___}</td></tr></table>
 <p>selanjutnya disebut <b>PIHAK KEDUA (Pekerja)</b>.</p>
 <p>Kedua pihak sepakat membuat Perjanjian Kerja Waktu Tertentu dengan ketentuan sebagai berikut:</p>
 ${P(1, "Pekerjaan", `PIHAK PERTAMA mempekerjakan PIHAK KEDUA sebagai <b>${e(s.role) || ___}</b>, dengan tugas: ${___}.`, `Tempat kerja: ${___}.`)}
@@ -3281,11 +3296,11 @@ ${P(2, "Jangka Waktu", `Perjanjian ini berlaku mulai tanggal ${___} sampai denga
 ${P(3, "Waktu Kerja", `Hari kerja: ${(s.jenis === "D" ? staffWd(s) : openWd()).length || ___} hari per minggu (${(s.jenis === "D" ? staffWd(s) : openWd()).map(x => DAYN[x]).join(", ") || ___}); jam kerja: pukul ${jamOf(s).a || ___} s.d. ${jamOf(s).b || ___}, dengan waktu istirahat ${nf(N(jamOf(s).rest), 1)} jam.`, "Kerja lembur hanya dengan persetujuan PIHAK KEDUA dan dibayar sesuai ketentuan yang berlaku.")}
 ${P(4, "Upah", `PIHAK KEDUA menerima upah sebesar <b>${e(upah)}</b>, dibayar setiap ${___}.`, "Upah tidak boleh lebih rendah dari upah minimum yang berlaku di daerah setempat (kecuali ketentuan khusus usaha mikro dan kecil yang berlaku).")}
 ${P(5, "Hak dan Kewajiban", "PIHAK KEDUA wajib melaksanakan pekerjaan dengan baik, menjaga barang dan rahasia usaha, serta mematuhi peraturan kerja.", "PIHAK PERTAMA wajib membayar upah tepat waktu, menyediakan tempat kerja yang aman, dan mendaftarkan PIHAK KEDUA dalam program BPJS sesuai ketentuan.", `Hak cuti: ${___}.`)}
-${P(6, "Uang Kompensasi", "Saat perjanjian ini berakhir, PIHAK PERTAMA membayar uang kompensasi kepada PIHAK KEDUA: 1 (satu) bulan upah untuk masa kerja 12 bulan terus-menerus; untuk masa kerja kurang atau lebih dari 12 bulan dihitung sebanding (masa kerja ÷ 12 × 1 bulan upah).")}
+${P(6, "Uang Kompensasi", "Saat perjanjian ini berakhir, PIHAK PERTAMA membayar uang kompensasi kepada PIHAK KEDUA. Besarnya ditetapkan berdasarkan kesepakatan PIHAK PERTAMA dan PIHAK KEDUA, yaitu sebesar Rp " + ___ + ". Sebagai acuan: 1 (satu) bulan upah untuk masa kerja 12 bulan terus-menerus; untuk masa kerja kurang atau lebih dari 12 bulan dihitung sebanding (masa kerja ÷ 12 × 1 bulan upah).", "Jika perjanjian ini berakhir sebelum waktunya, PIHAK PERTAMA tetap membayar uang kompensasi untuk masa kerja yang telah dijalani PIHAK KEDUA.")}
 ${P(7, "Berakhirnya Perjanjian", "Perjanjian berakhir pada tanggal yang disebut di Pasal 2, atau lebih awal karena kesepakatan kedua pihak, PIHAK KEDUA meninggal dunia, atau alasan lain sesuai peraturan perundang-undangan.", "Pihak yang mengakhiri perjanjian sebelum waktunya tanpa alasan yang sah wajib membayar ganti rugi sesuai ketentuan yang berlaku.")}
 ${P(8, "Perselisihan", "Perselisihan diselesaikan dengan musyawarah. Jika tidak tercapai kesepakatan, diselesaikan melalui Dinas Tenaga Kerja setempat sesuai peraturan yang berlaku.")}
 ${P(9, "Penutup", "Perjanjian ini dibuat dalam bahasa Indonesia, rangkap 2 (dua) dengan kekuatan hukum yang sama, satu untuk masing-masing pihak, dan ditandatangani dalam keadaan sadar tanpa paksaan.")}
-<br><table style="width:100%"><tr><td class="c" style="width:50%">PIHAK PERTAMA<br><br><br><br>(${___})</td><td class="c">PIHAK KEDUA<br><br><br><br>(${e(s.n) || ___})</td></tr></table>
+<p style="font-size:9pt">*) coret yang tidak perlu</p><br><table style="width:100%"><tr><td class="c" style="width:50%">PIHAK PERTAMA<br><br><br><br>(${___})</td><td class="c">PIHAK KEDUA<br><br><br><br>(${e(s.n) || ___})</td></tr></table>
 </body></html>`;
 }
 /* staff records (owner 15 Dec 2026): ID, contact, CV, contract, BPJS, absences, warning letters (SP) – they never change the plan; absences only change this month's pay (payNow) */
@@ -3393,7 +3408,7 @@ function komTab(s) {
         q.hit ? ["Tingkat tercapai: mulai " + rp(q.hit.t) + " → " + pc(q.hit.p, 2) + (q.pot ? " × " + rp(q.net) : ""), ""] : ["Belum mencapai tingkat 1" + (q.next ? " – kurang " + rp(N(q.next.t) - q.basis) : ""), ""],
         q.hit && q.next ? ["Tingkat berikutnya (" + pc(q.next.p, 2) + "): kurang " + rp(N(q.next.t) - q.basis), ""] : null].filter(Boolean);
       el.append(...L.map(([a, b]) => h("div", null, h("span", { text: a }), h("span", { text: b }))), h("div", { class: "big" }, h("span", { text: "Komisi bulan ini" }), h("span", { text: rp(q.kom) }))); }),
-    note("Komisi dihitung dari penjualan nyata bulan ini di 🧾 Kasir (ditambah usaha saudara bila dipilih) dan masuk ke upah bulan ini. Tidak masuk rencana HPP, harga, atau 📈 Target & Laba.", "Commission uses this month's real sales and is added to this month's pay; it is not part of the plan."));
+    note("Komisi dihitung dari penjualan nyata bulan ini di 🧾 Kasir (ditambah usaha saudara bila dipilih) dan masuk ke upah bulan ini. Tidak masuk rencana HPP, harga, atau 📈 Rencana Penjualan.", "Commission uses this month's real sales and is added to this month's pay; it is not part of the plan."));
   return out;
 }
 /* 🛎 service charge (owner 31 Dec 2026): ST.svc = { on, pct, keep } – added to ECERAN Kasir sales only (sale.sc), not in omzet, commission or the plan.
@@ -3827,7 +3842,7 @@ const mktBox = c => { if (!mktProxy.has(c)) mktProxy.set(c, { get v() { return c
   return selIn(mktProxy.get(c), "v", [["ya", "Ya"], ["no", "Tidak dijual di marketplace"]], { row: c }); };
 const sells = c => !!(c.n || "").trim() && (!c.komp || c.alsoSold);
 /* 🧑‍💼 freelance agents (owner 31 Dec 2026): not staff – a sales channel like the marketplace. S.ag = commission %, agent price = retail ÷ (1 − S.ag); c.noAg = not sold via agents */
-const agOn = () => has(ST.settings.ag) && N(ST.settings.ag) > 0 && N(ST.settings.ag) < 1;
+const agOn = () => !qsOff("agen") && has(ST.settings.ag) && N(ST.settings.ag) > 0 && N(ST.settings.ag) < 1;
 const agProxy = new WeakMap();
 const agBox = c => { if (!agProxy.has(c)) agProxy.set(c, { get v() { return c.noAg ? "no" : "ya"; }, set v(x) { c.noAg = x === "no"; } });
   return selIn(agProxy.get(c), "v", [["ya", "Ya"], ["no", "Tidak dijual lewat agen"]], { row: c }); };
@@ -3881,20 +3896,97 @@ function openPrice(c) {
         fld("Dijual lewat agen?", "Sold through agents?", agBox(c)),
         box(() => { const x = r(), f = N(S.ag); return c.noAg ? [line("Tidak dijual lewat agen", "–")] : [line("Harga agen", rp(x.agent), "big"), ppnL(x.agentPPN),
           line("Komisi agen (" + pc(f, 1) + ")", "− " + rp(x.agent * f)), prof(x.agent * (1 - f) - x.hppSale, x.agent)]; }),
-        note("Harga lewat agen = harga eceran ÷ (1 − komisi), supaya laba Anda tetap sama. Ikut berubah bila harga eceran diubah. Komisi diatur di ⚙ Pengaturan Harga.", "Agent price = retail ÷ (1 − commission); it follows the retail price. The commission is set in Price settings.")] }],
+        note("Harga lewat agen = harga eceran ÷ (1 − komisi), supaya laba Anda tetap sama. Ikut berubah bila harga eceran diubah. Komisi diatur di ⚙ Pengaturan Harga.", "Agent price = retail ÷ (1 − commission); it follows the retail price. The commission is set in Price settings.")] },
+      { ic: "🌏", t: "Ekspor", hide: () => !exOn(), body: () => [
+        fld("Harga EXW (di gudang Anda)", "EXW price – at your warehouse", numIn(c, "exw", { rp: true, label: "Harga EXW", ph: "eceran " + nf(r().retail) })),
+        box(() => [exTable(c, r())]),
+        exReady() ? null : h("div", { class: "cwarn" }, "⚠ Isi dulu kurs dan isi satu pengiriman di ⚙ Pengaturan Harga › 🌏 Pengaturan Ekspor – FOB / CFR / CIF muncul setelah itu."),
+        note("Laba sama di semua term – biaya pengiriman diteruskan ke pembeli, dikurangi biaya bank. Kosong = harga eceran. PPN ekspor 0%.", "Profit is the same at every term – shipping is passed on, minus the bank fee. Empty = retail price. Export VAT 0%.")] }],
     foot: () => bind(h("div", { class: "payl" }), el => { el.textContent = ""; const x = r(); el.append(h("span", null, "Harga eceran ", h("small", { text: has(mgNow(x)) ? "margin " + pc(mgNow(x), 1) : "" })), h("b", { text: has(x.retail) ? rp(x.retail) : "–" })); }) });
+}
+/* ===== item 250: 🌏 export prices (owner 1 Jan 2027) =====
+   ST.ex = { cur, rate (Rp per 1 cur), units (per shipment), costs [{ id, n, rp }] (per shipment, to the ship = FOB), fr (sea freight), frIn "fx"|"idr", ins (% of 110% CIF), bank (% of price),
+             pol, pod, buyer, term, valid (days), pick [card ids] | null = all }; c.exw = EXW price per product (empty = retail price). Internal – only the quotation is for the buyer. Optional, no migration. */
+const exOn = () => !!(ST.qs && ST.qs.ekspor === true);
+const EX_CUR = ["USD", "EUR", "SGD", "AUD", "MYR", "JPY", "CNY", "GBP", "SAR", "AED"];
+const EX_COST = ["Trucking ke pelabuhan", "EMKL / PPJK (urus bea cukai)", "Dokumen COO / SKA", "Phytosanitary / karantina", "Fumigasi", "THC pelabuhan muat"];
+const EX = () => ST.ex = ST.ex || { cur: "USD", rate: null, units: null, costs: EX_COST.map(n => ({ id: E.uid("xc"), n, rp: null })), fr: null, frIn: "fx", ins: 0.003, bank: null, pol: "", pod: "", buyer: "", term: "FOB", valid: 30, pick: null };
+const exReady = () => { const X = EX(); return N(X.units) > 0 && N(X.rate) > 0; };
+const fx = v => has(v) ? v.toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 }) : "–";
+function exCalc(c, x) {
+  const X = EX(), u = N(X.units), rate = N(X.rate), exw = has(c.exw) ? N(c.exw) : N(x.retail);
+  const fobAdd = u > 0 ? X.costs.reduce((t, k) => t + N(k.rp), 0) / u : null, cfrAdd = u > 0 ? (X.frIn === "idr" ? N(X.fr) : N(X.fr) * rate) / u : null;
+  const fob = fobAdd == null ? null : exw + fobAdd, cfr = cfrAdd == null ? null : fob + cfrAdd, cif = cfr == null ? null : cfr / (1 - 1.1 * N(X.ins));
+  const row = (t, p, add, inc) => { const pr = has(p) ? exw - N(x.hppSale) - N(X.bank) * p : null; return { t, p, add, inc, fx: has(p) && rate > 0 ? p / rate : null, pr, mg: has(p) && p ? pr / p : null }; };
+  return [row("EXW", exw, 0, "di gudang Anda"), row("FOB", fob, fobAdd, "+ biaya sampai kapal"), row("CFR", cfr, cfrAdd, "+ ongkos kapal"), row("CIF", cif, has(cif) ? cif - cfr : null, "+ asuransi")];
+}
+const exPort = t => { const X = EX(); return t === "EXW" ? "" : t === "FOB" ? (X.pol || "").trim() : (X.pod || "").trim(); };
+function exTable(c, x) { const X = EX();
+  return h("table", { class: "extbl" }, h("thead", null, h("tr", null, ["Term", "Termasuk", "Harga Rp", X.cur || "USD", "Laba / unit", "Margin"].map((t, i) => h("th", { class: i > 1 ? "n" : "", text: t })))),
+    h("tbody", null, exCalc(c, x).map(r => h("tr", null, h("td", null, h("b", { text: r.t }), exPort(r.t) ? h("small", { text: " " + exPort(r.t) }) : null),
+      h("td", { class: "muted", text: r.t === "EXW" ? r.inc : has(r.add) ? r.inc.replace("+ ", "+ " + rp(r.add) + " ") : "isi 🌏 Pengaturan Ekspor" }),
+      h("td", { class: "n", text: has(r.p) ? rp(r.p) : "–" }), h("td", { class: "n", text: fx(r.fx) }), h("td", { class: "n" + (has(r.pr) && r.pr < 0 ? " neg" : ""), text: has(r.pr) ? rp(r.pr) : "–" }),
+      h("td", { class: "n", text: has(r.mg) ? pc(r.mg, 1) : "–" })))));
+}
+function exSettings() {
+  const X = EX(), tot = X.costs.reduce((t, k) => t + N(k.rp), 0), cur = h("input", { class: "inp", value: X.cur || "", maxlength: 5, list: "excur", "aria-label": "Mata uang", style: "text-transform:uppercase",
+    onchange: e => { const prev = X.cur; X.cur = e.target.value.trim().toUpperCase() || "USD"; changed(); record(e.target, X, "cur", prev, X.cur); rerender(); } });
+  const costRow = k => h("tr", null, h("td", null, txtIn(k, "n", { label: "Nama biaya", ph: "mis. Sertifikat halal" })), h("td", { class: "n" }, numIn(k, "rp", { rp: true, label: "Biaya " + (k.n || ""), rerender: true })),
+    h("td", null, h("button", { type: "button", class: "btn ghost sm", "aria-label": "Hapus " + (k.n || "biaya"), onclick: () => { recordStruct("× Biaya ekspor dihapus: " + (k.n || "")); X.costs.splice(X.costs.indexOf(k), 1); changed(); rerender(); } }, "✕")));
+  return h("section", { class: "card exset" }, secH("🌏", "Pengaturan Ekspor", "Export settings – internal, not printed", "#2E5B6F"),
+    h("datalist", { id: "excur" }, EX_CUR.map(v => h("option", { value: v }))),
+    h("div", { class: "grid3" }, fld("Mata uang pembeli", "Buyer's currency", cur), fld("Kurs: 1 " + (X.cur || "USD") + " = Rp", "Exchange rate", numIn(X, "rate", { rp: true, label: "Kurs", rerender: true })),
+      fld("Isi satu pengiriman", "Units per shipment", numIn(X, "units", { label: "Isi satu pengiriman", ph: "mis. 4,000", rerender: true }))),
+    h("table", { class: "tbl excost" }, h("thead", null, h("tr", null, h("th", { text: "Biaya per pengiriman (sampai kapal = FOB)" }), h("th", { class: "n", text: "Rp" }), h("th"))),
+      h("tbody", null, X.costs.map(costRow), h("tr", { class: "tot" }, h("td", { text: "Total sampai kapal" + (N(X.units) > 0 ? " · " + rp(tot / N(X.units)) + " per unit" : "") }), h("td", { class: "n", text: rp(tot) }), h("td")))),
+    h("button", { class: "add", type: "button", onclick: () => { X.costs.push({ id: E.uid("xc"), n: "", rp: null }); recordStruct("+ Biaya ekspor"); changed(); rerender(); } }, h("span", { text: "+" }), "Tambah biaya", h("i", { text: "Add a cost" })),
+    h("div", { class: "grid3" }, fld("Ongkos kapal (sea freight)", "per shipment → CFR", h("div", { class: "exfr" }, numIn(X, "fr", { dec: 2, label: "Ongkos kapal", rerender: true }), selIn(X, "frIn", [["fx", X.cur || "USD"], ["idr", "Rp"]], { label: "Mata uang ongkos kapal", rerender: true }))),
+      fld("Asuransi", "% of 110% CIF → CIF", pctIn(X, "ins", [0.001, 0.002, 0.003, 0.005], { fmt: v => pc(v, 2) })), fld("Biaya bank / L/C", "% of price", pctIn(X, "bank", [0, 0.0025, 0.005, 0.01], { fmt: v => pc(v, 2), empty: "– tidak ada –" }))),
+    h("div", { class: "grid2" }, fld("Pelabuhan muat", "Port of loading (FOB)", txtIn(X, "pol", { label: "Pelabuhan muat", ph: "mis. Tanjung Priok" })), fld("Pelabuhan tujuan", "Port of discharge (CFR / CIF)", txtIn(X, "pod", { label: "Pelabuhan tujuan", ph: "mis. Port Klang" }))),
+    note("Hanya untuk Anda – tidak dicetak. Biaya per pengiriman ÷ isi satu pengiriman = biaya per unit, berlaku untuk semua produk. Harga EXW per produk diisi di 🏷️ Daftar Harga › produk › tab 🌏 Ekspor. PPN ekspor 0%.",
+      "For you only – not printed. Costs per shipment ÷ units per shipment = cost per unit. The EXW price per product is set in the price pop-up, tab Ekspor. Export VAT 0%."));
+}
+const exProds = () => ST.cards.map((c, k) => [c, R.cards[k]]).filter(([c, x]) => (c.n || "").trim() && x && N(x.retail) > 0);
+function exForm(no) {
+  const X = EX(), t = X.term || "FOB", port = exPort(t), picked = exProds().filter(([c]) => !X.pick || X.pick.includes(c.id)), vd = new Date(); vd.setDate(vd.getDate() + (N(X.valid) || 30));
+  const en = d => d.toLocaleDateString("en-GB", { day: "numeric", month: "long", year: "numeric" }), ti = ["EXW", "FOB", "CFR", "CIF"].indexOf(t);
+  return h("div", { class: "otform plform exform" },
+    h("div", { class: "ofhd" }, kop(optName(ST.type || ""), "ex"), h("div", { class: "r" }, h("small", { text: "No. " + no }), h("small", { text: "Date: " + en(new Date()) }))),
+    h("h1", { text: "QUOTATION" }), h("div", { class: "ofsub", text: "Export price quotation" }),
+    (X.buyer || "").trim() ? h("p", { class: "exto" }, h("b", { text: "To: " }), X.buyer.trim()) : null,
+    h("p", { class: "exto" }, h("b", { text: "Terms: " }), t + (port ? " " + port : "") + (t === "FOB" && port ? ", Indonesia" : "") + " (Incoterms 2020) · Currency: " + (X.cur || "USD")),
+    picked.length ? h("table", null, h("thead", null, h("tr", null, h("th", { class: "c", text: "No" }), h("th", { text: "Product" }), h("th", { text: "Unit" }), h("th", { class: "n", text: "Unit price (" + (X.cur || "USD") + ")" }))),
+      h("tbody", null, picked.map(([c, x], i) => { const r = exCalc(c, x)[ti]; return h("tr", null, fTd(i + 1, "c"), fTd(c.n), fTd(E.shortUnit(c.yu) || "unit"), fTd(fx(r.fx), "n")); })))
+      : h("p", { text: "No products selected." }),
+    h("div", { class: "exft" }, h("p", { text: "Prices per unit, " + t + (port ? " " + port : "") + ", in " + (X.cur || "USD") + "." }), N(X.units) > 0 ? h("p", { text: "Based on " + nf(X.units) + " units per shipment." }) : null,
+      h("p", { text: "Valid until: " + en(vd) + "." }), h("p", { text: "Payment terms: ……………………………………" }), h("p", { text: "Delivery time: ……………………………………" })),
+    h("div", { class: "exsign" }, h("div", null, h("span", { text: "Authorised signature" }), h("span", { class: "exline", text: "(" + ((ST.owner || "").trim() || "……………………") + ")" }))));
+}
+function exQuotePage() {
+  const X = EX(), P = exProds(), ym = ymd(new Date()).slice(0, 7).replace("-", ""), prints = ST.ui.exPrints = ST.ui.exPrints || [], no = "EXQ-" + ym + "-" + String(prints.filter(x => x.no.includes(ym)).length + 1).padStart(2, "0");
+  const sel = c => !X.pick || X.pick.includes(c.id), toggle = (c, on) => { const all = P.map(([x]) => x.id), cur = X.pick || all.slice(); X.pick = on ? [...new Set(cur.concat(c.id))] : cur.filter(i => i !== c.id); if (X.pick.length === all.length) X.pick = null; changed(); rerender(); };
+  const go = () => printForms([exForm(no)], () => { prints.push({ no, at: ymd(new Date()), t: X.term }); if (prints.length > 50) prints.splice(0, prints.length - 50); logAdd("harga", "Penawaran ekspor " + no + " dicetak (" + X.term + ")"); saveSide(); render(); });
+  return [h("section", { class: "card" }, secH("🌏", "Penawaran Ekspor", "Export quotation (English)", "#2E5B6F"),
+    exReady() ? null : h("div", { class: "cwarn" }, "⚠ Isi dulu kurs dan isi satu pengiriman di ⚙ Pengaturan Harga › 🌏 Pengaturan Ekspor – harga FOB / CFR / CIF belum bisa dihitung."),
+    h("div", { class: "grid3" }, fld("Term", "Incoterm", selIn(X, "term", ["EXW", "FOB", "CFR", "CIF"].map(v => [v, v]), { label: "Term", rerender: true })),
+      fld("Berlaku (hari)", "Valid for (days)", numIn(X, "valid", { label: "Berlaku hari", rerender: true })), fld("Pembeli (opsional)", "Buyer", txtIn(X, "buyer", { label: "Pembeli", ph: "mis. ABC Trading Sdn Bhd, Kuala Lumpur", rerender: true }))),
+    h("div", { class: "expick" }, h("span", { class: "fl", text: "Produk di penawaran" }), P.map(([c]) => h("label", { class: "check" }, h("input", { type: "checkbox", checked: sel(c), onchange: e => toggle(c, e.target.checked) }), h("span", { text: c.n })))),
+    h("button", { class: "btn pri", type: "button", disabled: !P.length, onclick: go, style: "justify-self:start" }, "🖨 Cetak penawaran", h("i", { text: "Print quotation" })),
+    prints.length ? h("p", { class: "muted", text: "Terakhir dicetak: " + prints.slice(-3).reverse().map(x => x.no + " (" + x.t + ", " + fmtDate(x.at) + ")").join(" · ") }) : null,
+    h("div", { class: "note" }, "Pratinjau di bawah – bahasa Inggris. HPP, biaya dan margin tidak ikut dicetak.", h("i", { text: "Preview below. Cost and margin are not printed." })),
+    h("div", { class: "ofwrap" }, exForm(no)))];
 }
 function priceSets() {
   const S = ST.settings, ppnBox = { get v() { return S.ppn ? N(S.ppnRate) : 0; }, set v(x) { S.ppn = N(x) > 0; if (N(x) > 0) S.ppnRate = x; } };
   return [["oh", "📊", "Overhead", "Untuk menutup biaya tetap bulanan – gaji, listrik & air umum, sewa… Besarnya Anda tentukan sendiri.", () => has(S.oh) ? pc(S.oh) : "belum diisi",
-      () => pctIn(S, "oh", E.OHS, { empty: "– pilih / ketik % –" }), "Overhead hanya untuk harga saran. Apakah penjualan menutup biaya tetap: lihat Titik Impas di 📈 Target & Laba."],
+      () => pctIn(S, "oh", E.OHS, { empty: "– pilih / ketik % –" }), "Overhead hanya untuk harga saran. Apakah penjualan menutup biaya tetap: lihat Titik Impas di 📈 Rencana Penjualan."],
     ["minMg", "📉", "Margin minimum", "Produk dengan margin di bawah angka ini ditandai merah – tanda untuk menimbang kenaikan harga.", () => has(S.minMg) ? pc(S.minMg) : "tidak ada",
       () => pctIn(S, "minMg", [0.1, 0.15, 0.2, 0.25, 0.3, 0.4], { empty: "– tanpa minimum –" })],
     ["rd", "🔢", "Pembulatan harga", "Harga saran, reseller dan marketplace dibulatkan ke atas ke Rp 500 atau Rp 1,000 terdekat.", () => "Rp " + nf(S.rd),
       () => selIn(S, "rd", [500, 1000].map(v => [v, "Rp " + nf(v)]), { num: true, keep: v => "Rp " + nf(v), rerender: false })],
     qsOff("resel") ? null : ["rdisc", "🤝", "Diskon reseller", "Harga reseller = harga eceran dikurangi diskon ini. Bisa diubah per produk.", () => has(S.rdisc) ? pc(S.rdisc, 1) : "–",
       () => pctIn(S, "rdisc", [0.1, 0.15, 0.2, 0.25, 0.3], { fmt: v => pc(v, 1) })],
-    ["ag", "🧑‍💼", "Komisi agen", "Untuk agen lepas (bukan pekerja) yang menjualkan produk Anda. Harga agen = harga eceran ÷ (1 − komisi), jadi laba Anda tetap sama. Kosong = tidak pakai agen. Tiap agen bisa punya komisi sendiri (atur di 🧾 Kasir saat memilih agen).", () => agOn() ? pc(S.ag, 1) : "tidak pakai agen",
+    qsOff("agen") ? null : ["ag", "🧑‍💼", "Komisi agen", "Untuk agen lepas (bukan pekerja) yang menjualkan produk Anda. Harga agen = harga eceran ÷ (1 − komisi), jadi laba Anda tetap sama. Kosong = tidak pakai agen. Tiap agen bisa punya komisi sendiri (atur di 🧾 Kasir saat memilih agen).", () => agOn() ? pc(S.ag, 1) : "tidak pakai agen",
       () => pctIn(S, "ag", [0.05, 0.1, 0.15, 0.2], { fmt: v => pc(v, 1), empty: "– tidak pakai agen –" })],
     qsOff("market") ? null : ["fee", "🛒", "Potongan marketplace / ojol", "Potongan aplikasi marketplace / ojek online (perkiraan – cek di aplikasi Anda).", () => pc(S.fee, 1), () => pctIn(S, "fee", E.FEES)],
     ["ppn", "🧾", "PPN", "Pilih Ya hanya jika usaha Anda sudah PKP. Pilih 11% atau ketik % sendiri.", () => S.ppn ? "Ya, " + pc(S.ppnRate, 2) : "Tidak",
@@ -3910,13 +4002,14 @@ function s8set() {
       h("table", { class: "tbl" }, tblHead("Pengaturan", "Nilai"), h("tbody", null, SETS.map(x => tRow(() => openSet(x),
         [h("td", null, h("b", { text: x[1] + " " + x[2] }), h("small", { text: x[3] }), x[0] === "oh" && ohMiss ? h("small", { class: "miss", text: "⚠ Belum diisi – HPP belum termasuk overhead" }) : null),
          h("td", { class: "num" }, h("span", { text: x[4]() }), h("span", { class: "chev", text: "›" }))]))))),
+    exOn() ? exSettings() : null,
     h("div", { class: "sidesum", "data-side": "" }, h("div", { class: "stiles" },
       h("div", { class: "stile big" }, h("span", { class: "ic", text: "📊" }), h("div", null, h("b", { text: has(S.oh) ? pc(S.oh) : "–" }), h("small", { text: "Overhead" }))),
       h("div", { class: "stile" }, h("span", { class: "ic", text: "🔢" }), h("div", null, h("b", { text: "Rp " + nf(S.rd) }), h("small", { text: "Pembulatan" }))),
       h("div", { class: "stile" }, h("span", { class: "ic", text: "🧾" }), h("div", null, h("b", { text: S.ppn ? pc(S.ppnRate, 2) : "Tidak" }), h("small", { text: "PPN" })))),
       ohMiss ? h("div", { class: "issues" }, h("b", { text: "⚠ Perlu dicek (1)" }), h("button", { type: "button", onclick: () => openSet(SETS[0]) }, "Overhead: belum diisi", h("u", { text: "Isi ›" }))) : null),
     h("div", { class: "info" }, h("h3", null, "Cara pengaturan dipakai", h("i", { text: "How these settings are used" })),
-      h("p", null, h("b", { text: "Overhead: " }), "persen tambahan di atas HPP untuk harga saran. Harga yang Anda ketik tidak berubah karena overhead. Titik Impas di 📈 Target & Laba menunjukkan apakah penjualan menutup biaya tetap."),
+      h("p", null, h("b", { text: "Overhead: " }), "persen tambahan di atas HPP untuk harga saran. Harga yang Anda ketik tidak berubah karena overhead. Titik Impas di 📈 Rencana Penjualan menunjukkan apakah penjualan menutup biaya tetap."),
       h("p", null, h("b", { text: "Pembulatan: " }), "harga saran, reseller dan marketplace dibulatkan ke atas, mis. Rp 19,123 → Rp 19,500."),
       h("p", null, h("b", { text: "Margin minimum: " }), "produk dengan margin di bawah angka ini ditandai merah di 🏷️ Daftar Harga."),
       qsOff("resel") ? null : h("p", null, h("b", { text: "Diskon reseller: " }), "harga reseller = harga eceran dikurangi diskon ini (bisa diubah per produk)."),
@@ -4099,7 +4192,8 @@ function s8print() {
     P.push({ who, d, no, at: ymd(new Date()), p: Object.fromEntries(L.map(x => [x.id, x.p])), n: Object.fromEntries(L.map(x => [x.id, x.n])) }); if (P.length > 50) P.splice(0, P.length - 50); saveSide(); render(); });
   const seg = qsOff("resel") ? null : h("div", { class: "seg" }, [["P", "👥 Pelanggan", "harga eceran"], ["R", "🤝 Reseller", "harga reseller"]].map(([v, t, s]) =>
     h("button", { type: "button", class: who === v ? "on" : "", "aria-pressed": String(who === v), onclick: () => { ST.ui.plWho = v; saveSide(); rerender(); } }, t, h("i", { text: " · " + s }))));
-  const hist = (ST.ui.plPrints || []).slice(-5).reverse(), pp = pageParts("plPart", [[1, "Cetak Daftar Harga"], [2, "📱 QR Produk"]]);
+  const hist = (ST.ui.plPrints || []).slice(-5).reverse(), pp = pageParts("plPart", [[1, "Cetak Daftar Harga"], [2, "📱 QR Produk"]].concat(exOn() ? [[3, "🌏 Penawaran Ekspor"]] : []));
+  if (pp.cur === 3) return [hero(11, "Penawaran Ekspor", "Export quotation", "Penawaran harga ekspor dalam bahasa Inggris – term, pelabuhan dan mata uang pembeli.", "An English export quotation – term, port and the buyer's currency."), ...exQuotePage(), pp.pager, navButtons()];
   if (pp.cur === 2) return [hero(11, "QR Produk", "Product QR", "Opsional – QR di produk yang bisa di-scan pembeli untuk melihat keterangan dan harga.", "Optional – a QR on the product that buyers scan to see details and price."), ...qrPage(), pp.pager, navButtons()];
   return [hero(11, "Cetak Daftar Harga", "Print price list", "Cetak daftar harga untuk pelanggan atau reseller. Bila harga berubah setelah dicetak, akan muncul pengingat untuk mencetak ulang.", "Print a price list for customers or resellers. When prices change after printing, you are reminded to print again."),
     h("section", { class: "card" }, secH("🖨", "Cetak Daftar Harga", "Print price list", "#B4654A"), partBtns("pchips"),
@@ -4533,8 +4627,8 @@ const XL_CARDS = {
       .concat(has(B.sewa) ? [[E.EXTRA[E.tplType(ST.type)][0], "", N(B.sewa)]] : []).concat(ST.otherFixed.filter(f => f.n || has(f.amt)).map(f => [f.n || "Biaya tetap lain", "biaya tetap lain", xlNum(f.amt)]))
       .concat([xT("Total biaya operasional lain", "", R.opsOther), ["Tenaga kerja & upah (dari Pekerja)", "", R.staffTotal], xT("TOTAL BIAYA OPERASIONAL / BULAN", "", R.opsTotal)])); },
   energi: wb => { const S = ST.settings, ws = xlSheet(wb, "Biaya Energi", "Biaya Energi");
-    xlBlock(ws, "Harga Energi", [["Energi", "txt"], ["Satuan", "txt"], ["Harga (Rp)", "rp2"]], [["Listrik PLN", "per kWh", xlNum(S.el)], ["Air PDAM", "per m³", xlNum(S.air)], ["Gas LPG", "per kg", xlNum(S.gas)], ["Gas Negara (PGN)", "per m³", xlNum(S.pgn)], ["BBM (Solar / Bensin)", "per liter", xlNum(S.bbm)]]); },
-  mesin: wb => { const ws = xlSheet(wb, "List Mesin", "List Mesin"), EN = Object.fromEntries(E.ENERGI.map(([c, a]) => [c, a])), SU = { L: "watt", A: "liter/hari", G: "kg/hari", P: "m³/hari", B: "liter/hari" };
+    xlBlock(ws, "Harga Energi", [["Energi", "txt"], ["Satuan", "txt"], ["Harga (Rp)", "rp2"]], [["Listrik PLN", "per kWh", xlNum(S.el)], ["Air PDAM", "per m³", xlNum(S.air)], ["Gas LPG", "per kg", xlNum(S.gas)], ["Gas Negara (PGN)", "per m³", xlNum(S.pgn)], ["BBM Solar", "per liter", xlNum(S.bbm)], ["BBM Bensin", "per liter", xlNum(S.bns)]]); },
+  mesin: wb => { const ws = xlSheet(wb, "List Mesin", "List Mesin"), EN = Object.fromEntries(E.ENERGI.map(([c, a]) => [c, a])), SU = { L: "watt", A: "liter/hari", G: "kg/hari", P: "m³/hari", B: "liter/hari", T: "liter/hari" };
     const L = ST.machines.filter(m => (m.n || "").trim()).map(m => { const x = R.mach[m.id] || {}; return [m.n, machGroup(m), EN[m.en] || "-", m.en === "N" || !m.en ? null : xlNum(m.en === "L" ? m.use : m.useD), SU[m.en] || "", xlNum(m.hrs), x.eh, x.wear, has(m.rej) ? N(m.rej) : null, x.cost]; });
     xlBlock(ws, "Mesin Produksi", [["Mesin", "txt"], ["Kelompok", "txt"], ["Energi", "txt"], ["Pemakaian", "num"], ["Satuan", "txt"], ["Jam / Hari", "num"], ["Energi / Jam (Rp)", "rp"], ["Penyusutan / Jam (Rp)", "rp"], ["Gagal", "pct"], ["Biaya / Jam (Rp)", "rp"]], L);
     xlBlock(ws, null, [["Keterangan", "txt"], ["Nilai", "txt"]], [["Hari buka usaha", openWd().map(x => DAYN[x]).join(", ")], ["Penyusutan mesin / bulan (Rp)", nf(Math.round(R.machDepMonth || 0))]]); },
@@ -4590,7 +4684,7 @@ const XL_CARDS = {
     const ws = xlSheet(wb, "Daftar Harga", "Daftar Harga", "Pembulatan Rp " + nf(S.rd) + " · biaya marketplace " + pc(S.fee, 1) + (agOn() ? " · komisi agen " + pc(S.ag, 1) : "") + (S.ppn ? " · harga belum termasuk PPN " + pc(S.ppnRate, 2) : ""));
     xlBlock(ws, null, [["Produk", "txt"], ["Satuan", "txt"], ["HPP (Rp)", "rp"], ["Harga Eceran (Rp)", "rp"], ["Diskon Reseller", "pct"], ["Harga Reseller (Rp)", "rp"], ["Harga Marketplace (Rp)", "rp"]].concat(agOn() ? [["Harga Agen (Rp)", "rp"]] : [], [["Margin", "pct"], ["Laba Eceran / Unit (Rp)", "rp"]]),
       P.map(([c, r]) => [c.n, E.shortUnit(c.yu), r.hppSale, r.retail, c.resNone ? null : r.rdisc, c.resNone ? null : r.reseller, c.noMkt ? null : r.market].concat(agOn() ? [c.noAg ? null : r.agent] : [], [r.margin, r.retail - r.hppSale]))); },
-  target: wb => { const P = ST.cards.map((c, k) => [c, R.cards[k]]).filter(([c, r]) => (c.n || "").trim() && r && r.sale), ws = xlSheet(wb, "Target & Laba", "Target & Laba");
+  target: wb => { const P = ST.cards.map((c, k) => [c, R.cards[k]]).filter(([c, r]) => (c.n || "").trim() && r && r.sale), ws = xlSheet(wb, "Rencana Penjualan", "Rencana Penjualan");
     xlBlock(ws, "Target & Laba per Bulan", [["Produk", "txt"], ["Target / Bulan", "num"], ["Harga (Rp)", "rp"], ["Biaya Variabel / Unit (Rp)", "rp"], ["Omzet (Rp)", "rp"], ["Laba Kotor (Rp)", "rp"]],
       P.map(([c, r]) => [tgtName(c, r), N(c.tgt), avgPrice(c, r), r.vari, r.omzet, r.gross]).concat([xT("TOTAL", null, null, null, R.omzet, R.gross)]));
     xlBlock(ws, "Laba-Rugi per Bulan", [["Keterangan", "txt"], ["Rp / Bulan", "rp"], ["% Omzet", "pct"]], plRows().map(([a, v, q]) => /^(Laba kotor|LABA)/.test(a) ? xT(a, v, q) : [a, v, q]));
@@ -4770,7 +4864,7 @@ function buildPDF(full) {
     kvT([["Nama usaha / Business name", ST.name || "-"], ["Jenis usaha / Type", (ST.type || "-") + (ST.typeOther ? " - " + ST.typeOther : "")], ["Penyusun / Prepared by", (ST.owner || "").trim() || WHO]]);
     /* 2 */ h1("2. " + STEPS[1][0], STEPS[1][1]);
     kvT([["Overhead", has(S.oh) ? pc(S.oh) : "belum diisi"], ["Pembulatan harga / Rounding", "Rp " + nf(S.rd)], ["Biaya marketplace / App fee", pc(S.fee, 1)], ["Komisi agen / Agent commission", agOn() ? pc(S.ag, 1) : "Tidak"], ["PPN / VAT", S.ppn ? "Ya, " + pc(S.ppnRate, 2) : "Tidak"],
-      ["Listrik / Electricity (per kWh)", rp2(S.el)], ["Air PDAM / Water (per m3)", rp(S.air)], ["Gas LPG (per kg)", rp(S.gas)], ["Gas Negara PGN (per m3)", has(S.pgn) ? rp(S.pgn) : "-"], ["BBM / Fuel (per liter)", rp(S.bbm)]]);
+      ["Listrik / Electricity (per kWh)", rp2(S.el)], ["Air PDAM / Water (per m3)", rp(S.air)], ["Gas LPG (per kg)", rp(S.gas)], ["Gas Negara PGN (per m3)", has(S.pgn) ? rp(S.pgn) : "-"], ["BBM Solar / Diesel (per liter)", rp(S.bbm)], ["BBM Bensin / Petrol (per liter)", rp(S.bns)]]);
     /* 3 */ h1("3. " + STEPS[2][0], STEPS[2][1]);
     h2("Stok awal bahan baku", "Initial raw material stock");
     tbl(["Bahan", "Jumlah beli", "Satuan", "Harga / satuan", "Isi", "Total"], ST.materials.filter(m => m.fromModal && m.n).map(m => [m.n, nf(N(m.stok), 2), E.shortUnit(m.bu) || "-", rp(m.bp), has(m.isi) ? nf(m.isi, 2) + " " + E.shortUnit(m.iu) : "-", rp(N(m.stok) * N(m.bp))]));
@@ -4781,7 +4875,7 @@ function buildPDF(full) {
     h2("Sumber dana", "Funding sources");
     tbl(["Sumber / Source", "Jumlah / Amount"], M.funds.filter(f => f.src || has(f.amt)).map(f => [f.src || "-", rp(f.amt)]).concat([["Dana tersedia / Funds available", rp(R.modal.funds)], ["Selisih / Difference", rp(R.modal.diff)]]));
     /* 4 */ h1("4. " + STEPS[3][0], STEPS[3][1]);
-    const EN = Object.fromEntries(E.ENERGI.map(([c, a]) => [c, a])), SU = { L: "watt", A: "liter/hari", G: "kg/hari", P: "m3/hari", B: "liter/hari" };
+    const EN = Object.fromEntries(E.ENERGI.map(([c, a]) => [c, a])), SU = { L: "watt", A: "liter/hari", G: "kg/hari", P: "m3/hari", B: "liter/hari", T: "liter/hari" };
     tbl(["Mesin / alat", "Harga beli", "Umur", "Energi", "Jam/hari", "Pemakaian", "Energi/jam", "Susut/jam", "Gagal", "Biaya/jam"], ST.machines.filter(m => m.n).map(m => { const x = R.mach[m.id] || {};
       return [m.n, rp(m.price), nf(N(m.life), 1) + " thn", EN[m.en] || "-", nf(N(m.hrs), 1), m.en === "N" || !m.en ? "-" : nf(N(m.en === "L" ? m.use : m.useD), 2) + " " + SU[m.en], rp(x.eh), rp(x.wear), pct(m.rej), rp(x.cost)]; }), { styles: { font: "helvetica", fontSize: 7.4, cellPadding: 1.3, lineColor: [229, 231, 235] } });
     kvT([["Hari buka usaha / Days open", openWd().map(x => DAYN[x]).join(", ") + " (rencana " + nf(N(S.hk), 1) + " hari / bulan)"], ["Penyusutan mesin / bulan / Machine depreciation per month", rp(R.machDepMonth)]]);
@@ -4936,6 +5030,10 @@ const QS_YN = {
   market: { c: ["🛒 Marketplace", "Marketplace"], q: ["Apakah Anda berjualan lewat marketplace atau aplikasi ojol?", "Do you sell through a marketplace or a delivery app?"],
     why: ["Aplikasi memotong biaya dari tiap penjualan – harga di aplikasi perlu lebih tinggi supaya laba Anda tetap sama.", "Apps take a fee from every sale – your app price must be higher so your profit stays the same."],
     yes: ["Ya", "mis. Shopee, Tokopedia, GoFood, GrabFood", "Yes – e.g. Shopee, Tokopedia, GoFood"], no: ["Tidak", "Kolom marketplace disembunyikan", "No – marketplace columns hidden"] },
+  /* item 249 (owner 1 Jan 2027): agents as a start question – Tidak hides everything about agents */
+  agen: { c: ["🧑‍💼 Agen", "Agents"], q: ["Apakah ada agen lepas (bukan pekerja) yang menjualkan produk Anda dengan komisi?", "Do freelance agents (not staff) sell your products for a commission?"],
+    why: ["Mis. agen mebel, agen percetakan, sales lepas. Harga agen dinaikkan sebesar komisinya, jadi laba Anda tetap sama.", "E.g. furniture or printing agents, freelance sales. The agent price is raised by the commission, so your profit stays the same."],
+    yes: ["Ya, ada agen", "Komisi agen diatur di ⚙ Pengaturan Harga", "Yes – agent commission set in Price settings"], no: ["Tidak", "Tanpa harga & komisi agen", "No – no agent prices or commission"] },
   order: { c: ["📋 Pesanan khusus", "Made to order"], q: ["Apakah Anda membuat produk sesuai pesanan klien (ukuran atau desain berbeda tiap pesanan)?", "Do you make products to each client's order (size or design differs per order)?"],
     why: ["Mis. kitchen set, lemari, percetakan kemasan, seragam. Tiap pesanan jadi satu proyek dengan daftar barang dan penawaran harga sendiri.", "E.g. kitchen sets, wardrobes, printed packaging, uniforms. Each order becomes a project with its own list of items and quote."],
     yes: ["Ya, sesuai pesanan", "Kartu 📋 Proyek & Penawaran ditampilkan", "Yes – the Projects & quotes card is shown"], no: ["Tidak, produk jadi", "mis. kafe, restoran, toko – kartu proyek disembunyikan", "No, ready products – e.g. café, shop; the project card is hidden"] },
@@ -4951,18 +5049,22 @@ const QS_YN = {
   book: { c: ["📅 Booking", "Bookings"], q: ["Apakah klien memesan tempat, waktu atau jadwal dulu – mis. ruang meeting, kursi coworking, janji temu salon / klinik, sewa kendaraan?", "Do clients book a place, time or appointment first – e.g. meeting rooms, coworking seats, salon / clinic appointments, vehicle rental?"],
     why: ["Jika Ya, kartu 📇 Pelanggan & Jadwal mendapat 📅 Jadwal & Booking: ketersediaan per ruang / orang / alat, kuota per hari, konfirmasi lewat WA.", "If Yes, the customer card gets Bookings: availability per room / person / item, daily quota, WhatsApp confirmation."],
     yes: ["Ya, ada booking", "📅 Jadwal & Booking ditampilkan", "Yes – Bookings shown"], no: ["Tidak", "Tanpa jadwal booking", "No – no bookings"] },
+  /* item 250 (owner 1 Jan 2027): export prices FOB / CFR / CIF + English quotation */
+  ekspor: { c: ["🌏 Ekspor", "Export"], q: ["Apakah Anda menjual ke luar negeri (ekspor)?", "Do you sell abroad (export)?"],
+    why: ["Jika Ya: 🌏 Pengaturan Ekspor (biaya per pengiriman, kurs, pelabuhan), harga EXW / FOB / CFR / CIF per produk dalam Rp dan mata uang pembeli, dan penawaran harga bahasa Inggris.", "If Yes: export settings (costs per shipment, exchange rate, ports), EXW / FOB / CFR / CIF prices per product in Rp and the buyer's currency, and an English quotation."],
+    yes: ["Ya, ekspor", "Harga ekspor + penawaran bahasa Inggris", "Yes – export prices + English quotation"], no: ["Tidak", "Tanpa harga ekspor", "No – no export prices"] },
   ppn: { c: ["🧾 PPN", "VAT"], q: ["Apakah usaha Anda sudah PKP (wajib memungut PPN)?", "Is your business VAT-registered (PKP)?"],
     why: ["Jika sudah PKP, PPN (umumnya 11%) ditambahkan di atas harga jual. Belum PKP? Pilih Tidak.", "If registered, VAT (usually 11%) is added on top of your price. Not registered? Choose No."],
     yes: ["Ya, sudah PKP", "Harga +PPN ditampilkan di langkah 8", "Yes – prices incl. VAT shown in step 8"], no: ["Tidak / belum", "Bisa diubah nanti di ⚙ Pengaturan Harga", "No / not yet – can be changed in Price settings"] }
 };
 const QS_ALL = ["name", "type"].concat(Object.keys(QS_YN));
 /* item 227 follow-up (owner): the checklist in 3 short pages, one column, no scrolling */
-const QS_LIST = { l1: { t: ["🏭 Produksi", "Production"], ks: ["mach", "staff", "pack", "semi"] }, l2: { t: ["🛍️ Penjualan", "Sales"], ks: ["resel", "market", "order", "ppn"] }, l3: { t: ["🚚 Operasional", "Operations"], ks: ["logi", "team", "book"] } };
+const QS_LIST = { l1: { t: ["🏭 Produksi", "Production"], ks: ["mach", "staff", "pack", "semi"] }, l2: { t: ["🛍️ Penjualan", "Sales"], ks: ["resel", "market", "agen", "order", "ppn", "ekspor"] }, l3: { t: ["🚚 Operasional", "Operations"], ks: ["logi", "team", "book"] } };
 const qsIc = q => QS_YN[q].c[0].split(" ")[0];
 /* item 227: one plain line per checklist tile – what the thing is, not where it shows up */
 const QS_EX = { mach: "mis. kompor, oven, mesin jahit, blender", staff: "gaji bulanan, upah harian atau borongan", pack: "mis. box, plastik, label, jar",
-  semi: "bahan buatan sendiri untuk produk lain – mis. sambal dasar, rangka", resel: "pedagang yang membeli dari Anda lalu menjual lagi", market: "mis. Shopee, Tokopedia, GoFood, GrabFood",
-  order: "ukuran / desain beda tiap pesanan – mis. lemari, seragam", logi: "kirim ke klien – kendaraan sendiri, sewa atau kurir", book: "ruang meeting, kursi coworking, janji temu, sewa", team: "orang berbeda untuk pemasaran, gudang, keuangan – permintaan & login staf", ppn: "usaha sudah PKP – wajib memungut PPN" };
+  semi: "bahan buatan sendiri untuk produk lain – mis. sambal dasar, rangka", resel: "pedagang yang membeli dari Anda lalu menjual lagi", market: "mis. Shopee, Tokopedia, GoFood, GrabFood", agen: "penjual lepas dengan komisi – bukan pekerja",
+  order: "ukuran / desain beda tiap pesanan – mis. lemari, seragam", logi: "kirim ke klien – kendaraan sendiri, sewa atau kurir", book: "ruang meeting, kursi coworking, janji temu, sewa", team: "orang berbeda untuk pemasaran, gudang, keuangan – permintaan & login staf", ppn: "usaha sudah PKP – wajib memungut PPN", ekspor: "harga FOB / CFR / CIF dalam USD atau mata uang lain" };
 const ynTxt = v => v === true ? "Ya" : v === false ? "Tidak" : "–";
 const qe = (t, cls) => h("span", { class: "qe " + (cls || ""), text: t, "aria-hidden": "true" });
 const qtag = (t, cls) => h("span", { class: "qtag " + (cls || ""), text: t, "aria-hidden": "true" });
@@ -5071,7 +5173,7 @@ function quickStart(at, after, keys) {
             qsEl.querySelectorAll(".qlinfo").forEach(b => { b.setAttribute("aria-expanded", "false"); b.parentNode.querySelector(".qlwhy").hidden = true; });
             e.currentTarget.setAttribute("aria-expanded", String(on)); e.currentTarget.parentNode.querySelector(".qlwhy").hidden = !on; ST.ui.qsInfo = on ? q : null; } }, "ⓘ"),
           h("div", { class: "qlwhy", hidden: !open }, h("b", { text: Y.q[0] }), h("span", { text: Y.why[0] }), h("i", { text: Y.why[1] }))); };
-      body = [h("div", { class: "qlpg", text: L.t[0] + " · " + pg + " / 3" }), head("Apa saja yang ada di usaha Anda?", "What does your business have?"), why("Centang semua yang ada. Yang tidak dicentang dianggap tidak ada – bisa diubah kapan saja lewat ⚙ Pilihan di kartu.", "Tick everything that applies. The rest count as No – change it any time with ⚙ Options on a card."),
+      body = [h("div", { class: "qlpg", text: L.t[0] + " · " + pg + " / 3" }), head("Apa saja yang ada di usaha Anda?", "What does your business have?"), why("Centang semua yang ada. Yang tidak dicentang dianggap tidak ada – bisa diubah kapan saja lewat ✎ Profil usaha.", "Tick everything that applies. The rest count as No – change it any time in ✎ Profil usaha."),
         h("div", { class: "qlist" }, K.map(tile))];
     } else {
       body = [head(y.q[0], y.q[1]), why(y.why[0], y.why[1]), h("div", { class: "jopts qsopts" }, opt(k, true, y.yes), opt(k, false, y.no))];
@@ -5151,7 +5253,6 @@ function frame(page) {
   const hasTips = i => pageTips.length || tabTips[i].length;
   const tipChip = h("button", { class: "tipchip", type: "button", hidden: !hasTips(k), onclick: () => { document.body.classList.add("sheet"); const t = $(".stipsh"); if (t) setTimeout(() => t.scrollIntoView({ block: "start" }), 220); } }, "💡 Tips");
   const bar = tabInfo ? h("div", { class: "tabrow" + (framedStep !== step ? " glow" : "") },
-    h("span", { class: "tabprog", text: `Bagian ${k + 1} dari ${units.length}` }),
     h("div", { class: "tabs", role: "tablist" }, units.map(([t], i) => h("button", { type: "button", role: "tab", "aria-selected": String(i === k), class: seen[step][i] ? "seen" : "", onclick: e => pickTab(i, e.currentTarget) },
       h("span", { class: "tn", text: String(i + 1) }), t, h("span", { class: "tmark", "aria-hidden": "true" })))), tipChip)
     : tabTips[0] && hasTips(0) ? h("div", { class: "tabrow" }, tipChip) : null;
@@ -5230,7 +5331,7 @@ const TASKS = [
   { k: "bahan", ic: "🧺", get t() { return lbl()[0]; }, get e() { return lbl()[1]; }, d: "Bahan & kemasan yang dibeli – harga beli, supplier; kemasan dengan harga jual & margin", de: "What you buy – price, supplier; packaging with selling price & margin", steps: [5], qs: ["pack"] },
   { k: "hpp", ic: "🧮", t: "Daftar Produk", e: "Product list", d: () => "Produk, " + recWord() + " & HPP per unit", de: "Products, recipes & cost per unit", steps: [6], qs: ["semi"] },
   { k: "harga", ic: "🏷️", t: "Daftar Harga", e: "Price list", d: "Harga jual eceran, reseller & marketplace per produk", de: "Retail, reseller & marketplace prices per product", steps: [1, 7, 10], qs: ["resel", "market", "ppn"] },
-  { k: "target", ic: "📈", t: "Target & Laba", e: "Sales target & profit", d: "Berapa harus terjual, berapa labanya, kapan balik modal", de: "How much to sell, profit, payback", steps: [8, 9], qs: [] },
+  { k: "target", ic: "📈", t: "Rencana Penjualan", e: "Sales plan", d: "Berapa harus terjual, berapa labanya, kapan balik modal", de: "How much to sell, profit, payback", steps: [8, 9], qs: [] },
   /* Profil Usaha: no card – opened from "✎ Profil usaha" on the Beranda (owner 15 Dec 2026: name & type come from the onboarding) */
   { k: "profil", ic: "✎", t: "Profil Usaha", e: "Business profile", hide: true, steps: [0], qs: [] },
   /* 📋 made-to-order projects (owner 31 Dec 2026, notes items 192–194): own page like the Kasir; hidden when the start question "Pesanan khusus" is answered Tidak */
@@ -5268,8 +5369,8 @@ function leave(fn) {
     [{ t: "Batal", e: "Stay here" }, { t: "Lanjut tanpa menyimpan", e: "Continue without saving", fn }, { t: "💾 Simpan & lanjut", e: "Save & continue", cls: "pri", fn: () => { if (commitSave()) fn(); } }]);
 }
 function setTask(k) {
-  const t = TASKS.find(x => x.k === k), LU = lockUser(), LD = LU && DEPTS.find(x => x[0] === LU.d);
-  if (k && LU && !(LD && LD[5].includes(k))) { toast("🔒 Kartu ini bukan untuk bagian " + (LD ? LD[2] : "") + " · Not for this department"); if (curTask()) { ST.ui.task = null; render(); } return; }
+  const t = TASKS.find(x => x.k === k), LU = lockUser(), LDs = LU ? DEPTS.filter(x => uDeps(LU).includes(x[0])) : [];
+  if (k && LU && !LDs.some(x => x[5].includes(k))) { toast("🔒 Kartu ini bukan untuk bagian " + LDs.map(x => x[2]).join(", ") + " · Not for this department"); if (curTask()) { ST.ui.task = null; render(); } return; }
   const open = () => {
     if (k === "proyek" && qsOff("order")) { ST.ui.task = null; saveSide(); homeBtn(); render(); toast("Kartu 📋 Proyek & Penawaran disembunyikan – bisa diubah di ✎ Profil usaha"); return; }
     if (k === "logistik" && ST.qs.logi !== true) { ST.ui.task = null; saveSide(); homeBtn(); render(); return; }
@@ -5278,7 +5379,7 @@ function setTask(k) {
     saveSide(); homeBtn(); render(); scrollTo(0, 0);
   };
   if (!t) { open(); return; }
-  const ask = []; /* item 227: start questions are answered in onboarding only; a card changes them with ⚙ Pilihan */
+  const ask = []; /* item 227: start questions are answered in onboarding only; changed later in ✎ Profil usaha (item 251: ⚙ Pilihan removed) */
   if ((k === "modal" || k === "target") && !placeOk()) ask.unshift("place"); /* asked only where it counts */
   if (ask.length) quickStart(0, open, ask); else open();
 }
@@ -5332,7 +5433,7 @@ const PJ_ST = [["draft", "Penawaran", "Quotation"], ["deal", "Deal", "Deal"], ["
 const PJ_U = ["unit", "set", "pcs", "m'", "m²", "lot"];
 let pjOpen = null, pjT;
 /* item 234: on a device locked to one department, Marketing edits items / prices / quotation and PPIC edits the production & material plan; both change the status */
-const pjCan = dk => { const u = typeof lockUser === "function" && lockUser(); return !u || u.d === dk; };
+const pjCan = dk => { const u = typeof lockUser === "function" && lockUser(); return !u || uDeps(u).includes(dk); };
 const pjSave = () => { clearTimeout(pjT); pjT = setTimeout(commitSave, 600); };
 /* step 2 (item 195): custom unit cost = BOM (material × qty × (1 + waste %)) + BOL (labour, grouped by division) + overhead → suggested price with markup, like the product cards.
    BOL line: sid = staff id (monthly / daily → hours × hourly wage, borongan → pcs × piece rate), "h" = typed hourly rate, "jo" = job-out (borongan luar, pcs × typed price) */
@@ -5613,7 +5714,7 @@ function projPage() {
   if (!p) {
     pjOpen = null;
     return h("div", { class: "proj" },
-      h("div", { class: "pjhead" }, h("div", null, h("h1", { text: "📋 Proyek & Penawaran" }), h("i", { text: "Projects & bill of quantities" })), optBtn(),
+      h("div", { class: "pjhead" }, h("div", null, h("h1", { text: "📋 Proyek & Penawaran" }), h("i", { text: "Projects & bill of quantities" })),
         h("button", { class: "btn pri", type: "button", onclick: pjNew }, "＋ Proyek baru", h("i", { text: "New project" }))),
       /* two columns (owner 31 Dec 2026, item 196): Penawaran (quotations; cancelled ones greyed at the bottom) and Deal (deal → produksi → selesai) */
       cur === "rq" ? rqMine(x => !x.src || x.src.startsWith("pj:")) : L.length ? h("div", { class: "pjcols" }, [["Penawaran", "Quotations", x => x.st === "draft" || x.st === "batal"], ["Deal", "Won orders", x => ["deal", "prod", "done"].includes(x.st)]].map(([t, e, f]) => {
@@ -5823,7 +5924,7 @@ function logiPage() {
   pgMenu((rqOn() ? [{ k: "rq", ic: "📥", t: "Permintaan tarif", e: "Price requests", n: rqW ? "📥 " + rqW : "" }] : []).concat([{ k: "veh", ic: "🚚", t: "Kendaraan", e: "Vehicles", n: dueN ? "🔔 " + dueN : "" },
     { k: "rt", ic: "🛣️", t: "Rute & Tarif", e: "Routes & rates" }, { k: "sj", ic: "📦", t: "Pengiriman", e: "Shipments" }, { k: "inv", ic: "🧾", t: "Tagihan bulanan", e: "Monthly invoices" }]), cur, k => pmSet("logi", k));
   return h("div", { class: "proj" },
-    h("div", { class: "pjhead" }, h("div", null, h("h1", { text: "🚚 Pengiriman & Tarif" }), h("i", { text: "Delivery & rates" })), optBtn()),
+    h("div", { class: "pjhead" }, h("div", null, h("h1", { text: "🚚 Pengiriman & Tarif" }), h("i", { text: "Delivery & rates" }))),
     cur !== "rq" ? null : rqInbox() || h("section", { class: "card" }, secH("📥", "Permintaan tarif", "Price requests", "#7A5A2E"), h("p", { class: "muted", text: "Tidak ada permintaan tarif saat ini." })),
     cur !== "veh" ? null : h("section", { class: "card" }, secH("🚚", "Kendaraan", "Vehicles", "#2E5B6F"),
       h("p", { class: "muted tnote", text: "Satu baris untuk tiap kendaraan – milik sendiri (biaya per km = BBM + ban, oli & servis) atau sewa (harga sewa per trip)." }),
@@ -6381,7 +6482,7 @@ function fakPage() {
   const hasP = ST.cards.some(c => (c.n || "").trim()), rqP = rqOn() && ST.qs.logi === true, cur = pmGet("fak", ["open", "paid"].concat(rqP ? ["rq"] : [])), rqA = rqP ? RQ().filter(q => q.st === "jawab" && (!q.src || q.src.startsWith("fk:"))).length : 0;
   pgMenu([{ k: "open", ic: "🧾", t: "Belum lunas", e: "Open invoices", n: unpaid.some(fkLate) ? "⚠" : open.length ? String(open.length) : "", tip: unpaid.some(fkLate) ? "Ada faktur lewat jatuh tempo · Overdue invoice" : null }, { k: "paid", ic: "✓", t: "Lunas", e: "Paid" }].concat(rqP ? [{ k: "rq", ic: "📨", t: "Permintaan tarif", e: "Price requests", n: rqA ? "📨 " + rqA : "" }] : []), cur, k => pmSet("fak", k));
   return h("div", { class: "proj" },
-    h("div", { class: "pjhead" }, h("div", null, h("h1", { text: "🧾 Faktur Penjualan" }), h("i", { text: "Sales invoices" })), optBtn()),
+    h("div", { class: "pjhead" }, h("div", null, h("h1", { text: "🧾 Faktur Penjualan" }), h("i", { text: "Sales invoices" }))),
     h("div", { class: "prtiles" },
       h("div", { class: "stile" + (unpaid.some(fkLate) ? " prover" : "") }, h("span", { class: "ic", text: "💳" }), h("div", null, h("b", { text: rp(unpaid.reduce((a, x) => a + fkTot(x), 0)) }), h("small", { text: "Belum dibayar klien" + (unpaid.some(fkLate) ? " – ada yang lewat jatuh tempo" : "") }))),
       h("div", { class: "stile" }, h("span", { class: "ic", text: "🧾" }), h("div", null, h("b", { text: rp(month) }), h("small", { text: "Faktur terbit bulan ini" }))),
@@ -6476,7 +6577,17 @@ function arsipData(m) {
   const lv = skLevels(), stock = skAll().filter(x => lv.first[x.k]).map(x => ({ n: x.n, m: !!x.m, q: Math.max(0, N(lv.lv[x.k])), unit: x.unit, v: Math.max(0, N(lv.lv[x.k])) * x.cost })).filter(x => x.q > 0);
   const pay = (ST.staff || []).filter(x => (x.n || "").trim() && x.jenis).map(x => ({ n: x.n.trim(), role: (x.role || "").trim(), p: payNow(x, m) }));
   const omzet = sales + fkOmzet;
-  return { m, a, z, byDay, byPay, sales, sc, nTx: S.length, kas, fk, owed, fkOmzet, po, unpaid, stock, pay, omzet, pph: Math.round(omzet * 0.005) };
+  /* item 252 (owner 1 Jan 2027): Laba Rugi from real records only. HPP here = bahan + kemasan of the units sold – wages come from 👥 Pekerja, monthly
+     costs from 📒 Buku Kas and machine wear as Penyusutan, so the planned HPP (with upah, mesin, overhead) would count them twice.
+     shortcut: a semi-finished product sold on its own leaves out its own packaging – fine while that is rare */
+  const mat = id => { const r = (R.cards || []).find(c => c.id === id); return r ? Math.max(0, N(r.vari) - N(r.machU) - N(r.wageU)) : 0; };
+  const hpp = S.reduce((t, x) => t + x.items.reduce((u, it) => u + N(it.q) * mat(it.pid), 0), 0) + fk.reduce((t, x) => t + (x.rows || []).reduce((u, r) => u + (r.k && r.k[0] === "p" ? N(r.n) * mat(r.k.slice(2)) : 0), 0), 0);
+  const tx = KS().tx.filter(t => t.dir === "out" && inM(t.at)), txC = cs => tx.filter(t => cs.includes(t.cat)).reduce((v, t) => v + N(t.rp), 0);
+  const lr = { hpp, mkt: S.filter(x => x.ch === "M").reduce((t, x) => t + saleTot(x) * N(ST.settings.fee), 0), agk: S.reduce((t, x) => t + N(x.agk), 0),
+    upah: pay.reduce((t, x) => t + N(x.p.pay), 0), biaya: txC(["biaya", "lain"]), dep: N(R.machDepMonth) + N((R.place || {}).depB),
+    bahan: txC(["bahan"]), aset: txC(["aset"]), cicil: txC(["cicil"]), prive: txC(["prive"]) };
+  lr.kotor = omzet - hpp; lr.net = lr.kotor - lr.mkt - lr.agk - lr.upah - lr.biaya - lr.dep;
+  return { m, a, z, byDay, byPay, sales, sc, nTx: S.length, kas, fk, owed, fkOmzet, po, unpaid, stock, pay, omzet, pph: Math.round(omzet * 0.005), lr };
 }
 function arsipDoc(m) {
   const D = arsipData(m), T = (cols, rows, foot) => h("table", null, h("thead", null, h("tr", null, cols.map(([a, e, c]) => h("th", { class: c || "" }, a, e ? h("i", { text: e }) : null)))),
@@ -6504,10 +6615,27 @@ function arsipDoc(m) {
     sec(6, "Stok", "Stock – at the time of printing"), T([["Barang", "Item"], ["Jumlah", "Qty", "n"], ["Nilai", "Value", "n"]], D.stock.map(x => [(x.m ? "🧺 " : "📦 ") + x.n, nf(x.q, 2) + " " + x.unit, rp(x.v)]), D.stock.length ? ["Total", "", rp(D.stock.reduce((t, x) => t + x.v, 0))] : null),
     D.pay.length ? [sec(7, "Upah " + monthName(m), "Pay this month"), T([["Nama", "Name"], ["Jabatan", "Role"], ["Lembur", "Overtime", "n"], ["Komisi", "Commission", "n"], ["Upah bulan ini", "Pay", "n"]],
       D.pay.map(x => [x.n, x.role, x.p.otRp ? rp(x.p.otRp) : "–", x.p.kom ? rp(x.p.kom) : "–", rp(x.p.pay)]), ["Total", "", rp(D.pay.reduce((t, x) => t + N(x.p.otRp), 0)), rp(D.pay.reduce((t, x) => t + N(x.p.kom), 0)), rp(D.pay.reduce((t, x) => t + N(x.p.pay), 0))])] : null,
-    sec(D.pay.length ? 8 : 7, "Perkiraan pajak", "Tax estimate"), T([["Keterangan", ""], ["Rp", "", "n"]], [["Penjualan kasir (tanpa service charge)", rp(D.sales)], ["Faktur terbit (tanpa PPN)", rp(D.fkOmzet)]], ["Omzet bruto – PPh Final 0,5% = " + rp(D.pph), rp(D.omzet)]),
+    lrSec(D, sec(D.pay.length ? 8 : 7, "Laba Rugi – " + monthName(m), "Profit & loss")),
+    sec(D.pay.length ? 9 : 8, "Perkiraan pajak", "Tax estimate"), T([["Keterangan", ""], ["Rp", "", "n"]], [["Penjualan kasir (tanpa service charge)", rp(D.sales)], ["Faktur terbit (tanpa PPN)", rp(D.fkOmzet)]], ["Omzet bruto – PPh Final 0,5% = " + rp(D.pph), rp(D.omzet)]),
     h("p", { class: "ofnote", text: "Perkiraan saja – PPh Final UMKM (PP 55/2022) 0,5% dari omzet bruto bulanan, disetor paling lambat " + next15 + ". Wajib pajak orang pribadi dengan omzet sampai Rp 500 juta setahun tidak dikenai. Aturan tergantung status pajak usaha – cek ke konsultan pajak atau KPP." }),
     h("div", { class: "ofplace", text: "………………, ………………" }),
     h("div", { class: "ofsig" }, h("div", null, "Dibuat oleh", h("i", { text: " · Prepared by" }), h("div", { class: "ln" }), h("b", { text: "( ……………………… )" })), h("div", null, "Diperiksa pemilik", h("i", { text: " · Checked by the owner" }), h("div", { class: "ln" }), h("b", { text: ((ST.owner || "").trim() || "( ……………………… )") }))));
+}
+function lrSec(D, head) {
+  const L = D.lr, pc = v => D.omzet ? nf(v / D.omzet * 100, 1) + "%" : "–", row = (cls, a, sub, v) => h("tr", { class: cls || "" }, h("td", null, a, sub ? h("small", { text: sub }) : null), h("td", { class: "n", text: rp(v) }), h("td", { class: "n", text: pc(v) }));
+  const off = [["belanja bahan", L.bahan, " (jadi stok)"], ["beli alat", L.aset, ""], ["bayar pinjaman", L.cicil, ""], ["prive", L.prive, ""]].filter(x => x[1]);
+  return [head, h("table", { class: "lrtbl" }, h("thead", null, h("tr", null, h("th", null, "Keterangan"), h("th", { class: "n", text: "Rp" }), h("th", { class: "n", text: "% omzet" }))), h("tbody", null,
+    row("", "Omzet penjualan", "Kasir " + rp(D.sales) + (D.fkOmzet ? " + faktur terbit " + rp(D.fkOmzet) : ""), D.omzet),
+    row("", "− HPP barang terjual", "jumlah terjual × bahan & kemasan per unit", L.hpp),
+    row("lrsum", "= Laba kotor", "", L.kotor),
+    L.mkt ? row("", "− Potongan marketplace", "", L.mkt) : null,
+    L.agk ? row("", "− Komisi agen", "", L.agk) : null,
+    row("", "− Upah & gaji", "👥 Pekerja bulan ini (absen, lembur, komisi)", L.upah),
+    row("", "− Biaya bulanan", L.biaya ? "📒 Buku Kas: listrik, air, sewa, internet, pemasaran…" : "⚠ Belum ada biaya bulanan di 📒 Buku Kas bulan ini", L.biaya),
+    L.dep ? row("", "− Penyusutan mesin & alat", "dari harga & umur mesin (bukan uang keluar)", L.dep) : null,
+    row("lrnet", "= Laba bersih", "", L.net))),
+    off.length ? h("p", { class: "ofnote", text: "Tidak masuk laba rugi: " + off.map(([a, v, e]) => a + " " + rp(v) + e).join(" · ") }) : null,
+    h("p", { class: "ofnote", text: "Perkiraan dari catatan di aplikasi – bukan laporan keuangan resmi. Belanja bahan tidak dihitung langsung; yang dihitung bahan dari barang yang benar-benar terjual, supaya tidak dobel." })];
 }
 function arsipSection() {
   const A = ST.arsip || {}, months = [...new Set([curMonth(), prevMonth(curMonth())].concat(SALES.live().map(x => ymdL(new Date(x.at)).slice(0, 7)), kasLines().map(l => l.at.slice(0, 7))))].sort().reverse();
@@ -6925,7 +7053,7 @@ function deptInbox(D, cards, foot) {
   const seen = new Set(); return out.filter(x => { const k = x.t.k + x.txt; if (seen.has(k)) return false; seen.add(k); return true; });
 }
 function deptHome(cards, card, foot) {
-  const LU = lockUser(), vis = LU ? DEPTS.filter(x => x[0] === LU.d) : DEPTS.filter(D => cards.some(t => D[5].includes(t.k))), cur = LU ? LU.d : vis.some(D => D[0] === ST.ui.dept) ? ST.ui.dept : "own", D = vis.find(x => x[0] === cur) || null;
+  const LU = lockUser(), vis = LU ? DEPTS.filter(x => uDeps(LU).includes(x[0])) : DEPTS.filter(D => cards.some(t => D[5].includes(t.k))), cur = LU ? (vis.some(D => D[0] === ST.ui.dept) ? ST.ui.dept : uDeps(LU)[0]) : vis.some(D => D[0] === ST.ui.dept) ? ST.ui.dept : "own", D = vis.find(x => x[0] === cur) || null;
   const box = (L, all) => h("div", { class: "dboxes" }, h("div", { class: "dinbox" + (L.length ? "" : " empty"), role: "region", "aria-label": "Kotak masuk" }, h("b", { class: "dinhd" }, D ? "🔔 Kotak masuk " + D[2] : "🔔 Perlu tindak lanjut – per bagian", L.length ? h("small", { class: "dincnt", text: String(L.length) }) : null, h("button", { type: "button", class: "fuadd", title: "Tambah tindak lanjut · Add a follow-up", onclick: () => fuNew(D ? D[0] : "own") }, "＋ Tindak lanjut")),
     L.length ? h("div", { class: "dsc" }, inboxGroups(L).map(([k, lbl, xs]) => [h("div", { class: "dgh" + (k === "late" ? " late" : ""), text: lbl }), xs.map(x => h("button", { type: "button", class: "dinrow", title: x.tip || x.txt, onclick: x.go }, all ? h("span", { class: "dintag", text: x.dep }) : h("span", { class: "dintag", text: x.t.ic + " " + x.t.t }), h("span", { class: "lgx", text: x.txt })))]))
       : h("div", { class: "dsc" }, h("span", { class: "dinok", text: "✓ Tidak ada pesan · Nothing waiting" }))), logBox(D));
@@ -6957,6 +7085,11 @@ function deptHome(cards, card, foot) {
    name + PIN → this device shows only their department (no side menu, no Data ▾, other cards blocked). Leaving needs the owner PIN (ST.ownPin).
    The lock lives in this browser only (KEY-lock, never synced). shortcut: a convenience lock, not real security – data is still in the browser; upgrade with a shared backend + server logins. */
 const lockK = () => KEY + "-lock"; /* KEY is set after the access code */
+/* item 248: a staff user can have several departments – u.ds (ticked, any number); old users only have u.d */
+const uDeps = u => u ? (Array.isArray(u.ds) && u.ds.length ? u.ds : [u.d]) : [];
+const depName = k => { const x = DEPTS.find(y => y[0] === k); return x ? x[1] + " " + x[2] : k; };
+function depPick(sel) { const pick = new Set(sel); return { pick, el: h("div", { class: "udeps" }, DEPTS.map(x => h("label", { class: "check" }, h("input", { type: "checkbox", checked: pick.has(x[0]), onchange: e => { if (e.target.checked) pick.add(x[0]); else pick.delete(x[0]); } }), h("span", { text: x[1] + " " + x[2] })))) }; }
+const depSet = (u, pick) => { const ds = DEPTS.map(x => x[0]).filter(k => pick.has(k)); u.ds = ds; u.d = ds[0]; };
 const lockUser = () => { try { const v = JSON.parse(localStorage.getItem(lockK()) || "null"); return v && (ST.users || []).find(u => u.id === v.u) || null; } catch (e) { return null; } };
 const hex = a => [...a].map(b => b.toString(16).padStart(2, "0")).join("");
 const pinHash = async (pin, salt) => hex(new Uint8Array(await crypto.subtle.digest("SHA-256", new TextEncoder().encode(salt + ":" + pin))));
@@ -6978,19 +7111,21 @@ function ownPinDialog(after) {
       pinRec(a.value).then(r => { ST.ownPin = r; commitSave(); toast("PIN pemilik disimpan · Owner PIN saved"); render(); if (after) after(); }); } }]);
 }
 function userDialog() {
-  const n = h("input", { "aria-label": "Nama pengguna", placeholder: "mis. Rina" }), d = h("select", { "aria-label": "Bagian" }, DEPTS.map(x => h("option", { value: x[0], text: x[1] + " " + x[2] })));
-  dialog("Tambah pengguna", "Add a staff user", h("div", null, h("label", null, "Nama", n), h("label", null, "Bagian", d)),
-    [{ t: "Batal", e: "Cancel" }, { t: "Buat PIN", e: "Create PIN", cls: "pri", fn: () => { if (!n.value.trim()) { n.focus(); return false; }
-      const pin = newPin(); pinRec(pin).then(r => { const u = Object.assign({ id: "u" + Date.now().toString(36), n: n.value.trim(), d: d.value, at: ymd(new Date()) }, r); (ST.users = ST.users || []).push(u); commitSave(); render(); pinShow(u, pin); }); } }]);
+  const n = h("input", { "aria-label": "Nama pengguna", placeholder: "mis. Rina" }), D = depPick([]), msg = h("p", { class: "bcmsg", hidden: true, text: "Centang minimal 1 bagian · Tick at least 1 department" });
+  dialog("Tambah pengguna", "Add a staff user", h("div", null, h("label", null, "Nama", n), h("p", { class: "ulbl" }, "Bagian – boleh lebih dari satu", h("i", { class: "en", text: "Departments – tick one or more" })), D.el, msg),
+    [{ t: "Batal", e: "Cancel" }, { t: "Buat PIN", e: "Create PIN", cls: "pri", fn: () => { if (!n.value.trim()) { n.focus(); return false; } if (!D.pick.size) { msg.hidden = false; return false; }
+      const pin = newPin(); pinRec(pin).then(r => { const u = Object.assign({ id: "u" + Date.now().toString(36), n: n.value.trim(), at: ymd(new Date()) }, r); depSet(u, D.pick); (ST.users = ST.users || []).push(u); commitSave(); render(); pinShow(u, pin); }); } }]);
 }
 function usersCard() {
-  const U = ST.users || [], dn = k => { const x = DEPTS.find(y => y[0] === k); return x ? x[1] + " " + x[2] : k; };
-  return h("section", { class: "ucard", "aria-label": "Pengguna" }, h("div", { class: "uhd" }, h("b", { text: "👥 Pengguna & 🔒 kunci perangkat" }), h("i", { text: "Staff users – each device locked to one department" })),
+  const U = ST.users || [], editDeps = u => { const D = depPick(uDeps(u)), msg = h("p", { class: "bcmsg", hidden: true, text: "Centang minimal 1 bagian · Tick at least 1 department" });
+    dialog("Bagian untuk " + u.n, "Departments", h("div", null, h("p", { class: "ulbl" }, "Boleh lebih dari satu", h("i", { class: "en", text: "Tick one or more" })), D.el, msg),
+      [{ t: "Batal", e: "Cancel" }, { t: "Simpan", e: "Save", cls: "pri", fn: () => { if (!D.pick.size) { msg.hidden = false; return false; } depSet(u, D.pick); logAdd(null, "Bagian " + u.n + ": " + uDeps(u).map(k => (DEPTS.find(y => y[0] === k) || [, , k])[2]).join(", ")); commitSave(); render(); } }]); };
+  return h("section", { class: "ucard", "aria-label": "Pengguna" }, h("div", { class: "uhd" }, h("b", { text: "👥 Pengguna & 🔒 kunci perangkat" }), h("i", { text: "Staff users – each device locked to their departments" })),
     U.length ? h("table", { class: "utab" }, h("tr", null, ["Nama", "Bagian", "PIN", ""].map(t => h("th", { text: t }))),
-      U.map(u => h("tr", null, h("td", { text: u.n }), h("td", { text: dn(u.d) }), h("td", { class: "muted", text: "•••••• dibuat " + u.at }),
+      U.map(u => h("tr", null, h("td", { text: u.n }), h("td", null, h("button", { type: "button", class: "udepb", title: "Ubah bagian · Change departments", onclick: () => editDeps(u) }, uDeps(u).map(depName).join(", "), h("span", { class: "chev", text: " ✎" }))), h("td", { class: "muted", text: "•••••• dibuat " + u.at }),
         h("td", { class: "uact" }, h("button", { type: "button", class: "btn ghost sm", onclick: () => { const pin = newPin(); pinRec(pin).then(r => { Object.assign(u, r, { at: ymd(new Date()) }); commitSave(); render(); pinShow(u, pin); }); } }, "🔑 Reset PIN"),
           h("button", { type: "button", class: "btn ghost sm", "aria-label": "Hapus " + u.n, onclick: () => dialog("Hapus " + u.n + "?", "Remove user", h("p", null, "Perangkat yang terkunci untuk " + u.n + " akan terbuka lagi."), [{ t: "Batal", e: "Cancel" }, { t: "Hapus", e: "Remove", cls: "pri", fn: () => { ST.users = U.filter(x => x !== u); commitSave(); render(); } }]) }, "✕")))))
-      : h("p", { class: "muted", text: "Belum ada pengguna. Tambahkan staf, lalu kunci HP / komputer mereka ke bagiannya – mis. Keuangan hanya melihat halaman Keuangan." }),
+      : h("p", { class: "muted", text: "Belum ada pengguna. Tambahkan staf, lalu kunci HP / komputer mereka ke bagiannya – mis. Keuangan hanya melihat halaman Keuangan. Satu orang boleh memegang lebih dari satu bagian." }),
     h("div", { class: "uacts" }, h("button", { type: "button", class: "btn ghost", onclick: userDialog }, "+ Tambah pengguna", h("i", { text: "Add user" })),
       h("button", { type: "button", class: "btn ghost", onclick: () => ownPinDialog() }, ST.ownPin ? "🔑 Ubah PIN pemilik" : "🔑 Buat PIN pemilik", h("i", { text: "Owner PIN" })),
       U.length ? h("button", { type: "button", class: "btn ghost", onclick: () => ST.ownPin ? staffLogin() : ownPinDialog(staffLogin) }, "🔒 Kunci perangkat ini", h("i", { text: "Lock this device for a staff member" })) : null));
@@ -7213,7 +7348,7 @@ function posPage() {
     split ? CH.filter(([k]) => chT(k) > 0 || chG(k) > 0).map(([k, t]) => tRow("· " + t, chG(k), chT(k), rp, "tsub")) : null,
     agList(mSales, ymdL(now).slice(0, 7)),
     prods.map(x => { const sold = mSales.reduce((a, s) => a + s.items.filter(i => i.pid === x.c.id).reduce((b, i) => b + i.q, 0), 0), tg = N(x.c.tgt);
-      const r = tRow(x.c.n, sold, tg, v => nf(v)); if (!tg) r.append(h("small", { class: "muted", text: "Target belum diisi di 📈 Target & Laba · no target yet" })); return r; }));
+      const r = tRow(x.c.n, sold, tg, v => nf(v)); if (!tg) r.append(h("small", { class: "muted", text: "Target belum diisi di 📈 Rencana Penjualan · no target yet" })); return r; }));
   const sideTabs = h("div", { class: "stabs" }, [["today", "📅 Riwayat", "Sales by day"], ["target", "🎯 Bulan ini vs target", "This month vs target"]].map(([k, t, e]) =>
     h("button", { type: "button", "aria-pressed": String(posSide === k), title: e, onclick: () => { posSide = k; render(); } }, t)));
   const pm = pmGet("pos", ["kasir", "today", "target"]); if (pm !== "kasir") posSide = pm;
@@ -7244,7 +7379,7 @@ function render() {
   const m = $("#main"); m.textContent = ""; m.append(frame(h("div", { class: "page" }, VIEWS[step]())));
   { const t = $(".tabs"), c = t && t.querySelector("[aria-selected=true]"); if (c) t.scrollLeft = c.offsetLeft - t.offsetLeft - 24; } /* open tab visible, e.g. the last one after Kembali */
   { const t = $(".pchips"), c = t && t.querySelector("[aria-current]"); if (c) t.scrollLeft = c.offsetLeft - t.offsetLeft - 24; } /* selected part chip visible on phones */
-  renderSteps(); renderSum(); fitFrame(); italicEn($("#main")); titleCase(document.body); scheduleFit();
+  renderSteps(); renderSum(); secDup(); fitFrame(); italicEn($("#main")); titleCase(document.body); scheduleFit();
   if (coachPanel && coachPanel.dataset.step !== String(step)) closeCoach(); coachFab();
 }
 
