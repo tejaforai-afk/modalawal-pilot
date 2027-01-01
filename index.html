@@ -865,7 +865,16 @@ button.add:hover:not(:disabled),button.catadd:hover:not(:disabled){background:#D
 .utab{width:100%;border-collapse:collapse;font-size:14px;margin-bottom:8px}.utab th{text-align:left;font-size:12px;color:#5A6B73;padding:4px 6px;border-bottom:1px solid #E3E8EA}.utab td{padding:6px;border-bottom:1px dashed #E3E8EA}.uact{text-align:right;white-space:nowrap}
 .btn.sm{padding:4px 8px;font-size:12.5px;min-height:0}.uacts{display:flex;flex-wrap:wrap;gap:8px}.pinin{letter-spacing:.3em;font-size:18px;max-width:180px}.pinbig{font-size:34px;font-weight:800;letter-spacing:.12em;text-align:center;margin:6px 0 12px;font-family:ui-monospace,monospace}
 .lockb{margin-left:10px}
-.dboxes{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:0 0 18px;padding-bottom:18px;border-bottom:2px solid rgba(46,85,104,.22);align-items:start}@media(max-width:999px){.dboxes{grid-template-columns:1fr}}
+.dboxes{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:0 0 18px;padding-bottom:18px;border-bottom:2px solid rgba(46,85,104,.22);align-items:stretch}@media(max-width:699px){.dboxes{grid-template-columns:1fr}}
+/* item 244: fixed-height boxes – about 3 lines, scroll inside, sticky date subheadings, one line per entry */
+.dboxes .dinbox,.dboxes .dlog{display:flex;flex-direction:column;gap:0;min-width:0}
+.dsc{height:128px;overflow-y:auto;overscroll-behavior:contain;padding-right:4px;margin-top:2px}.dsc::-webkit-scrollbar{width:6px}.dsc::-webkit-scrollbar-thumb{background:#c9d6dc;border-radius:3px}
+.dgh{position:sticky;top:0;z-index:1;font-size:11px;font-weight:700;letter-spacing:.03em;text-transform:uppercase;color:#2E5568;padding:5px 0 3px;background:#fff}.dinbox .dgh{background:#FFF7E8}.dinbox.empty .dgh{background:#F4F8F5}.dgh.late{color:#a35a00}
+.dsc .dinrow{white-space:nowrap;overflow:hidden;width:100%;padding:5px 4px;font-size:13.5px}.dsc .dinrow:first-of-type{border-top:1px dashed #EBD3A0}.dsc .dgh+.dinrow{border-top:0}
+.lgx{overflow:hidden;text-overflow:ellipsis;min-width:0}.dintag{flex:none}
+.lg1{display:flex;gap:8px;align-items:baseline;white-space:nowrap;overflow:hidden;padding:5px 0;border-top:1px solid #EEF2F4;font-size:13.5px}.dsc .dgh+.lg1{border-top:0}.lgt{color:#7a8a92;font-size:11.5px;flex:none;width:36px}
+.dincnt{font-size:12px;font-weight:600;color:#a35a00;background:#fff;border:1px solid #F0D9A8;border-radius:10px;padding:0 7px}
+.dlog .lnk{margin-top:4px;align-self:flex-start}
 .dboxes .dinbox{margin:0}.dinbox.empty{background:#F4F8F5;border-color:#CFE3D4}.dinok{color:#4A7A52;font-size:13.5px}
 .dlog{background:#fff;border:1px solid #E3E8EA;border-radius:12px;padding:10px 12px;display:grid;gap:2px}.dlog>b,.dboxes .dinbox>b{margin-bottom:6px;padding-bottom:7px;border-bottom:1.5px solid rgba(46,85,104,.25)}.dboxes .dinbox.empty>b{border-bottom-color:#CFE3D4}.dboxes .dinbox:not(.empty)>b{border-bottom-color:#EBCB8B}.lgrow{display:grid;gap:1px;padding:5px 2px;border-top:1px dashed #E3E8EA;font-size:13.5px}.lgrow:first-of-type{border-top:0}.lgrow small{font-size:11.5px}
 .pjro{background:#FFF7E8;border:1px solid #F0D9A8;border-radius:10px;padding:8px 12px;margin:6px 0}
@@ -916,6 +925,31 @@ body.noen :is(#main,#otprint) .mform i{display:inline!important} /* the form is 
 .memcount{display:flex;flex-direction:column;justify-content:flex-end;padding-bottom:6px}.memcount b{font-size:20px}
 .memposter{display:flex;gap:14px;align-items:center;margin:4px 0 12px;padding:10px;border:1.5px dashed #cfdbe1;border-radius:12px}.memposter img{max-width:140px;max-height:180px;border-radius:8px;box-shadow:0 1px 4px rgba(0,0,0,.15)}.memposter>div{display:flex;flex-direction:column;gap:6px}.memposter .btn{width:auto;align-self:flex-start}
 .memsend{display:flex;flex-direction:column;gap:8px;margin-top:8px}.memgrp{display:flex;gap:8px;align-items:center;flex-wrap:wrap}.memgrp>b{min-width:120px}.memgrp a{text-decoration:none}
+.copyl{font-size:11.5px;color:#7a8a92;text-align:center;margin:26px 0 8px}.copyl i{font-style:italic}
+.copyn{display:none}
+@media(min-width:1000px){.shell>nav{position:relative;padding-bottom:64px}.copyn{display:block;position:absolute;left:16px;right:12px;bottom:18px;margin:0;font-size:10.5px;line-height:1.35;color:rgba(255,255,255,.62)}#main>.copyl{display:none}}
+@media print{.copyl{display:none}}
+/* item 241: 📅 Jadwal & Booking */
+.bknav{display:flex;gap:6px;align-items:center;flex-wrap:wrap;margin:0 0 10px}.bknav .inp{width:auto}.bknav .btn{width:auto;min-width:40px;padding:6px 12px}.bkview{margin-left:auto}.bkview button{padding:6px 14px}
+.bkdh{font-weight:700;margin:4px 0 8px;color:#2E5568}
+.bkrow{display:grid;grid-template-columns:150px 1fr;gap:10px;align-items:center;padding:8px 0;border-bottom:1px solid #e3eaee}
+.bkname{display:flex;flex-direction:column}.bkname small{color:#7a8a92}
+.bkline{position:relative;height:46px;background:repeating-linear-gradient(90deg,#f3f7f9 0 1px,#fff 1px 100%);border:1px solid #d6e1e6;border-radius:10px;cursor:copy;overflow:hidden}
+.bkhr{position:absolute;bottom:1px;font-size:10px;color:#9aa8af;transform:translateX(-50%);pointer-events:none}
+.bkblk{position:absolute;top:3px;bottom:13px;border-radius:7px;border:0;padding:1px 5px;text-align:left;overflow:hidden;white-space:nowrap;font-size:11px;line-height:1.15;display:flex;flex-direction:column;justify-content:center;cursor:pointer;color:#fff;background:#2E5568}
+.bkblk small{font-size:10px;opacity:.85}.bkblk.st-tent,.bkchip.st-tent,.bkst.st-tent{background:#E5A33A;color:#fff}.bkblk.st-done,.bkchip.st-done,.bkst.st-done{background:#7f9aa6;color:#fff}
+.bkq{display:flex;flex-direction:column;gap:4px}.bkqbar{height:12px;background:#e8eef1;border-radius:6px;overflow:hidden}.bkqbar span{display:block;height:100%;background:#4A7A52}.bkqbar span.full{background:#B26A00}
+.bkchips{display:flex;flex-wrap:wrap;gap:5px}.bkchip{border:0;border-radius:14px;padding:3px 10px;font-size:12px;background:#2E5568;color:#fff;cursor:pointer}.bkchip.add{background:#e8eef1;color:#2E5568}
+.bkavail{font-size:13px;margin:-2px 0 8px;padding:6px 10px;border-radius:8px}.bkavail.ok{background:#eef7ef;color:#2e6b3a}.bkavail.bad{background:#fff2e0;color:#a35a00}
+.bkweek td,.bkweek th{text-align:center;font-size:12.5px}.bkweek td:first-child{text-align:left}.bkcell{cursor:pointer}.bkcell.full{background:#fff2e0;color:#a35a00;font-weight:600}.bktoday{color:#B26A00}
+.bklist{margin-top:10px}.bklist .trow{display:grid;grid-template-columns:100px 1fr 1fr auto;gap:8px;padding:7px 4px;border-bottom:1px solid #e3eaee;align-items:center;font-size:13.5px}
+.bkst{font-size:11px;border-radius:8px;padding:2px 8px;background:#2E5568;color:#fff}
+@media(max-width:600px){.bkrow{grid-template-columns:1fr}.bklist .trow{grid-template-columns:80px 1fr auto}.bklist .trow span:nth-child(3){display:none}}
+/* item 242: member quota */
+.kqbtn{width:auto;padding:5px 10px;font-size:12.5px;min-height:34px}.kqtag{color:#4A7A52!important}.kqbox .kqover span:last-child{color:#a35a00;font-weight:600}
+/* item 243: follow-ups */
+.dinhd{display:flex;align-items:center;gap:8px}.fuadd{margin-left:auto;border:1px solid rgba(46,85,104,.3);background:#fff;color:#2E5568;border-radius:14px;padding:2px 10px;font-size:12px;font-weight:600;cursor:pointer}
+.fudone b{color:#7a8a92;font-weight:500}
 .memhist{margin-top:12px;font-size:13px}.memhist>div{display:grid;grid-template-columns:110px 1fr auto;gap:8px;padding:5px 0;border-bottom:1px solid #e3eaee}
 .ofplace{text-align:right;margin-bottom:8px}
 .ofsig{display:grid;grid-template-columns:1fr 1fr;gap:36px;text-align:center}
@@ -1849,12 +1883,21 @@ function commitSave() {
 const logWho = () => { const u = typeof lockUser === "function" && lockUser(); return u ? u.n : (ST.owner || "").trim() || "Pemilik"; };
 function logAdd(tk, txt) { const L = ST.log = ST.log || []; L.push({ at: Date.now(), who: logWho(), tk: tk || null, txt }); if (L.length > 400) L.splice(0, L.length - 400); }
 function logSaved() { unsaved().forEach(e => logAdd(e.tk, ([e.where, e.field].filter(Boolean).join(" – ") + (e.from !== "" || e.to !== "" ? ": " + e.from + " → " + e.to : "")).replace(/ · /g, " – "))); } /* " · " would hide the rest (English-text rule) */
+/* item 244 (owner 1 Jan 2027): the inbox and history boxes side by side, same height (about 3 lines – the rest scrolls inside the box, so the
+   department homepage itself does not scroll), one line per entry (full text on hover / tap), date subheadings that stay on top while scrolling */
+const dayLbl = d => { const t = ymd(new Date()), y = (() => { const x = new Date(); x.setDate(x.getDate() - 1); return ymd(x); })(), tm = (() => { const x = new Date(); x.setDate(x.getDate() + 1); return ymd(x); })();
+  return d === t ? "Hari ini – " + fmtDate(d) : d === y ? "Kemarin – " + fmtDate(d) : d === tm ? "Besok – " + fmtDate(d) : fmtDate(d); };
+function inboxGroups(L) { const t = ymd(new Date()), G = [["late", "Lewat waktu", []], ["d", null, []], ["none", "Tanpa tanggal", []]], byD = {};
+  L.forEach(x => { if (!x.d) G[2][2].push(x); else if (x.d < t) G[0][2].push(x); else (byD[x.d] = byD[x.d] || []).push(x); });
+  return [G[0]].concat(Object.keys(byD).sort().map(d => ["d", dayLbl(d), byD[d]]), [G[2]]).filter(g => g[2].length); }
 function logBox(D) {
   const L = (ST.log || []).filter(x => !D || (x.tk && D[5].includes(x.tk))).slice().reverse(), T = k => TASKS.find(t => t.k === k);
   const row = x => h("div", { class: "lgrow" }, h("small", { class: "muted", text: fmtTime(new Date(x.at).toISOString()) + " – " + x.who }), h("span", null, T(x.tk) ? h("span", { class: "dintag", text: T(x.tk).ic + " " + T(x.tk).t }) : null, " " + x.txt));
+  const line = x => h("div", { class: "lg1", title: x.who + " – " + x.txt }, h("small", { class: "lgt", text: fmtTime(new Date(x.at).toISOString()) }), T(x.tk) ? h("span", { class: "dintag", text: T(x.tk).ic + " " + T(x.tk).t }) : null, h("span", { class: "lgx", text: x.txt }));
+  const days = []; L.slice(0, 60).forEach(x => { const d = ymd(new Date(x.at)), g = days[days.length - 1]; if (g && g[0] === d) g[1].push(x); else days.push([d, [x]]); });
   return h("div", { class: "dlog", role: "region", "aria-label": "Riwayat" }, h("b", { text: "🕘 Riwayat" + (D ? " " + D[2] : " – semua bagian") }),
-    L.length ? L.slice(0, 5).map(row) : h("span", { class: "dinok", text: "Belum ada perubahan tersimpan · No saved changes yet" }),
-    L.length > 5 ? h("button", { type: "button", class: "lnk", onclick: () => dialog("🕘 Riwayat" + (D ? " " + D[2] : ""), "Saved changes – newest first", h("div", { class: "hlist" }, L.slice(0, 200).map(row)), [{ t: "Tutup", e: "Close" }]) }, "Lihat semua (" + L.length + ") ›") : null);
+    h("div", { class: "dsc" }, L.length ? days.map(([d, xs]) => [h("div", { class: "dgh", text: dayLbl(d) }), xs.map(line)]) : h("span", { class: "dinok", text: "Belum ada perubahan tersimpan · No saved changes yet" })),
+    L.length > 3 ? h("button", { type: "button", class: "lnk", onclick: () => dialog("🕘 Riwayat" + (D ? " " + D[2] : ""), "Saved changes – newest first", h("div", { class: "hlist" }, L.slice(0, 200).map(row)), [{ t: "Tutup", e: "Close" }]) }, "Lihat semua (" + L.length + ") ›") : null);
 }
 function discardChanges() {
   try { const raw = localStorage.getItem(KEY); ST = raw ? upgrade(JSON.parse(raw)) : E.blankState(); localStorage.removeItem(KEY + "-draft"); } catch (e) { ST = E.blankState(); }
@@ -2045,7 +2088,7 @@ const calc = (fn, cls) => bind(h("div", { class: "calc " + (cls || "") }), el =>
 function rerender() { const b = $(".tabbox"), y = b ? b.scrollTop : 0; render(); const n = $(".tabbox"); if (n) n.scrollTop = y; if (POP) POP.draw(); }
 /* pop-up form (owner 15 Dec 2026): the page shows a summary; inputs open here. Batal / ✕ undo what was typed, Simpan saves at once */
 let POP = null;
-function editPop({ title, en, body, obj, list, isNew, del, tabs, foot, undo, check }) {
+function editPop({ title, en, body, obj, list, isNew, del, tabs, foot, undo, check, quiet }) {
   if (POP) POP.close(true);
   const snap = JSON.parse(JSON.stringify(obj)), h0 = hist.length;
   const d = h("div", { class: "dlg popf", role: "dialog", "aria-modal": "true", "aria-label": title }), inner = h("div", { class: "popb" });
@@ -2053,7 +2096,7 @@ function editPop({ title, en, body, obj, list, isNew, del, tabs, foot, undo, che
   const close = keep => { if (!keep) restore(); d.remove(); POP = null; document.removeEventListener("keydown", esc); render(); };
   const esc = e => { if (e.key === "Escape") close(); };
   const sv = h("button", { class: "btn pri sv", type: "button" }, h("span", { class: "a", text: "Simpan" }), h("span", { class: "b" }, h("span", null, h("em", { text: "✓" }), " Tersimpan!")));
-  sv.onclick = () => { if (sv.classList.contains("ok")) return; if (check && !check()) return; if (!commitSave()) return; sv.classList.add("ok"); setTimeout(() => close(true), 950); };
+  sv.onclick = () => { if (sv.classList.contains("ok")) return; if (check && !check()) return; if (isNew && quiet) hist.length = Math.min(hist.length, h0); /* item 243: a new customer / booking / follow-up logs one plain line, not each typed box */ if (!commitSave()) return; sv.classList.add("ok"); setTimeout(() => close(true), 950); };
   let tab = 0; const bar = tabs ? h("div", { class: "ptabs many", role: "tablist" }) : null, footEl = h("div", { class: "pfoot" });
   const draw = (top) => { const y = top ? 0 : inner.scrollTop; inner.textContent = "";
     if (tabs) { const T = tabs.filter(x => !x.hide || !x.hide()); if (tab >= T.length) tab = 0; bar.textContent = ""; bar.style.setProperty("--cols", T.length === 4 ? 2 : Math.min(T.length, 3));
@@ -2066,7 +2109,7 @@ function editPop({ title, en, body, obj, list, isNew, del, tabs, foot, undo, che
   d.append(h("div", { class: "box popbox" },
     h("div", { class: "pophd" }, h("h3", null, title, en ? h("i", { text: en }) : null), h("button", { class: "xb", type: "button", "aria-label": "Tutup tanpa menyimpan", text: "✕", onclick: () => close() })),
     bar, inner, footEl,
-    h("div", { class: "acts" }, del ? h("button", { class: "btn ghost popdel", type: "button", onclick: () => { del(); hist.length = Math.min(hist.length, h0); commitSave(); d.remove(); POP = null; document.removeEventListener("keydown", esc); render(); toast("Dihapus · Removed"); } }, "🗑 Hapus", h("i", { text: "Delete" })) : null,
+    h("div", { class: "acts" }, del ? h("button", { class: "btn ghost popdel", type: "button", onclick: () => { if (del() === false) return; /* item 241: del can refuse */ hist.length = Math.min(hist.length, h0); commitSave(); d.remove(); POP = null; document.removeEventListener("keydown", esc); render(); toast("Dihapus · Removed"); } }, "🗑 Hapus", h("i", { text: "Delete" })) : null,
       h("button", { class: "btn ghost", type: "button", onclick: () => close() }, "Batal", h("i", { text: "Cancel" })), sv)));
   d.addEventListener("click", e => { if (e.target === d) close(); });
   document.addEventListener("keydown", esc);
@@ -2478,10 +2521,15 @@ function pgMenu(parts, cur, set) {
   const c = box.querySelector("[aria-current=step]"); if (c && innerWidth < 1000) requestAnimationFrame(() => { box.scrollLeft = Math.max(0, c.offsetLeft - box.clientWidth / 2 + c.offsetWidth / 2); });
 }
 /* the bottom bar stays as a plain green band with no numbers (owner's request: clean screen while filling in) */
+/* copyright line (owner 1 Jan 2027): in the green bar on step pages and at the bottom of the homepage and page cards */
+const COPY = "© 2026–" + Math.max(2027, new Date().getFullYear()) + " ModalAwal.id – Hak cipta dilindungi undang-undang";
+const copyLine = () => h("p", { class: "copyl" }, COPY, h("i", { text: " · All rights reserved" }));
+/* wide screens: the same line sits at the bottom of the left menu, always in view */
+const navCopy = () => { const nv = document.querySelector(".shell>nav"); if (nv && !nv.querySelector(".copyn")) nv.append(h("p", { class: "copyn", text: COPY })); };
 function renderSum() {
   /* the version / pilot note sits inside the green bar on the left; the coach button is on the right */
   const s = $("#sum"); s.hidden = false; s.textContent = ""; s.classList.add("empty");
-  s.append(h("div", { class: "sumfoot" }, h("span", { text: VERSION + " · © 2026 ModalAwal.id" }), h("span", null, "Pilot – untuk " + WHO + " – tidak untuk disebarkan", h("i", { class: "sfen", text: " · Pilot for " + WHO + " only, not for sharing" }))));
+  s.append(h("div", { class: "sumfoot" }, h("span", { text: VERSION + " · " + COPY }), h("span", null, "Pilot – untuk " + WHO + " – tidak untuk disebarkan", h("i", { class: "sfen", text: " · Pilot for " + WHO + " only, not for sharing" }))));
   if (sideSrc) s.append(h("button", { class: "peek", type: "button", "aria-label": "Buka ringkasan · Open summary", onclick: () => document.body.classList.add("sheet") }, h("span", { class: "pk" }), h("b", { class: "pv" }), " ▴"));
   peek(); return;
   const sale = ST.cards.map((c, k) => [c, k]).filter(([c, k]) => R.cards[k] && R.cards[k].sale);
@@ -4894,18 +4942,22 @@ const QS_YN = {
   team: { c: ["👥 Tim terpisah", "Separate teams"], q: ["Apakah ada orang / bagian berbeda untuk pemasaran, gudang atau pengiriman?", "Do different people or departments handle sales, warehouse or delivery?"],
     why: ["Jika Ya, bagian pemasaran bisa minta tarif kirim ke bagian pengiriman dan melihat jawabannya (⏳ Menunggu → 📨 Dijawab → ✅ Selesai) di 🔔 Kotak masuk. Dikerjakan sendiri? Pilih Tidak – semuanya langsung tanpa permintaan.", "If Yes, sales can ask the delivery team for a price and see the answer (Waiting → Answered → Done) in the inbox. Working alone? Choose No – everything is direct."],
     yes: ["Ya, ada tim terpisah", "Permintaan antar bagian + 👥 login staf per bagian", "Yes – requests between teams + staff sign-in per department"], no: ["Tidak, dikerjakan sendiri", "Tanpa permintaan antar bagian dan login staf", "No – no requests between teams, no staff sign-in"] },
+  /* item 241 (owner 1 Jan 2027): bookings & appointments – rooms, event space, seats, staff, vehicles */
+  book: { c: ["📅 Booking", "Bookings"], q: ["Apakah klien memesan tempat, waktu atau jadwal dulu – mis. ruang meeting, kursi coworking, janji temu salon / klinik, sewa kendaraan?", "Do clients book a place, time or appointment first – e.g. meeting rooms, coworking seats, salon / clinic appointments, vehicle rental?"],
+    why: ["Jika Ya, kartu 📇 Pelanggan & Jadwal mendapat 📅 Jadwal & Booking: ketersediaan per ruang / orang / alat, kuota per hari, konfirmasi lewat WA.", "If Yes, the customer card gets Bookings: availability per room / person / item, daily quota, WhatsApp confirmation."],
+    yes: ["Ya, ada booking", "📅 Jadwal & Booking ditampilkan", "Yes – Bookings shown"], no: ["Tidak", "Tanpa jadwal booking", "No – no bookings"] },
   ppn: { c: ["🧾 PPN", "VAT"], q: ["Apakah usaha Anda sudah PKP (wajib memungut PPN)?", "Is your business VAT-registered (PKP)?"],
     why: ["Jika sudah PKP, PPN (umumnya 11%) ditambahkan di atas harga jual. Belum PKP? Pilih Tidak.", "If registered, VAT (usually 11%) is added on top of your price. Not registered? Choose No."],
     yes: ["Ya, sudah PKP", "Harga +PPN ditampilkan di langkah 8", "Yes – prices incl. VAT shown in step 8"], no: ["Tidak / belum", "Bisa diubah nanti di ⚙ Pengaturan Harga", "No / not yet – can be changed in Price settings"] }
 };
 const QS_ALL = ["name", "type"].concat(Object.keys(QS_YN));
 /* item 227 follow-up (owner): the checklist in 3 short pages, one column, no scrolling */
-const QS_LIST = { l1: { t: ["🏭 Produksi", "Production"], ks: ["mach", "staff", "pack", "semi"] }, l2: { t: ["🛍️ Penjualan", "Sales"], ks: ["resel", "market", "order", "ppn"] }, l3: { t: ["🚚 Operasional", "Operations"], ks: ["logi", "team"] } };
+const QS_LIST = { l1: { t: ["🏭 Produksi", "Production"], ks: ["mach", "staff", "pack", "semi"] }, l2: { t: ["🛍️ Penjualan", "Sales"], ks: ["resel", "market", "order", "ppn"] }, l3: { t: ["🚚 Operasional", "Operations"], ks: ["logi", "team", "book"] } };
 const qsIc = q => QS_YN[q].c[0].split(" ")[0];
 /* item 227: one plain line per checklist tile – what the thing is, not where it shows up */
 const QS_EX = { mach: "mis. kompor, oven, mesin jahit, blender", staff: "gaji bulanan, upah harian atau borongan", pack: "mis. box, plastik, label, jar",
   semi: "bahan buatan sendiri untuk produk lain – mis. sambal dasar, rangka", resel: "pedagang yang membeli dari Anda lalu menjual lagi", market: "mis. Shopee, Tokopedia, GoFood, GrabFood",
-  order: "ukuran / desain beda tiap pesanan – mis. lemari, seragam", logi: "kirim ke klien – kendaraan sendiri, sewa atau kurir", team: "orang berbeda untuk pemasaran, gudang, keuangan – permintaan & login staf", ppn: "usaha sudah PKP – wajib memungut PPN" };
+  order: "ukuran / desain beda tiap pesanan – mis. lemari, seragam", logi: "kirim ke klien – kendaraan sendiri, sewa atau kurir", book: "ruang meeting, kursi coworking, janji temu, sewa", team: "orang berbeda untuk pemasaran, gudang, keuangan – permintaan & login staf", ppn: "usaha sudah PKP – wajib memungut PPN" };
 const ynTxt = v => v === true ? "Ya" : v === false ? "Tidak" : "–";
 const qe = (t, cls) => h("span", { class: "qe " + (cls || ""), text: t, "aria-hidden": "true" });
 const qtag = (t, cls) => h("span", { class: "qtag " + (cls || ""), text: t, "aria-hidden": "true" });
@@ -5186,9 +5238,9 @@ const TASKS = [
   { k: "beli", ic: "🛒", t: "Pembelian", e: "Purchasing", d: "Pesanan ke supplier (PO), barang datang masuk stok, hutang ke supplier", de: "Orders to suppliers; received goods go into stock; what you owe", page: "beli", qs: [] },
   /* 📦 Stok (owner 31 Dec 2026, item 213): own page, every business type */
   { k: "stok", ic: "📦", t: "Stok", e: "Inventory", d: "Stok bahan & produk: barang masuk, hasil produksi, berkurang otomatis saat terjual", de: "Materials & products: goods in, production, goes down automatically when sold", page: "stok", qs: [] },
-  { k: "pos", ic: "🧾", t: "Kasir & Penjualan", e: "Sales log", d: "Catat penjualan harian & bandingkan dengan target", de: "Record daily sales and compare with your targets", pos: true, qs: [] },
+  { k: "pos", ic: "🧾", t: "Penjualan Harian", e: "Daily sales", d: "Kasir: catat penjualan harian & bandingkan dengan target", /* item 240: was "Kasir & Penjualan" */ de: "Record daily sales and compare with your targets", pos: true, qs: [] },
   /* 📇 Data Pelanggan (owner 1 Jan 2027, item 238): customer / member contacts typed by staff, printable sign-up form, end-of-membership reminders */
-  { k: "pelanggan", ic: "📇", t: "Data Pelanggan", e: "Customers & members", d: "Kontak pelanggan & member: nama, perusahaan, WA, email, masa member", de: "Customer & member contacts, membership dates", page: "mem", qs: [] },
+  { k: "pelanggan", ic: "📇", get t() { return bkOn() ? "Pelanggan & Jadwal" : "Data Pelanggan"; }, get e() { return bkOn() ? "Customers & bookings" : "Customers & members"; }, d: "Kontak pelanggan & member: nama, perusahaan, WA, email, masa member", de: "Customer & member contacts, membership dates", page: "mem", qs: [] },
   { k: "kas", ic: "📒", t: "Buku Kas", e: "Cash book", d: "Uang masuk & keluar, saldo kas & bank – penjualan masuk otomatis", de: "Money in & out, cash & bank balances – sales flow in by themselves", page: "kas", qs: [] }];
 /* the word for "recipe" follows the business type: resep, paket / bundling, komposisi / formula … */
 const recWord = () => lbl()[2].replace(/ Produk$/i, "").replace(/^Produk /i, "").toLowerCase();
@@ -5574,7 +5626,7 @@ function projPage() {
   const cM = pjCan("mkt"), cP = pjCan("ppic"), ro = (el, ok) => { if (!ok) el.inert = true; return el; };
   return h("div", { class: "proj" },
     h("button", { class: "lnk pjback", type: "button", onclick: () => { pjOpen = null; render(); } }, "‹ Semua proyek"),
-    cM && cP ? null : h("p", { class: "pjro muted", text: cM ? "🔒 Rencana Produksi & Bahan diisi oleh PPIC – di sini hanya dilihat." : "🔒 Daftar barang & penawaran diisi oleh Marketing – di sini hanya dilihat. Status proyek tetap bisa diubah." }),
+    cM && cP ? null : h("p", { class: "pjro muted", text: cM ? "🔒 Rencana Produksi & Bahan diisi oleh PPIC – di sini hanya dilihat." : "🔒 Daftar barang & penawaran diisi oleh Marketing & Sales – di sini hanya dilihat. Status proyek tetap bisa diubah." }),
     h("div", { class: "pjform" },
       ro(fld("Nama proyek", "Project name", txtIn(p, "n", { label: "Nama proyek", ph: "mis. Kitchen set Rumah Ibu Sari", noRec: true, after: pjSave, noDict: true })), cM),
       ro(fld("Klien", "Client", txtIn(p, "client", { label: "Klien", ph: "Nama klien / perusahaan", noRec: true, after: pjSave, noDict: true })), cM),
@@ -6458,7 +6510,7 @@ function memAuto(x) { if (!x.from) return; const mo = /bulanan/i.test(x.ty || ""
 function memPop(x, isNew) {
   const M = MEM(), chips = (list, k, after) => h("div", { class: "seg memchips" }, list.map(v => h("button", { type: "button", class: x[k] === v ? "on" : "", "aria-pressed": String(x[k] === v), onclick: () => { x[k] = x[k] === v ? "" : v; if (after) after(); changed(); POP && POP.draw(); } }, v)));
   const fromP = { get from() { return x.from; }, set from(v) { x.from = v; memAuto(x); } };
-  editPop({ title: isNew ? "Pelanggan baru" : "Pelanggan: " + ((x.n || "").trim() || "tanpa nama"), en: isNew ? "New customer" : "Customer", obj: x, list: M.list, isNew,
+  editPop({ quiet: true, title: isNew ? "Pelanggan baru" : "Pelanggan: " + ((x.n || "").trim() || "tanpa nama"), en: isNew ? "New customer" : "Customer", obj: x, list: M.list, isNew,
     del: isNew ? null : () => M.list.splice(M.list.indexOf(x), 1),
     check: () => { if (!(x.n || "").trim()) { toast("Isi namanya dulu · Fill in the name"); return false; } if (isNew) logAdd("pelanggan", "Pelanggan baru – " + x.n.trim()); return true; },
     body: () => { const fi = dateIn(fromP, "from", "Mulai"); fi.addEventListener("change", () => POP && POP.draw());
@@ -6469,11 +6521,164 @@ function memPop(x, isNew) {
         h("div", { class: "grid2" }, fld("Mulai", "Start", fi), fld("Berakhir", "End" + (memDay(x) || /bulanan|tahunan/i.test(x.ty || "") ? " – otomatis, bisa diubah" : ""), dateIn(x, "to", "Berakhir"))),
         fld("Tahu dari mana?", "How did they hear about us?", chips(MEM_SRC, "src")),
         fld("Catatan", "Note", txtIn(x, "note", { label: "Catatan pelanggan", ph: "opsional", max: 160 })),
+        memQuota(x).length ? h("div", { class: "paybox kqbox" }, h("div", null, h("span", { text: "🎟 Sisa kuota " + (x.from && x.to ? fmtDate(x.from) + " – " + fmtDate(x.to) : monthName(curMonth())) }), h("span")),
+          memQuota(x).map(k => h("div", { class: k.left < 0 ? "kqover" : "" }, h("span", { text: k.r.n }), h("span", { text: nf(Math.max(0, k.left), 1) + " / " + nf(k.q, 1) + " " + k.unit + (k.left < 0 ? " – lebih " + nf(-k.left, 1) : "") })))) : null,
         !isNew && x.to && !memDay(x) ? h("div", { class: "grid2" }, h("button", { class: "btn ghost", type: "button", onclick: () => { const len = x.from ? Math.round((new Date(x.to + "T00:00:00") - new Date(x.from + "T00:00:00")) / 864e5) : 29, d = new Date(x.to + "T00:00:00"); d.setDate(d.getDate() + 1); x.from = ymd(d); x.st = "lama"; x.stop = false; memAuto(x);
             if (x.to < x.from) { const e = new Date(d); e.setDate(e.getDate() + Math.max(0, len)); x.to = ymd(e); } /* other types keep the same length as the last period */ logAdd("pelanggan", x.n.trim() + " – perpanjang s.d. " + fmtDate(x.to)); changed(); POP && POP.draw(); } }, "↻ Perpanjang", h("i", { text: "Renew – next period" })),
           h("button", { class: "btn ghost", type: "button", onclick: () => { x.stop = !x.stop; changed(); POP && POP.draw(); } }, x.stop ? "✓ Tidak perpanjang (batal)" : "Tidak perpanjang", h("i", { text: "Not renewing – no reminder" }))) : null]; } });
 }
 const memNew = () => { const M = MEM(), x = { id: E.uid("mb"), n: "", co: "", wa: "", em: "", st: "baru", ty: "", from: ymd(new Date()), to: null, src: "", note: "", stop: false, at: ymd(new Date()) }; M.list.push(x); memPop(x, true); };
+/* ---------- 🔔 Tindak lanjut (item 243, owner 1 Jan 2027) ----------
+   ST.fu = [{ id, d, txt, dk (department key or "own" = Pemilik), mid (📇 customer id) | null, n, done (date) | null, at, who }].
+   Open follow-ups appear in that department's 🔔 box from their date (overdue ones in amber words); tomorrow's bookings appear in Marketing & Sales.
+   Any department adds one with "＋ Tindak lanjut" on its homepage box; the full list lives in 📇 › 🔔 Tindak lanjut. */
+const FU = () => (ST.fu = ST.fu || []);
+const FU_T = { k: "fu", ic: "🔔", t: "Tindak lanjut" };
+const fuDeps = () => [["own", "📊 Pemilik"]].concat(DEPTS.map(x => [x[0], x[1] + " " + x[2]]));
+const fuDue = () => { const td = ymd(new Date()); return FU().filter(x => !x.done && x.d && x.d <= td && (x.txt || "").trim()); };
+const fuWhen = x => { const n = Math.round((new Date(ymd(new Date()) + "T00:00:00") - new Date(x.d + "T00:00:00")) / 864e5); return n <= 0 ? "hari ini" : "lewat " + n + " hari"; };
+function fuPop(x, isNew) {
+  const M = MEM();
+  editPop({ quiet: true, title: isNew ? "🔔 Tindak lanjut baru" : "🔔 Tindak lanjut", en: "Follow-up", obj: x, list: FU(), isNew, del: isNew ? null : () => FU().splice(FU().indexOf(x), 1),
+    check: () => { if (!(x.txt || "").trim()) { toast("Isi apa yang harus dilakukan"); return false; } if (!x.d) { toast("Isi tanggalnya"); return false; }
+      if (isNew) logAdd("pelanggan", "Tindak lanjut " + fmtDate(x.d) + " – " + x.txt.trim() + (x.n ? " – " + x.n : "")); return true; },
+    body: () => [fld("Apa yang harus dilakukan?", "What to do", txtIn(x, "txt", { label: "Tindak lanjut", ph: "mis. telepon soal penawaran, kirim contoh kain", max: 140 })),
+      h("div", { class: "grid2" }, fld("Tanggal", "Date", dateIn(x, "d", "Tanggal tindak lanjut")), fld("Untuk bagian", "For department", selIn(x, "dk", fuDeps(), { label: "Untuk bagian" }))),
+      fld("Pelanggan", "Customer (opsional)", h("select", { class: "sel", "aria-label": "Pelanggan tindak lanjut", onchange: e => { const m = M.list.find(y => y.id === e.target.value); x.mid = m ? m.id : null; x.n = m ? m.n.trim() : ""; changed(); } },
+        [h("option", { value: "", text: "– tanpa pelanggan –" })].concat(M.list.filter(y => (y.n || "").trim()).sort((a, b) => a.n.localeCompare(b.n)).map(y => h("option", { value: y.id, text: y.n + (y.co ? " (" + y.co + ")" : ""), selected: x.mid === y.id }))))),
+      !isNew ? h("button", { class: "btn ghost", type: "button", onclick: () => { x.done = x.done ? null : ymd(new Date()); changed(); POP && POP.draw(); } }, x.done ? "↺ Buka lagi" : "✓ Tandai selesai", h("i", { text: x.done ? "Reopen" : "Mark done" })) : null] });
+}
+const fuNew = dk => { const x = { id: E.uid("fu"), d: ymd(new Date()), txt: "", dk: dk || "mkt", mid: null, n: "", done: null, at: Date.now(), who: logWho() }; FU().push(x); fuPop(x, true); };
+function fuOpen(x) {
+  const m = x.mid && MEM().list.find(y => y.id === x.mid), wa = m ? memWa(m) : "";
+  dialog("🔔 " + x.txt.trim(), "Follow-up – " + fuWhen(x), h("div", null, h("p", { text: fmtDate(x.d) + " – " + (fuDeps().find(d => d[0] === x.dk) || [, ""])[1] + (x.n ? " – " + x.n : "") }),
+      wa.length >= 9 ? h("a", { class: "btn ghost", href: "https://wa.me/" + wa + "?text=" + encodeURIComponent("Halo " + x.n + ", "), target: "_blank", rel: "noopener" }, "💬 WA " + x.n) : null),
+    [{ t: "Tutup", e: "Close" }, { t: "✓ Selesai", e: "Done", cls: "pri", fn: () => { x.done = ymd(new Date()); logAdd("pelanggan", "Tindak lanjut selesai – " + x.txt.trim()); commitSave(); render(); } }]);
+}
+function fuSection() {
+  const L = FU().filter(x => (x.txt || "").trim()), td = ymd(new Date()), open = L.filter(x => !x.done).sort((a, b) => (a.d || "").localeCompare(b.d || "")), done = L.filter(x => x.done).sort((a, b) => b.done.localeCompare(a.done)).slice(0, 10);
+  const row = x => tRow(() => fuPop(x), [h("td", null, h("b", { text: x.txt.trim() }), h("small", { text: [(fuDeps().find(d => d[0] === x.dk) || [, ""])[1], x.n].filter(Boolean).join(" – ") })),
+    h("td", { class: "num" }, h("span", { class: !x.done && x.d < td ? "kasw" : "", text: x.done ? "✓ " + fmtDate(x.done) : fmtDate(x.d) + (x.d <= td ? " – " + fuWhen(x) : "") }))]);
+  return h("section", { class: "card" }, secH("🔔", "Tindak lanjut", "Follow-ups – shown in the department's inbox on the day", "#B26A00"),
+    h("div", { class: "pjdocb skacts" }, h("button", { class: "btn pri", type: "button", onclick: () => fuNew("mkt") }, "＋ Tindak lanjut", h("i", { text: "New follow-up" }))),
+    open.length ? h("table", { class: "tbl" }, h("tbody", null, open.map(row))) : h("p", { class: "muted", text: "Tidak ada tindak lanjut yang terbuka." }),
+    done.length ? [h("h3", { class: "tblh", text: "Selesai terakhir" }), h("table", { class: "tbl fudone" }, h("tbody", null, done.map(row)))] : null,
+    h("p", { class: "muted tnote", text: "Muncul di 🔔 Kotak masuk bagian yang dipilih mulai tanggalnya, sampai ditandai selesai. Setiap bagian juga bisa menambah dari kotak masuknya (＋)." }));
+}
+/* ---------- 📅 Jadwal & Booking (item 241, owner 1 Jan 2027) ----------
+   ST.book = { res: [{ id, n, kind "one" (one booking at a time: room, therapist, vehicle) | "quota" (seats per day), cap, open, close, price, per "jam"|"hari" }],
+               list: [{ id, res, d, from, to, mid (📇 customer id or null), n, wa, st "tent"|"ok"|"done"|"batal", q (seats, quota only), note }] }.
+   A "one" resource cannot be double-booked (overlapping times, not cancelled); a "quota" resource cannot go over its seats for the day. */
+const bkOn = () => !!(ST && ST.qs && ST.qs.book === true);
+const BK = () => { const B = ST.book = ST.book || {}; B.res = B.res || []; B.list = B.list || []; return B; };
+const bkRes = id => BK().res.find(r => r.id === id) || null;
+const bkMin = t => { const m = /^(\d{1,2}):(\d{2})/.exec(t || ""); return m ? +m[1] * 60 + +m[2] : null; };
+const bkOf = (d, rid) => BK().list.filter(b => b.d === d && b.st !== "batal" && (!rid || b.res === rid) && bkRes(b.res));
+const bkUsed = (rid, d, skip) => bkOf(d, rid).filter(b => b !== skip).reduce((a, b) => a + Math.max(1, N(b.q) || 1), 0);
+const BK_ST = [["tent", "Tentatif"], ["ok", "Konfirmasi"], ["done", "Selesai"], ["batal", "Batal"]];
+function bkProblem(b) { const r = bkRes(b.res); if (!r) return "Pilih ruang / sumber daya"; if (!b.d) return "Isi tanggalnya"; if (!(b.n || "").trim()) return "Isi nama pelanggan";
+  if (b.st === "batal") return "";
+  if (r.kind === "quota") { const cap = N(r.cap), used = bkUsed(r.id, b.d, b); return cap && used + Math.max(1, N(b.q) || 1) > cap ? "Penuh – sisa " + Math.max(0, cap - used) + " dari " + cap + " pada " + fmtDate(b.d) : ""; }
+  const a = bkMin(b.from), z = bkMin(b.to); if (a == null || z == null) return "Isi jam mulai dan selesai"; if (z <= a) return "Jam selesai harus setelah jam mulai";
+  const o = bkOf(b.d, r.id).find(x => x !== b && bkMin(x.from) < z && a < bkMin(x.to)); return o ? "Bentrok dengan " + (o.n || "").trim() + " " + o.from + "–" + o.to : ""; }
+/* item 242 (owner 1 Jan 2027): member quota – a membership type can include hours of a "one" resource or days of a "quota" resource per membership
+   period (ST.mem.kq[type][resourceId] = number). Used = the member's bookings in the period [from, to] (no dates: this calendar month), not cancelled.
+   Going over is allowed (charged as extra) but shown. Empty = no quota. */
+const kqOf = ty => (ST.mem && ST.mem.kq && ST.mem.kq[ty]) || {};
+const bkLen = b => { const r = bkRes(b.res); return r && r.kind === "one" ? Math.max(0, (bkMin(b.to) - bkMin(b.from)) / 60) : 1; };
+function memQuota(x, skip) {
+  if (!x || !bkOn()) return []; const K = kqOf(x.ty), m = curMonth(), a = x.from && x.to ? x.from : m + "-01", z = x.from && x.to ? x.to : m + "-31";
+  return BK().res.filter(r => N(K[r.id]) > 0).map(r => { const used = BK().list.filter(b => b !== skip && b.mid === x.id && b.res === r.id && b.st !== "batal" && b.d >= a && b.d <= z).reduce((t, b) => t + bkLen(b), 0);
+    return { r, q: N(K[r.id]), used, left: N(K[r.id]) - used, unit: r.kind === "one" ? "jam" : "hari", a, z }; });
+}
+const kqTxt = k => k.r.n + ": sisa " + nf(Math.max(0, k.left), 1) + " dari " + nf(k.q, 1) + " " + k.unit + (k.left < 0 ? " (lebih " + nf(-k.left, 1) + " " + k.unit + ")" : "");
+function kqDialog(ty) {
+  const M = MEM(); M.kq = M.kq || {}; const K = M.kq[ty] = M.kq[ty] || {};
+  dialog("🎟 Kuota – " + ty, "Included in this membership, per membership period", h("div", null, BK().res.map(r => fld(r.n || "Tanpa nama", r.kind === "one" ? "Hours included" : "Days included",
+      numIn({ get v() { return has(K[r.id]) ? K[r.id] : null; }, set v(x) { if (has(x) && x > 0) K[r.id] = x; else delete K[r.id]; } }, "v", { suf: r.kind === "one" ? "jam" : "hari", label: "Kuota " + ty + " " + (r.n || ""), ph: "kosong = tidak termasuk" }))),
+    h("p", { class: "muted", style: "font-size:13px", text: "Per masa member (Mulai – Berakhir). Booking di atas kuota tetap bisa disimpan sebagai tambahan berbayar." })),
+    [{ t: "Selesai", e: "Done", cls: "pri", fn: () => { if (!Object.keys(K).length) delete M.kq[ty]; changed(); commitSave(); render(); } }]);
+}
+const bkWhen = b => { const r = bkRes(b.res); return fmtDate(b.d) + (r && r.kind === "one" && b.from ? " pukul " + b.from + "–" + b.to : ""); };
+const bkWaHref = b => { const wa = (b.wa || (MEM().list.find(x => x.id === b.mid) || {}).wa || "").replace(/\D/g, "").replace(/^0/, "62"); const r = bkRes(b.res) || {};
+  return wa.length >= 9 ? "https://wa.me/" + wa + "?text=" + encodeURIComponent("Halo " + (b.n || "").trim() + ", booking " + (r.n || "") + " pada " + bkWhen(b) + (N(b.q) > 1 ? " untuk " + b.q + " orang" : "") + " sudah kami catat. Terima kasih – " + ((ST.name || "").trim() || "kami")) : null; };
+const bkCal = b => { const r = bkRes(b.res) || {}, d = (b.d || "").replace(/-/g, ""), t = x => (x || "").replace(":", "") + "00", nx = (() => { const e = new Date(b.d + "T00:00:00"); e.setDate(e.getDate() + 1); return ymd(e).replace(/-/g, ""); })();
+  const dates = r.kind === "one" && b.from && b.to ? d + "T" + t(b.from) + "/" + d + "T" + t(b.to) : d + "/" + nx;
+  return "https://calendar.google.com/calendar/render?action=TEMPLATE&text=" + encodeURIComponent((r.n || "Booking") + " – " + (b.n || "").trim()) + "&dates=" + dates + "&details=" + encodeURIComponent((b.note || "") + (b.wa ? "\nWA " + b.wa : "")); };
+function bkPop(b, isNew) {
+  const B = BK(), M = MEM(), r = () => bkRes(b.res);
+  editPop({ quiet: true, title: isNew ? "📅 Booking baru" : "📅 Booking: " + ((b.n || "").trim() || "tanpa nama"), en: isNew ? "New booking" : "Booking", obj: b, list: B.list, isNew,
+    del: isNew ? null : () => B.list.splice(B.list.indexOf(b), 1),
+    check: () => { const bad = bkProblem(b); if (bad) { toast(bad); return false; } if (isNew) logAdd("pelanggan", "Booking – " + b.n.trim() + " – " + (r().n || "") + " " + bkWhen(b)); return true; },
+    body: () => { const R = r(), bad = bkProblem(b), redraw = () => POP && POP.draw(), mopts = M.list.filter(x => (x.n || "").trim()).sort((x, y) => x.n.localeCompare(y.n));
+      return [fld("Ruang / sumber daya", "Room / resource", selIn(b, "res", B.res.map(x => [x.id, x.n || "Tanpa nama"]), { empty: "– pilih –", label: "Sumber daya", rerender: false, after: redraw })),
+        h("div", { class: "grid2" }, fld("Tanggal", "Date", (() => { const i = dateIn(b, "d", "Tanggal booking"); i.addEventListener("change", redraw); return i; })()),
+          R && R.kind === "quota" ? fld("Jumlah orang / kursi", "Seats", numIn(b, "q", { suf: "orang", label: "Jumlah kursi", after: redraw })) : h("div", { class: "grid2" }, fld("Mulai", "From", timeIn(b, "from", "Jam mulai", redraw)), fld("Selesai", "To", timeIn(b, "to", "Jam selesai", redraw)))),
+        R && b.d ? h("p", { class: "bkavail " + (bad && !/^Isi|^Pilih/.test(bad) ? "bad" : "ok"), text: bad && !/^Isi|^Pilih/.test(bad) ? "⚠ " + bad : R.kind === "quota" ? "✓ Tersedia – terpakai " + bkUsed(R.id, b.d, b) + " dari " + (N(R.cap) || "∞") + " pada " + fmtDate(b.d) : b.from && b.to ? "✓ Tersedia" : "Terisi hari itu: " + (bkOf(b.d, R.id).filter(x => x !== b).map(x => x.from + "–" + x.to).join(", ") || "belum ada") }) : null,
+        fld("Pelanggan dari 📇 daftar", "Customer from the list (opsional)", h("select", { class: "sel", "aria-label": "Pilih pelanggan", onchange: e => { const m = M.list.find(x => x.id === e.target.value); b.mid = m ? m.id : null; if (m) { b.n = m.n; b.wa = m.wa || ""; } changed(); redraw(); } },
+          [h("option", { value: "", text: "– ketik di bawah –" })].concat(mopts.map(x => h("option", { value: x.id, text: x.n + (x.co ? " (" + x.co + ")" : ""), selected: b.mid === x.id }))))),
+        h("div", { class: "grid2" }, fld("Nama", "Name", txtIn(b, "n", { label: "Nama pemesan", ph: "mis. Andi Wijaya" })), fld("WhatsApp", "WhatsApp", txtIn(b, "wa", { label: "WA pemesan", ph: "0812-3456-7890", noDict: true }))),
+        (() => { const m = b.mid && M.list.find(x => x.id === b.mid), k = m && memQuota(m, b).find(q => q.r.id === b.res); if (!k) return null; const after = k.left - bkLen(b);
+          return h("p", { class: "bkavail " + (after < 0 ? "bad" : "ok"), text: "🎟 Kuota " + m.n.trim() + ": sisa " + nf(Math.max(0, k.left), 1) + " " + k.unit + " – booking ini " + nf(bkLen(b), 1) + " " + k.unit + (after < 0 ? " → lebih " + nf(-after, 1) + " " + k.unit + ", tagih sebagai tambahan" : " → sisa " + nf(after, 1) + " " + k.unit) }); })(),
+        fld("Status", "Status", h("div", { class: "seg" }, BK_ST.map(([v, t]) => h("button", { type: "button", class: (b.st || "tent") === v ? "on" : "", "aria-pressed": String((b.st || "tent") === v), onclick: () => { b.st = v; changed(); redraw(); } }, t)))),
+        fld("Catatan", "Note", txtIn(b, "note", { label: "Catatan booking", ph: "mis. butuh proyektor, 10 orang", max: 160 })),
+        R && R.price ? h("p", { class: "muted", text: "Harga: " + rp(R.price) + " / " + (R.per || "jam") + (R.kind === "one" && R.per !== "hari" && bkMin(b.to) > bkMin(b.from) ? " → " + nf((bkMin(b.to) - bkMin(b.from)) / 60, 1) + " jam = " + rp(N(R.price) * (bkMin(b.to) - bkMin(b.from)) / 60) : "") + ". Catat pembayarannya di 🧾 Penjualan Harian." }) : null,
+        !isNew && b.d ? h("div", { class: "grid2" }, bkWaHref(b) ? h("a", { class: "btn ghost", href: bkWaHref(b), target: "_blank", rel: "noopener" }, "💬 Konfirmasi WA", h("i", { text: "Confirm on WhatsApp" })) : null,
+          h("a", { class: "btn ghost", href: bkCal(b), target: "_blank", rel: "noopener" }, "📆 Google Calendar", h("i", { text: "Add to calendar" }))) : null]; } });
+}
+const bkNew = (rid, d, from) => { const B = BK(), r = bkRes(rid) || B.res[0]; if (!r) { toast("Tambah ruang / sumber daya dulu di 🖨 Formulir, jenis & sumber daya"); pmSet("pelanggan", "form"); render(); return; }
+  const a = from || r.open || "09:00", z = (() => { const m = bkMin(a) + 60; return String(Math.floor(m / 60)).padStart(2, "0") + ":" + String(m % 60).padStart(2, "0"); })();
+  const b = { id: E.uid("bk"), res: r.id, d: d || ST.ui.bkD || ymd(new Date()), from: r.kind === "one" ? a : null, to: r.kind === "one" ? z : null, mid: null, n: "", wa: "", st: "ok", q: 1, note: "" }; B.list.push(b); bkPop(b, true); };
+function bkSection() {
+  const B = BK(), today = ymd(new Date()), d = ST.ui.bkD || today, wk = ST.ui.bkV === "w", go = x => { ST.ui.bkD = x; saveSide(); render(); };
+  const shift = n => { const x = new Date(d + "T00:00:00"); x.setDate(x.getDate() + n); go(ymd(x)); };
+  const dayName = x => new Date(x + "T00:00:00").toLocaleDateString("id-ID", { weekday: "short", day: "numeric", month: "short" });
+  const nav = h("div", { class: "bknav" }, h("button", { class: "btn ghost", type: "button", "aria-label": "Sebelumnya", onclick: () => shift(wk ? -7 : -1) }, "‹"),
+    (() => { const i = h("input", { class: "inp", type: "date", value: d, "aria-label": "Tanggal jadwal", onchange: e => e.target.value && go(e.target.value) }); return i; })(),
+    h("button", { class: "btn ghost", type: "button", "aria-label": "Berikutnya", onclick: () => shift(wk ? 7 : 1) }, "›"), d !== today ? h("button", { class: "btn ghost", type: "button", onclick: () => go(today) }, "Hari ini") : null,
+    h("div", { class: "seg bkview" }, [["d", "Hari"], ["w", "Minggu"]].map(([v, t]) => h("button", { type: "button", class: (wk ? "w" : "d") === v ? "on" : "", onclick: () => { ST.ui.bkV = v; saveSide(); render(); } }, t))));
+  if (!B.res.length) return h("section", { class: "card" }, secH("📅", "Jadwal & Booking", "Bookings", "#2E5B6F"), h("p", { class: "muted", text: "Belum ada ruang / sumber daya. Tambahkan dulu – mis. Ruang meeting A (satu per waktu), Coworking (kuota 40 kursi per hari), Terapis Sari, Mobil box." }),
+    h("button", { class: "btn pri", type: "button", onclick: () => { pmSet("pelanggan", "form"); render(); } }, "＋ Tambah sumber daya", h("i", { text: "Add a resource" })));
+  const row = r => { const L = bkOf(d, r.id).sort((a, b) => (a.from || "").localeCompare(b.from || ""));
+    if (r.kind === "quota") { const cap = N(r.cap), used = bkUsed(r.id, d), pct = cap ? Math.min(100, used / cap * 100) : 0;
+      return h("div", { class: "bkrow" }, h("div", { class: "bkname" }, h("b", { text: r.n || "Tanpa nama" }), h("small", { text: "kuota " + (cap || "∞") + " / hari" })),
+        h("div", { class: "bkq" }, h("div", { class: "bkqbar" }, h("span", { class: cap && used >= cap ? "full" : "", style: "width:" + pct + "%" })), h("small", { text: used + " / " + (cap || "∞") + " terpakai" + (cap ? " – sisa " + Math.max(0, cap - used) : "") }),
+          h("div", { class: "bkchips" }, L.map(b => h("button", { type: "button", class: "bkchip st-" + (b.st || "tent"), onclick: () => bkPop(b) }, (b.n || "").trim() + (N(b.q) > 1 ? " ×" + b.q : ""))), h("button", { type: "button", class: "bkchip add", onclick: () => bkNew(r.id, d) }, "＋")))); }
+    const o = bkMin(r.open || "08:00"), c = Math.max(o + 60, bkMin(r.close || "22:00")), span = c - o, pos = m => Math.max(0, Math.min(100, (m - o) / span * 100));
+    const hours = []; for (let m = Math.ceil(o / 60) * 60; m <= c; m += 120) hours.push(m);
+    return h("div", { class: "bkrow" }, h("div", { class: "bkname" }, h("b", { text: r.n || "Tanpa nama" }), h("small", { text: (r.open || "08:00") + "–" + (r.close || "22:00") })),
+      h("div", { class: "bkline", title: "Ketuk jam kosong untuk booking", onclick: e => { if (e.target !== e.currentTarget) return; const x = (e.offsetX / e.currentTarget.clientWidth) * span + o, m = Math.floor(x / 30) * 30; bkNew(r.id, d, String(Math.floor(m / 60)).padStart(2, "0") + ":" + String(m % 60).padStart(2, "0")); } },
+        hours.map(m => h("span", { class: "bkhr", style: "left:" + pos(m) + "%", text: String(m / 60).padStart(2, "0") })),
+        L.map(b => h("button", { type: "button", class: "bkblk st-" + (b.st || "tent"), style: "left:" + pos(bkMin(b.from)) + "%;width:" + Math.max(2, pos(bkMin(b.to)) - pos(bkMin(b.from))) + "%", title: b.from + "–" + b.to + " " + (b.n || ""), onclick: () => bkPop(b) }, h("b", { text: (b.n || "").trim() }), h("small", { text: b.from + "–" + b.to }))))); };
+  const week = () => { const s0 = new Date(d + "T00:00:00"); s0.setDate(s0.getDate() - ((s0.getDay() + 6) % 7)); const days = [...Array(7)].map((_, i) => { const x = new Date(s0); x.setDate(x.getDate() + i); return ymd(x); });
+    return h("table", { class: "tbl bkweek" }, h("thead", null, h("tr", null, h("th", { text: "" }), days.map(x => h("th", { class: x === today ? "bktoday" : "", text: dayName(x) })))),
+      h("tbody", null, B.res.map(r => h("tr", null, h("td", null, h("b", { text: r.n || "Tanpa nama" })), days.map(x => { const L = bkOf(x, r.id), cap = N(r.cap), u = bkUsed(r.id, x);
+        return h("td", { class: "bkcell" + (r.kind === "quota" && cap && u >= cap ? " full" : ""), onclick: () => { ST.ui.bkV = "d"; go(x); } }, r.kind === "quota" ? u + "/" + (cap || "∞") : L.length ? L.length + " booking" : "–"); }))))); };
+  const todayL = bkOf(d).filter(b => b.st !== "done").sort((a, b) => (a.from || "").localeCompare(b.from || ""));
+  return h("section", { class: "card" }, secH("📅", "Jadwal & Booking", "Bookings", "#2E5B6F"), nav,
+    h("div", { class: "pjdocb skacts" }, h("button", { class: "btn pri", type: "button", onclick: () => bkNew(null, d) }, "＋ Booking", h("i", { text: "New booking" }))),
+    wk ? week() : h("div", { class: "bkday" }, h("div", { class: "bkdh", text: new Date(d + "T00:00:00").toLocaleDateString("id-ID", { weekday: "long", day: "numeric", month: "long", year: "numeric" }) }), B.res.map(row)),
+    !wk && todayL.length ? h("div", { class: "bklist" }, todayL.map(b => tRow(() => bkPop(b), [h("span", { text: bkRes(b.res) && bkRes(b.res).kind === "one" ? b.from + "–" + b.to : "Seharian" }), h("b", { text: (b.n || "").trim() }), h("span", { text: (bkRes(b.res) || {}).n || "" }), h("span", { class: "bkst st-" + (b.st || "tent"), text: (BK_ST.find(x => x[0] === (b.st || "tent")) || [])[1] })]))) : null,
+    h("p", { class: "muted tnote", text: "Ketuk jam kosong di garis waktu untuk booking baru, ketuk booking untuk mengubah. Ruang \"satu per waktu\" tidak bisa dibooking dobel; kuota tidak bisa melebihi kursi per hari. Klien belum bisa booking sendiri dari HP-nya – dicatat oleh petugas." }));
+}
+function bkResPop(r, isNew) {
+  const B = BK();
+  editPop({ title: isNew ? "Sumber daya baru" : "Sumber daya: " + (r.n || "tanpa nama"), en: "Room / resource", obj: r, list: B.res, isNew,
+    del: isNew ? null : () => { if (B.list.some(b => b.res === r.id && b.st !== "batal" && b.d >= ymd(new Date()))) { toast("Masih ada booking yang akan datang – batalkan dulu · Has upcoming bookings"); return false; } B.res.splice(B.res.indexOf(r), 1); },
+    check: () => { if (!(r.n || "").trim()) { toast("Isi namanya dulu"); return false; } if (r.kind === "quota" && !(N(r.cap) > 0)) { toast("Isi kuota per hari"); return false; } return true; },
+    body: () => [fld("Nama", "Name", txtIn(r, "n", { label: "Nama sumber daya", ph: "mis. Ruang meeting A, Coworking, Terapis Sari, Mobil box" })),
+      fld("Jenis", "Kind", h("div", { class: "seg" }, [["one", "Satu per waktu"], ["quota", "Kuota per hari"]].map(([v, t]) => h("button", { type: "button", class: (r.kind || "one") === v ? "on" : "", "aria-pressed": String((r.kind || "one") === v), onclick: () => { r.kind = v; if (v === "quota") r.per = "hari"; changed(); POP && POP.draw(); } }, t)))),
+      h("p", { class: "muted", style: "font-size:13px;margin:-4px 0 6px", text: (r.kind || "one") === "one" ? "Satu booking pada satu waktu – mis. ruang meeting, event space, terapis, kendaraan." : "Banyak orang per hari sampai kuota penuh – mis. kursi coworking, kelas, porsi katering." }),
+      (r.kind || "one") === "quota" ? fld("Kuota per hari", "Seats per day", numIn(r, "cap", { suf: "orang", label: "Kuota per hari" }))
+        : h("div", { class: "grid2" }, fld("Buka", "Opens", timeIn(r, "open", "Jam buka")), fld("Tutup", "Closes", timeIn(r, "close", "Jam tutup"))),
+      h("div", { class: "grid2" }, fld("Harga", "Price (opsional)", numIn(r, "price", { rp: true, label: "Harga sewa" })), fld("Per", "Per", selIn(r, "per", [["jam", "jam"], ["hari", "hari"]], { label: "Harga per" })))] });
+}
+function bkResSection() {
+  const B = BK();
+  return h("section", { class: "card" }, secH("📅", "Sumber daya booking", "Rooms, seats, people or items that can be booked", "#2E5B6F"),
+    B.res.length ? h("table", { class: "tbl" }, h("tbody", null, B.res.map(r => tRow(() => bkResPop(r), [h("td", null, h("b", { text: r.n || "Tanpa nama" }), h("small", { text: r.kind === "quota" ? "Kuota " + (N(r.cap) || "–") + " / hari" : "Satu per waktu – " + (r.open || "08:00") + "–" + (r.close || "22:00") })), h("td", { class: "num", text: r.price ? rp(r.price) + " / " + (r.per || "jam") : "" })])))) : h("p", { class: "muted", text: "Belum ada." }),
+    h("button", { class: "add", type: "button", onclick: () => { const r = { id: E.uid("br"), n: "", kind: "one", cap: null, open: "08:00", close: "22:00", price: null, per: "jam" }; B.res.push(r); bkResPop(r, true); } }, h("span", { text: "+" }), "Tambah sumber daya", h("i", { text: " · Add a room, seat quota, person or item" })));
+}
 /* ✉ Blast promo (item 239, owner 1 Jan 2027): a web page cannot send email itself – the app fills Gmail (or any mail app) with subject,
    message and the chosen members in BCC, 40 per group; the poster is previewed here and attached by hand. Draft in ST.ui.blast (side data);
    the poster stays only in this session (not saved – images are large). Each blast is kept in ST.mem.blasts (last 50) and in 🕘 Riwayat. */
@@ -6529,21 +6734,22 @@ function memForm() {
     h("div", { class: "mfstaff" }, h("b", { text: "Diisi petugas" }), e("For staff"), ": No. member ………………   Sudah diketik di aplikasi ☐"));
 }
 function memPage() {
-  const M = MEM(), q = (ST.ui.memQ || "").toLowerCase(), due = memDue(), cur = pmGet("pelanggan", ["list", "blast", "form"]);
-  pgMenu([{ k: "list", ic: "📇", t: "Daftar pelanggan", e: "Customer list", n: due.length ? String(due.length) : "" }, { k: "blast", ic: "✉", t: "Blast promo", e: "Email promotion" }, { k: "form", ic: "🖨", t: "Formulir & jenis member", e: "Sign-up form & types" }], cur, k => pmSet("pelanggan", k));
+  const M = MEM(), q = (ST.ui.memQ || "").toLowerCase(), due = memDue(), cur = pmGet("pelanggan", bkOn() ? ["jadwal", "list", "blast", "fu", "form"] : ["list", "blast", "fu", "form"]);
+  pgMenu((bkOn() ? [{ k: "jadwal", ic: "📅", t: "Jadwal & Booking", e: "Bookings", n: bkOf(ymd(new Date())).length ? String(bkOf(ymd(new Date())).length) : "" }] : []).concat([{ k: "list", ic: "📇", t: "Daftar pelanggan", e: "Customer list", n: due.length ? String(due.length) : "" }, { k: "blast", ic: "✉", t: "Blast promo", e: "Email promotion" }, { k: "fu", ic: "🔔", t: "Tindak lanjut", e: "Follow-ups", n: fuDue().length ? String(fuDue().length) : "" }, { k: "form", ic: "🖨", t: bkOn() ? "Formulir, jenis & sumber daya" : "Formulir & jenis member", e: bkOn() ? "Form, types & resources" : "Sign-up form & types" }]), cur, k => pmSet("pelanggan", k));
   const L = M.list.filter(x => (x.n || "").trim() && (!q || [x.n, x.co, x.wa, x.em].some(v => (v || "").toLowerCase().includes(q)))).sort((a, b) => (a.n || "").localeCompare(b.n || ""));
   const search = h("input", { class: "inp", type: "search", placeholder: "🔎 Cari nama / perusahaan / HP / email", "aria-label": "Cari pelanggan", value: ST.ui.memQ || "", oninput: e => { ST.ui.memQ = e.target.value; clearTimeout(memPage.t); memPage.t = setTimeout(() => { render(); const i = document.querySelector("input[aria-label='Cari pelanggan']"); if (i) { i.focus(); i.setSelectionRange(i.value.length, i.value.length); } }, 250); } });
   const endTxt = x => !x.to ? "–" : memDay(x) ? "Harian " + fmtDate(x.to) : fmtDate(x.to);
   const row = x => { const d = x.to && !memDay(x) && !x.stop ? memLeft(x) : null, wa = memWa(x);
-    return tRow(() => memPop(x), [h("td", null, h("b", { text: x.n.trim() }), h("small", { text: [x.co, x.ty, x.stop ? "tidak perpanjang" : ""].filter(Boolean).join(" – ") })),
+    return tRow(() => memPop(x), [h("td", null, h("b", { text: x.n.trim() }), h("small", { text: [x.co, x.ty, x.stop ? "tidak perpanjang" : ""].filter(Boolean).join(" – ") }), memQuota(x).length ? h("small", { class: "kqtag", text: "🎟 " + memQuota(x).map(k => nf(Math.max(0, k.left), 1) + " " + k.unit + " " + k.r.n).join(", ") }) : null),
       h("td", null, h("span", { text: endTxt(x) }), d != null && d <= 7 ? h("small", { class: "kasw", text: d < 0 ? "berakhir " + (-d) + " hari lalu" : d === 0 ? "berakhir hari ini" : d + " hari lagi" }) : null),
       h("td", { class: "num" }, wa.length >= 9 ? h("a", { class: "btn ghost memwa", href: "https://wa.me/" + wa + "?text=" + encodeURIComponent("Halo " + x.n.trim() + ", "), target: "_blank", rel: "noopener", onclick: e => e.stopPropagation() }, "💬 WA") : null),
       trashTd(x.n.trim(), true, () => { M.list.splice(M.list.indexOf(x), 1); delDone(); })]); };
-  const types = h("div", { class: "memtypes" }, M.types.map((t, i) => h("span", { class: "memtype" }, h("input", { class: "inp", value: t, "aria-label": "Jenis member " + (i + 1), maxlength: 30, onchange: e => { const v = e.target.value.trim(); if (v) { M.list.forEach(x => { if (x.ty === t) x.ty = v; }); M.types[i] = v; } changed(); commitSave(); render(); } }),
-    M.types.length > 1 ? h("button", { class: "rdel", type: "button", "aria-label": "Hapus jenis " + t, text: "×", onclick: () => { M.types.splice(i, 1); changed(); commitSave(); render(); } }) : null)),
+  const types = h("div", { class: "memtypes" }, M.types.map((t, i) => h("span", { class: "memtype" }, h("input", { class: "inp", value: t, "aria-label": "Jenis member " + (i + 1), maxlength: 30, onchange: e => { const v = e.target.value.trim(); if (v) { M.list.forEach(x => { if (x.ty === t) x.ty = v; }); M.types[i] = v; if (M.kq && M.kq[t] && v !== t) { M.kq[v] = M.kq[t]; delete M.kq[t]; } } changed(); commitSave(); render(); } }),
+    bkOn() && BK().res.length ? h("button", { class: "btn ghost kqbtn", type: "button", "aria-label": "Kuota " + t, onclick: () => kqDialog(t) }, "🎟 " + (Object.keys(kqOf(t)).length ? BK().res.filter(r => N(kqOf(t)[r.id]) > 0).map(r => nf(kqOf(t)[r.id], 1) + " " + (r.kind === "one" ? "jam" : "hari")).join(" + ") : "Kuota")) : null,
+    M.types.length > 1 ? h("button", { class: "rdel", type: "button", "aria-label": "Hapus jenis " + t, text: "×", onclick: () => { M.types.splice(i, 1); if (M.kq) delete M.kq[t]; changed(); commitSave(); render(); } }) : null)),
     M.types.length < 10 ? h("button", { class: "add", type: "button", onclick: () => { M.types.push("Jenis baru"); changed(); commitSave(); render(); } }, "＋ Tambah jenis") : null);
   return h("div", { class: "proj" },
-    h("div", { class: "pjhead" }, h("div", null, h("h1", { text: "📇 Data Pelanggan" }), h("i", { text: "Customers & members" }))),
+    h("div", { class: "pjhead" }, h("div", null, h("h1", { text: "📇 " + TASKS.find(t => t.k === "pelanggan").t }), h("i", { text: TASKS.find(t => t.k === "pelanggan").e }))),
     h("div", { class: "prtiles" },
       h("div", { class: "stile" }, h("span", { class: "ic", text: "📇" }), h("div", null, h("b", { text: String(M.list.filter(x => (x.n || "").trim()).length) }), h("small", { text: "Kontak tersimpan" }))),
       h("div", { class: "stile" }, h("span", { class: "ic", text: "🟢" }), h("div", null, h("b", { text: String(M.list.filter(x => x.to && !memDay(x) && memLeft(x) >= 0).length) }), h("small", { text: "Member aktif" }))),
@@ -6554,8 +6760,11 @@ function memPage() {
     cur !== "list" ? null : h("section", { class: "card" }, secH("📇", "Daftar pelanggan", "Customer list", "#2E5B6F"), search,
       L.length ? h("table", { class: "tbl memtbl" }, h("thead", null, h("tr", null, h("th", { text: "Nama" }), h("th", { text: "Berakhir" }), h("th"), h("th", { class: "tdel" }))), h("tbody", null, L.map(row)))
         : h("p", { class: "muted", text: q ? "Tidak ada yang cocok." : "Belum ada pelanggan. Tekan ＋ Pelanggan baru, atau cetak formulir kosong untuk diisi klien lalu ketik di sini." }),
-      h("p", { class: "muted tnote", text: "Pengingat muncul di 🔔 Kotak masuk Marketing mulai 7 hari sebelum member berakhir, sampai diperpanjang atau ditandai tidak perpanjang. Member harian tanpa pengingat." })),
+      h("p", { class: "muted tnote", text: "Pengingat muncul di 🔔 Kotak masuk Marketing & Sales mulai 7 hari sebelum member berakhir, sampai diperpanjang atau ditandai tidak perpanjang. Member harian tanpa pengingat." })),
+    cur !== "jadwal" ? null : bkSection(),
     cur !== "blast" ? null : memBlast(),
+    cur !== "fu" ? null : fuSection(),
+    cur !== "form" || !bkOn() ? null : bkResSection(),
     cur !== "form" ? null : h("section", { class: "card" }, secH("🏷️", "Jenis member", "Membership types – ubah sesuai usaha Anda", "#4A7A52"), types),
     cur !== "form" ? null : h("div", { class: "ofwrap" }, memForm()));
 }
@@ -6578,7 +6787,7 @@ function homePage() {
     if (k === "pekerja") { const n = ST.staff.filter(x => (x.n || x.role || "").trim() || has(x.rate)).length; return n ? n + " pekerja · upah " + rp(R.staffTotal) + "/bln" : "Belum diisi"; }
     if (k === "biaya") { const v = R.opsOther; return v > 0 ? "Biaya tetap: " + rp(v) + "/bln" : "Belum diisi"; }
     if (k === "proyek") { const n = (ST.projects || []).filter(p => p.st !== "batal" && p.st !== "done").length; return n ? n + " proyek berjalan" : "Belum ada proyek"; }
-    if (k === "pelanggan") { const L = MEM().list.filter(x => (x.n || "").trim()), d = memDue().length; return L.length ? L.length + " kontak" + (d ? " – " + d + " perlu dihubungi" : "") : "Belum ada kontak"; }
+    if (k === "pelanggan") { const L = MEM().list.filter(x => (x.n || "").trim()), d = memDue().length, bt = bkOn() ? bkOf(ymd(new Date())).length : 0; return (bt ? bt + " booking hari ini – " : "") + (L.length ? L.length + " kontak" + (d ? " – " + d + " perlu dihubungi" : "") : "Belum ada kontak"); }
     if (k === "target") return R.omzet ? "Laba bersih: " + rp(R.net) + "/bln" : "Isi Daftar Harga dulu";
     const td = SALES.live().filter(s => sameDay(new Date(s.at), now)); return td.length ? "Hari ini: " + rp(td.reduce((a, s) => a + saleTot(s), 0)) : "Belum ada penjualan hari ini"; };
   /* no status line except Kasir (owner): only an orange line when something needs action */
@@ -6607,7 +6816,7 @@ function homePage() {
    A view, not a login – everyone still shares one account (role logins later). A department with no visible card is hidden. ST.ui.dept = open department. */
 /* item 234 (owner 1 Jan 2027): every business gets this homepage (solo owners too – each job area on its own page instead of 17 cards on one);
    "Tim terpisah" now only switches on requests between teams and 👥 Pengguna / 🔒 device lock. One home per card (Proyek in Marketing + PPIC, each editing its own part). */
-const DEPTS = [["mkt", "📣", "Marketing", "Sales & marketing", "Harga, penawaran proyek, kasir dan data pelanggan.", ["harga", "proyek", "pos", "pelanggan"]],
+const DEPTS = [["mkt", "📣", "Marketing & Sales", "Marketing & sales", "Harga, penawaran proyek, penjualan harian dan data pelanggan." /* item 240: was "Marketing" */, ["harga", "proyek", "pos", "pelanggan"]],
   ["ppic", "🏭", "PPIC", "Production planning", "Produk & resep, rencana produksi dan mesin.", ["hpp", "proyek", "mesin"]],
   ["gdg", "📦", "Gudang & Pembelian", "Warehouse & purchasing", "Bahan, stok dan pesanan ke supplier.", ["bahan", "stok", "beli"]],
   ["logi", "🚚", "Logistik", "Logistics", "Pengiriman, kendaraan dan tarif.", ["logistik"]],
@@ -6635,18 +6844,22 @@ function deptInbox(D, cards, foot) {
     [].concat(foot(t) || []).flat(3).filter(e => e && e.classList && !e.classList.contains("tst") && !(rq && e.textContent === rq.textContent)).forEach(e => out.push({ t, txt: e.textContent.trim(), tip: e.title || "", go: () => setTask(t.k) })); });
   if ((!D || D[0] === "fin") && ST.fak) { const F = fkWait(); if (F.length) out.push({ t: TASKS.find(x => x.k === "kas"), txt: "🧾 " + F.length + " faktur sudah dikirim ke klien – menunggu pembayaran" + (F.some(fkLate) ? " (ada yang lewat jatuh tempo)" : ""), go: () => { pmSet("kas", "fin"); setTask("kas"); } }); }
   out.push(...pjMsgs(D ? D[0] : null));
-  if (!D || D[0] === "mkt") memDue().forEach(x => { const d = memLeft(x); out.push({ t: TASKS.find(t => t.k === "pelanggan"), txt: (x.n || "").trim() + (x.co ? " (" + x.co.trim() + ")" : "") + " – member " + (x.ty || "") + (d < 0 ? " berakhir " + (-d) + " hari lalu" : d === 0 ? " berakhir hari ini" : " berakhir " + fmtDate(x.to) + " – tawarkan perpanjang"), go: () => { setTask("pelanggan"); setTimeout(() => memPop(x), 0); } }); });
+  fuDue().filter(x => D ? x.dk === D[0] : true).forEach(x => out.push({ t: FU_T, d: x.d, txt: x.txt.trim() + (x.n ? " – " + x.n : "") + " (" + fuWhen(x) + ")", go: () => fuOpen(x) }));
+  if ((!D || D[0] === "mkt") && bkOn()) { const tm = (() => { const d = new Date(); d.setDate(d.getDate() + 1); return ymd(d); })(), L = bkOf(tm).filter(b => b.st !== "done");
+    if (L.length) out.push({ t: TASKS.find(t => t.k === "pelanggan"), d: tm, txt: "📅 " + L.length + " booking besok – konfirmasi ke pelanggan" + (L.some(b => b.st === "tent") ? " (ada yang masih tentatif)" : ""), go: () => { ST.ui.bkD = tm; ST.ui.bkV = "d"; pmSet("pelanggan", "jadwal"); setTask("pelanggan"); } }); }
+  if (!D || D[0] === "mkt") memDue().forEach(x => { const d = memLeft(x); out.push({ t: TASKS.find(t => t.k === "pelanggan"), d: x.to, txt: (x.n || "").trim() + (x.co ? " (" + x.co.trim() + ")" : "") + " – member " + (x.ty || "") + (d < 0 ? " berakhir " + (-d) + " hari lalu" : d === 0 ? " berakhir hari ini" : " berakhir " + fmtDate(x.to) + " – tawarkan perpanjang"), go: () => { setTask("pelanggan"); setTimeout(() => memPop(x), 0); } }); });
   const seen = new Set(); return out.filter(x => { const k = x.t.k + x.txt; if (seen.has(k)) return false; seen.add(k); return true; });
 }
 function deptHome(cards, card, foot) {
   const LU = lockUser(), vis = LU ? DEPTS.filter(x => x[0] === LU.d) : DEPTS.filter(D => cards.some(t => D[5].includes(t.k))), cur = LU ? LU.d : vis.some(D => D[0] === ST.ui.dept) ? ST.ui.dept : "own", D = vis.find(x => x[0] === cur) || null;
-  const box = (L, all) => h("div", { class: "dboxes" }, h("div", { class: "dinbox" + (L.length ? "" : " empty"), role: "region", "aria-label": "Kotak masuk" }, h("b", { text: D ? "🔔 Kotak masuk " + D[2] : "🔔 Perlu tindak lanjut – per bagian" }),
-    L.length ? L.map(x => h("button", { type: "button", class: "dinrow", title: x.tip || null, onclick: x.go }, all ? h("span", { class: "dintag", text: x.dep }) : h("span", { class: "dintag", text: x.t.ic + " " + x.t.t }), h("span", { text: x.txt })))
-      : h("span", { class: "dinok", text: "✓ Tidak ada pesan · Nothing waiting" })), logBox(D));
+  const box = (L, all) => h("div", { class: "dboxes" }, h("div", { class: "dinbox" + (L.length ? "" : " empty"), role: "region", "aria-label": "Kotak masuk" }, h("b", { class: "dinhd" }, D ? "🔔 Kotak masuk " + D[2] : "🔔 Perlu tindak lanjut – per bagian", L.length ? h("small", { class: "dincnt", text: String(L.length) }) : null, h("button", { type: "button", class: "fuadd", title: "Tambah tindak lanjut · Add a follow-up", onclick: () => fuNew(D ? D[0] : "own") }, "＋ Tindak lanjut")),
+    L.length ? h("div", { class: "dsc" }, inboxGroups(L).map(([k, lbl, xs]) => [h("div", { class: "dgh" + (k === "late" ? " late" : ""), text: lbl }), xs.map(x => h("button", { type: "button", class: "dinrow", title: x.tip || x.txt, onclick: x.go }, all ? h("span", { class: "dintag", text: x.dep }) : h("span", { class: "dintag", text: x.t.ic + " " + x.t.t }), h("span", { class: "lgx", text: x.txt })))]))
+      : h("div", { class: "dsc" }, h("span", { class: "dinok", text: "✓ Tidak ada pesan · Nothing waiting" }))), logBox(D));
   pgMenu((LU ? [] : [{ k: "own", ic: "📊", t: "Pemilik", e: "Owner – planning", n: String(deptInbox(null, cards, foot).length || "") }]).concat(vis.map(x => ({ k: x[0], ic: x[1], t: x[2], e: x[3], n: String(deptInbox(x, cards, foot).length || "") }))),
     cur, k => { ST.ui.dept = k; saveSide(); });
   if (!D) { /* 📊 Pemilik – the master page */
     const all = []; vis.forEach(x => deptInbox(x, cards, foot).forEach(y => { if (!all.some(z => z.t.k === y.t.k && z.txt === y.txt)) all.push(Object.assign({ dep: x[1] + " " + x[2] + " › " + y.t.t }, y)); }));
+    fuDue().filter(x => x.dk === "own").forEach(x => all.push({ t: FU_T, d: x.d, dep: "📊 Pemilik › Tindak lanjut", txt: x.txt.trim() + (x.n ? " – " + x.n : "") + " (" + fuWhen(x) + ")", go: () => fuOpen(x) }));
     return h("div", { class: "home dhome" },
       h("div", { class: "hhead" }, h("div", null, h("h1", { text: ((ST.owner || "").trim() ? "Halo, " + ST.owner.trim() + "! " : "") + "Ringkasan usaha" }), h("i", { text: "Owner – planning, targets and messages from every department" })),
         h("div", { class: "hbiz" }, h("b", { text: ST.name }), h("span", { class: "muted", text: " · " + optName(ST.type) }))),
@@ -6952,7 +7165,7 @@ function render() {
   const uc = $("#unsavedChip"); uc.onclick = showHistory;
   bind(uc, el => { const n = unsaved().length; el.hidden = !n; el.textContent = ""; el.append(`● ${n}`, h("span", { class: "hlong", text: " belum disimpan" })); el.title = "Unsaved changes – tap to see them"; });
   const TK = curTask(), dh = !TK; $("#dataBtn").hidden = !!lockUser() || $("#shell").hidden; document.body.classList.toggle("posm", !TK && !dh); document.body.classList.toggle("pgm", dh || (!!TK && !!(TK.pos || TK.page))); document.body.classList.toggle("dhm", dh); homeBtn(); /* item 218: page cards keep the side menu */
-  if (!TK || TK.pos || TK.page) { $("#sum").hidden = true; document.documentElement.style.setProperty("--sumh", "0px"); sideSrc = null; const m = $("#main"); m.textContent = ""; m.append(TK ? (TK.page === "logi" ? logiPage() : TK.page === "stok" ? stokPage() : TK.page === "beli" ? beliPage() : TK.page === "fak" ? fakPage() : TK.page === "kas" ? kasPage() : TK.page === "mem" ? memPage() : TK.page ? projPage() : posPage()) : homePage()); fitFrame(); italicEn(m); coachFab(); return; }
+  if (!TK || TK.pos || TK.page) { $("#sum").hidden = true; document.documentElement.style.setProperty("--sumh", "0px"); sideSrc = null; const m = $("#main"); m.textContent = ""; m.append(TK ? (TK.page === "logi" ? logiPage() : TK.page === "stok" ? stokPage() : TK.page === "beli" ? beliPage() : TK.page === "fak" ? fakPage() : TK.page === "kas" ? kasPage() : TK.page === "mem" ? memPage() : TK.page ? projPage() : posPage()) : homePage(), ...(TK && TK.pos ? [] : [copyLine()])); navCopy(); fitFrame(); italicEn(m); coachFab(); return; }
   if (!TK.steps.includes(step)) { step = TK.steps[0]; ST.ui.step = step; }
   const m = $("#main"); m.textContent = ""; m.append(frame(h("div", { class: "page" }, VIEWS[step]())));
   { const t = $(".tabs"), c = t && t.querySelector("[aria-selected=true]"); if (c) t.scrollLeft = c.offsetLeft - t.offsetLeft - 24; } /* open tab visible, e.g. the last one after Kembali */
